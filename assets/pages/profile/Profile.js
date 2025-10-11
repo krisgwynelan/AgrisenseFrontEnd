@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -7,11 +7,26 @@ import {
   SafeAreaView,
   StatusBar,
 } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "@expo/vector-icons";
-import { useNavigation } from "@react-navigation/native";
 
-export default function Profile() {
-  const navigation = useNavigation();
+export default function Profile({ navigation }) {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const loadUserData = async () => {
+      try {
+        const storedUser = await AsyncStorage.getItem("user");
+        if (storedUser) {
+          setUser(JSON.parse(storedUser));
+        }
+      } catch (error) {
+        console.error("❌ Error loading user data:", error);
+      }
+    };
+
+    loadUserData();
+  }, []);
 
   const handleBackPress = () => {
     navigation.navigate("Home");
@@ -21,9 +36,18 @@ export default function Profile() {
     navigation.navigate(screen);
   };
 
-  const handleLogout = () => {
-    navigation.navigate("Option");
+  const handleLogout = async () => {
+    await AsyncStorage.removeItem("user");
+    navigation.replace("Login");
   };
+
+  if (!user) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <Text style={styles.loadingText}>Loading profile...</Text>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -46,8 +70,10 @@ export default function Profile() {
       <View style={styles.contentContainer}>
         {/* User Info */}
         <View style={styles.userInfo}>
-          <Text style={styles.userName}>HK BUTLAY</Text>
-          <Text style={styles.userEmail}>hkbutlay@gmail.com</Text>
+          <Text style={styles.userName}>
+            {user.first_name} {user.last_name}
+          </Text>
+          <Text style={styles.userEmail}>{user.email}</Text>
         </View>
 
         {/* Menu Items */}
@@ -200,5 +226,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "600",
     color: "white",
+  },
+  loadingText: {
+    textAlign: "center",
+    fontSize: 18,
+    marginTop: 20,
+    color: "#555",
   },
 });

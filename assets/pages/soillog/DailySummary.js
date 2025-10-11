@@ -49,7 +49,7 @@ const DailySummary = () => {
       setLoading(false);
 
       // ✅ Send to backend
-      fetch('http://192.168.1.2:8000/api/store-daily-summary/', {
+      fetch('http://192.168.1.113:8000/api/store-daily-summary/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ date: selectedDate, ...data }),

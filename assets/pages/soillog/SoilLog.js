@@ -5,6 +5,8 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
+  Modal,
+  Pressable,
 } from 'react-native';
 import { Calendar } from 'react-native-calendars';
 import { useNavigation } from '@react-navigation/native';
@@ -14,13 +16,20 @@ export default function SoilLog() {
   const navigation = useNavigation();
   const ws = useRef(null);
   const [latestData, setLatestData] = useState(null);
+  const [showFutureModal, setShowFutureModal] = useState(false);
+
+  const today = new Date().toISOString().split('T')[0];
 
   const handleDayPress = (day) => {
-    navigation.navigate('DailySummary', { selectedDate: day.dateString });
+    if (day.dateString > today) {
+      setShowFutureModal(true);
+    } else {
+      navigation.navigate('DailySummary', { selectedDate: day.dateString });
+    }
   };
 
   useEffect(() => {
-    ws.current = new WebSocket('ws://192.168.1.2:8000/ws/soil/');
+    ws.current = new WebSocket('ws://192.168.1.113:8000/ws/soil/');
 
     ws.current.onopen = () => console.log('✅ SoilLog WebSocket connected');
 
@@ -74,6 +83,29 @@ export default function SoilLog() {
             textMonthFontSize: 18,
           }}
           style={styles.calendar}
+          dayComponent={({ date, state }) => {
+            const isFuture = date.dateString > today;
+            return (
+              <TouchableOpacity
+                onPress={() => handleDayPress(date)}
+                disabled={false} // still clickable so modal shows
+                style={{ padding: 6, alignItems: 'center' }}
+              >
+                <Text
+                  style={{
+                    color: isFuture
+                      ? '#B0B0B0'
+                      : state === 'today'
+                      ? '#4A6B3E'
+                      : '#000',
+                    fontWeight: state === 'today' ? 'bold' : 'normal',
+                  }}
+                >
+                  {date.day}
+                </Text>
+              </TouchableOpacity>
+            );
+          }}
         />
       </View>
 
@@ -121,15 +153,35 @@ export default function SoilLog() {
           Tap on any date to view the complete summary and chart for that day.
         </Text>
       </View>
+
+      {/* Future Date Modal */}
+      <Modal
+        visible={showFutureModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowFutureModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalBox}>
+            <Text style={styles.modalTitle}> Future Data Unavailable</Text>
+            <Text style={styles.modalMessage}>
+              You cannot view data for future dates since the day hasn’t passed yet.
+            </Text>
+            <Pressable
+              style={styles.modalButton}
+              onPress={() => setShowFutureModal(false)}
+            >
+              <Text style={styles.modalButtonText}>OK</Text>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F1FBEA',
-  },
+  container: { flex: 1, backgroundColor: '#F1FBEA' },
   backBtn: {
     position: 'absolute',
     top: 30,
@@ -162,9 +214,7 @@ const styles = StyleSheet.create({
     padding: 10,
     marginBottom: 15,
   },
-  calendar: {
-    borderRadius: 12,
-  },
+  calendar: { borderRadius: 12 },
   previewCard: {
     marginHorizontal: 20,
     backgroundColor: '#ffffff',
@@ -173,17 +223,8 @@ const styles = StyleSheet.create({
     elevation: 3,
     marginBottom: 20,
   },
-  previewTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    marginBottom: 6,
-    color: '#4A6B3E',
-  },
-  previewText: {
-    fontSize: 14,
-    color: '#333',
-    marginBottom: 3,
-  },
+  previewTitle: { fontSize: 16, fontWeight: '600', marginBottom: 6, color: '#4A6B3E' },
+  previewText: { fontSize: 14, color: '#333', marginBottom: 3 },
   infoCard: {
     marginHorizontal: 20,
     backgroundColor: '#ffffff',
@@ -192,18 +233,8 @@ const styles = StyleSheet.create({
     elevation: 3,
     marginBottom: 20,
   },
-  rangeLabel: {
-    fontSize: 15,
-    fontWeight: '600',
-    marginTop: 10,
-    color: '#4A6B3E',
-  },
-  rangeText: {
-    fontSize: 13,
-    color: '#444',
-    marginLeft: 10,
-    marginBottom: 2,
-  },
+  rangeLabel: { fontSize: 15, fontWeight: '600', marginTop: 10, color: '#4A6B3E' },
+  rangeText: { fontSize: 13, color: '#444', marginLeft: 10, marginBottom: 2 },
   legendContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -213,11 +244,19 @@ const styles = StyleSheet.create({
     backgroundColor: '#E8F5E9',
     borderRadius: 10,
   },
-  legendText: {
-    marginLeft: 10,
-    color: '#4A6B3E',
-    fontSize: 14,
-    flex: 1,
-    flexWrap: 'wrap',
+  legendText: { marginLeft: 10, color: '#4A6B3E', fontSize: 14, flex: 1, flexWrap: 'wrap' },
+  modalOverlay: {
+    flex: 1, backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center', alignItems: 'center',
   },
+  modalBox: {
+    backgroundColor: '#fff', padding: 20, borderRadius: 12,
+    width: '80%', alignItems: 'center',
+  },
+  modalTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 10, color: '#4A6B3E' },
+  modalMessage: { fontSize: 14, color: '#333', textAlign: 'center', marginBottom: 20 },
+  modalButton: {
+    backgroundColor: '#4A6B3E', paddingHorizontal: 20, paddingVertical: 8, borderRadius: 8,
+  },
+  modalButtonText: { color: '#fff', fontSize: 14, fontWeight: 'bold' },
 });

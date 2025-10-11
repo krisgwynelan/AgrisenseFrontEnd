@@ -33,7 +33,7 @@ export default function Login({ navigation }) {
     }
 
     try {
-      const response = await fetch('http://192.168.1.2:8000/api/login/', {
+      const response = await fetch('http://192.168.1.113:8000/api/login/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -42,15 +42,15 @@ export default function Login({ navigation }) {
       });
 
       if (response.ok) {
-        const data = await response.json();
-        console.log('✅ Login successful:', data);
+  const data = await response.json();
+  console.log('✅ Login successful:', data);
 
-        // ✅ Save user email in AsyncStorage
-        await AsyncStorage.setItem('userEmail', email);
+  // ✅ Save user info in AsyncStorage
+  await AsyncStorage.setItem('user', JSON.stringify(data));
 
-        // ✅ Navigate to Home (pass user object if needed)
-        navigation.replace('Home', { user: data });
-      } else {
+  // ✅ Navigate to Home
+  navigation.replace('Home');
+} else {
         const errorData = await response.json();
         Alert.alert('Login Failed', errorData.detail || 'Invalid email or password.');
       }
