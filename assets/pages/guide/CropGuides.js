@@ -15,8 +15,6 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import { useFonts, Poppins_700Bold } from '@expo-google-fonts/poppins';
-import AppLoading from 'expo-app-loading';
 
 const screenWidth = Dimensions.get('window').width;
 
@@ -24,10 +22,6 @@ export default function CropGuides() {
   const navigation = useNavigation();
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(30)).current;
-
-  let [fontsLoaded] = useFonts({
-    Poppins_700Bold,
-  });
 
   useEffect(() => {
     Animated.parallel([
@@ -47,10 +41,6 @@ export default function CropGuides() {
 
   const handleGoBack = () => navigation.navigate('Guide');
   const handleGetStarted = () => navigation.navigate('CropGuideList');
-
-  if (!fontsLoaded) {
-    return <AppLoading />;
-  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -81,7 +71,7 @@ export default function CropGuides() {
           {/* Content */}
           <View style={styles.bottomSection}>
             <Text style={styles.title}>Explore Crop Guides</Text>
-            <Text style={styles.subtitle}>Read how to care for crop in our guides</Text>
+            <Text style={styles.subtitle}>Learn how to care for different crops effectively</Text>
 
             <TouchableOpacity style={styles.button} onPress={handleGetStarted}>
               <Text style={styles.buttonText}>Get started</Text>
@@ -141,7 +131,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     color: '#4A6B3E',
     marginBottom: 5,
-    fontFamily: 'Poppins_700Bold', // Custom font here
+    fontFamily: 'Poppins_700Bold', // keep font style consistent
     textAlign: 'center',
   },
   subtitle: {
