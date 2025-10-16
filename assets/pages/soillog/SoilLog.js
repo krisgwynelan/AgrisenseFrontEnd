@@ -15,13 +15,19 @@ export default function SoilLog() {
   const navigation = useNavigation();
   const ws = useRef(null);
   const [latestData, setLatestData] = useState(null);
+  const today = new Date().toISOString().split('T')[0]; // ✅ get today's date
 
   const handleDayPress = (day) => {
+    if (day.dateString > today) {
+      // ✅ prevent selecting future dates
+      alert('You can only view present or past dates.');
+      return;
+    }
     navigation.navigate('DailySummary', { selectedDate: day.dateString });
   };
 
   useEffect(() => {
-    ws.current = new WebSocket('ws://192.168.1.113:8000/ws/soil/');
+    ws.current = new WebSocket('ws://192.168.1.23:8000/ws/soil/');
 
     ws.current.onopen = () => console.log('SoilLog WebSocket connected');
 
@@ -68,6 +74,7 @@ export default function SoilLog() {
       <View style={styles.calendarCard}>
         <Calendar
           onDayPress={handleDayPress}
+          maxDate={today} // ✅ disable future dates on calendar
           theme={{
             selectedDayBackgroundColor: '#4A6B3E',
             selectedDayTextColor: '#fff',
@@ -113,12 +120,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingTop: 30, // Increased top padding for header
-    paddingBottom: 20, // Added bottom padding for header
+    paddingTop: 30,
+    paddingBottom: 20,
     justifyContent: 'space-between',
     borderBottomLeftRadius: 20,
     borderBottomRightRadius: 20,
-    marginBottom: 15, // Increased bottom margin for more space after header
+    marginBottom: 15,
   },
   backButton: {
     width: 36,
@@ -142,9 +149,9 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: '#ffffff',
     elevation: 10,
-    padding: 5, // Slightly increased padding for better internal spacing
-    marginTop: 2, // Added top margin for spacing from header
-    marginBottom: 20, // Increased bottom margin for more space after calendar
+    padding: 5,
+    marginTop: 2,
+    marginBottom: 20,
   },
   calendar: {
     borderRadius: 12,
@@ -153,29 +160,29 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     backgroundColor: '#ffffff',
     borderRadius: 10,
-    padding: 16, // Slightly increased padding for better internal spacing
+    padding: 16,
     elevation: 10,
-    marginTop: 5, // Added top margin for spacing from calendar
-    marginBottom: 20, // Increased bottom margin for more space after preview
+    marginTop: 5,
+    marginBottom: 20,
   },
   previewTitle: {
     fontSize: 16,
     fontWeight: '600',
-    marginBottom: 8, // Increased bottom margin for title spacing
+    marginBottom: 8,
     color: '#4A6B3E',
   },
   previewText: {
     fontSize: 14,
     color: '#333',
-    marginBottom: 5, // Increased bottom margin for text spacing
+    marginBottom: 5,
   },
   legendContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: 20,
-    marginTop: 10, // Added top margin for spacing from preview
-    marginBottom: 40, // Increased bottom margin for more space at the bottom
-    padding: 12, // Slightly increased padding for better internal spacing
+    marginTop: 10,
+    marginBottom: 40,
+    padding: 12,
     backgroundColor: '#E8F5E9',
     borderRadius: 10,
   },

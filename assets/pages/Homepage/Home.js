@@ -1,3 +1,4 @@
+// Home.js
 import React, { useEffect, useRef, useState } from "react";
 import {
   View,
@@ -10,8 +11,8 @@ import {
   Modal,
   Pressable,
   ScrollView,
-  Alert,
 } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "@expo/vector-icons";
 import ChartWebView from "../../../components/ChartWebView";
 
@@ -23,6 +24,7 @@ const thresholds = {
   potassium: { good: [100, 250], warning: [80, 300], unit: " mg/kg", icon: "flask-outline" },
 };
 
+// ✅ Function for color condition
 const getConditionColor = (value, type) => {
   const range = thresholds[type];
   if (!range || value == null) return "#ccc";
@@ -31,29 +33,48 @@ const getConditionColor = (value, type) => {
   return "#F8D7DA"; // poor
 };
 
-const Home = ({ route, navigation }) => {
-  const { user } = route.params || {};
+const Home = ({ navigation }) => {
   const [soilData, setSoilData] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
   const spinAnim = useRef(new Animated.Value(0)).current;
   const ws = useRef(null);
   const reconnectTimer = useRef(null);
 
-  const connectWebSocket = () => {
-    ws.current = new WebSocket("ws://192.168.1.113:8000/ws/soil/");
+  // ✅ Connect WebSocket using stored token
+  const connectWebSocket = async () => {
+    const token = await AsyncStorage.getItem("userToken"); // must match Login.js
+    if (!token) {
+      console.warn("⚠️ No token found in storage. Please log in again.");
+      return;
+    }
 
-    ws.current.onopen = () => console.log("✅ Soil WebSocket connected");
+    const wsUrl = `ws://192.168.1.23:8000/ws/soil/?token=${token}`;
+      ws.current = new WebSocket(wsUrl);
+
+    ws.current = new WebSocket(wsUrl);
+
+    ws.current.onopen = () => {
+      console.log("✅ Soil WebSocket connected");
+    };
+
     ws.current.onmessage = (e) => {
       try {
         const msg = JSON.parse(e.data);
-        if (msg.type === "soil_update") setSoilData(msg.data);
+        if (msg.type === "soil_update") {
+          console.log("🌱 Received soil update:", msg.data);
+          setSoilData(msg.data);
+        }
       } catch (err) {
         console.error("Failed to parse soil data:", err);
       }
     };
-    ws.current.onerror = (err) => console.error("❌ Soil WS error:", err.message);
+
+    ws.current.onerror = (err) => {
+      console.error("❌ Soil WS error:", err?.message || err);
+    };
+
     ws.current.onclose = () => {
-      console.warn("⚠️ Soil WebSocket disconnected, retrying...");
+      console.warn("⚠️ Soil WebSocket disconnected, retrying in 5s...");
       reconnectTimer.current = setTimeout(connectWebSocket, 5000);
     };
   };
@@ -61,6 +82,7 @@ const Home = ({ route, navigation }) => {
   useEffect(() => {
     connectWebSocket();
 
+    // Loading animation for chart spinner
     Animated.loop(
       Animated.timing(spinAnim, {
         toValue: 1,
@@ -76,9 +98,10 @@ const Home = ({ route, navigation }) => {
     };
   }, []);
 
+  // ✅ Auto-send soil data to backend
   useEffect(() => {
     if (soilData) {
-      fetch("http://192.168.1.113:8000/api/store-reading/", {
+      fetch("http://192.168.1.23:8000/api/store-reading/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(soilData),
@@ -86,6 +109,7 @@ const Home = ({ route, navigation }) => {
     }
   }, [soilData]);
 
+  // ✅ Render one soil data box
   const renderDataBox = (label, value, unit, type) => (
     <View style={[styles.individualBox, { backgroundColor: getConditionColor(value, type) }]}>
       <Text style={styles.dataText}>
@@ -95,6 +119,7 @@ const Home = ({ route, navigation }) => {
     </View>
   );
 
+  // ✅ Modal for detailed soil data
   const renderAllStatuses = () => {
     if (!soilData) return <Text>No data available</Text>;
 
@@ -135,6 +160,7 @@ const Home = ({ route, navigation }) => {
 
   return (
     <View style={styles.container}>
+      {/* Header */}
       <View style={styles.header}>
         <Image source={require("../../images/logo.png")} style={styles.logo} resizeMode="contain" />
         <Text style={styles.title}>Chart</Text>
@@ -143,8 +169,10 @@ const Home = ({ route, navigation }) => {
         </TouchableOpacity>
       </View>
 
+      {/* Chart Component */}
       <ChartWebView sensorData={soilData} />
 
+      {/* Soil Data Section */}
       <View style={styles.statusHeaderContainer}>
         <Text style={styles.liveTitle}>Soil Health Status</Text>
       </View>
@@ -174,10 +202,12 @@ const Home = ({ route, navigation }) => {
         <Text style={styles.waitingText}>Waiting for live data...</Text>
       )}
 
+      {/* Modal */}
       <Modal transparent visible={modalVisible} animationType="slide">
         <View style={styles.modalOverlay}>{renderAllStatuses()}</View>
       </Modal>
 
+      {/* Bottom Menu */}
       <View style={styles.menuContainer}>
         <TouchableOpacity style={styles.menuButton}>
           <Ionicons name="home-outline" size={22} color="#999" />
@@ -212,7 +242,13 @@ export default Home;
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#E6F9D5", justifyContent: "space-between" },
-  header: { flexDirection: "row", alignItems: "center", paddingTop: 40, paddingHorizontal: 20, justifyContent: "space-between" },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingTop: 40,
+    paddingHorizontal: 20,
+    justifyContent: "space-between",
+  },
   logo: { width: 40, height: 40 },
   title: { fontSize: 22, fontWeight: "bold", color: "#4A6B3E" },
   liveTitle: { fontSize: 18, fontWeight: "600", marginBottom: 15, color: "#3B4E2E" },
@@ -222,10 +258,17 @@ const styles = StyleSheet.create({
   dataText: { fontSize: 15, color: "#333" },
   statusHeaderContainer: { flexDirection: "row", justifyContent: "center", alignItems: "center", marginTop: 15 },
   buttonRow: { flexDirection: "row", justifyContent: "center", marginTop: 10 },
-  summaryButton: { backgroundColor: "#4A6B3E", paddingVertical: 10, paddingHorizontal: 16, borderRadius: 10, marginHorizontal: 8, elevation: 2 },
+  summaryButton: {
+    backgroundColor: "#4A6B3E",
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    borderRadius: 10,
+    marginHorizontal: 8,
+    elevation: 2,
+  },
   summaryButtonText: { color: "#fff", fontWeight: "600", fontSize: 13 },
   modalOverlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.4)", justifyContent: "center", alignItems: "center" },
-  modalView: { backgroundColor: "#fff", padding: 20, borderRadius: 15, width: "85%", maxHeight: "80%", shadowColor: "#000", shadowOpacity: 0.2, shadowRadius: 6, elevation: 5 },
+  modalView: { backgroundColor: "#fff", padding: 20, borderRadius: 15, width: "85%", maxHeight: "80%", elevation: 5 },
   modalTitle: { fontSize: 18, fontWeight: "bold", marginBottom: 15, textAlign: "center" },
   statusCard: { padding: 15, borderRadius: 12, marginBottom: 12 },
   statusHeader: { flexDirection: "row", alignItems: "center", marginBottom: 5 },

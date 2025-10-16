@@ -1,5 +1,7 @@
+// Notifications.js
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, Alert } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation } from "@react-navigation/native";
 
 export default function NotificationsPage() {
@@ -7,49 +9,65 @@ export default function NotificationsPage() {
   const ws = useRef(null);
   const navigation = useNavigation();
 
-  const connectNotificationWS = () => {
-    ws.current = new WebSocket("ws://192.168.1.113:8000/ws/notifications/");
+  const connectNotificationWS = async () => {
+    try {
+      const token = await AsyncStorage.getItem("accessToken");
 
-    ws.current.onopen = () => console.log("✅ Connected to Notification WS");
-
-    ws.current.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-        console.log("📩 Incoming notification:", data);
-
-        if (data.type === "daily_summary") {
-          const newNotif = {
-            title: data.title || "🌱 Soil Summary",
-            message: data.message,
-            summary: data.summary || {},
-            date: data.date,
-            time: new Date().toLocaleTimeString(),
-          };
-
-          setHistory((prev) => [newNotif, ...prev]);
-
-          Alert.alert("🌙 Daily Soil Summary", newNotif.message, [
-            {
-              text: "View Summary",
-              onPress: () =>
-                navigation.navigate("DailySummary", {
-                  date: newNotif.date,
-                  summary: newNotif.summary,
-                }),
-            },
-            { text: "Close", style: "cancel" },
-          ]);
-        }
-      } catch (err) {
-        console.error("❌ Parse error:", err);
+      if (!token) {
+        console.warn("⚠️ No access token found. Redirecting to login...");
+        Alert.alert("Session Expired", "Please log in again.");
+        navigation.replace("Login");
+        return;
       }
-    };
 
-    ws.current.onerror = (err) => console.error("WS error:", err.message);
-    ws.current.onclose = () => {
-      console.warn("🔌 WS disconnected — retrying in 5s...");
-      setTimeout(connectNotificationWS, 5000);
-    };
+      const wsUrl = `ws://192.168.23:8000/ws/notifications/?token=${token}`;
+      console.log("🔌 Connecting to:", wsUrl);
+
+      ws.current = new WebSocket(wsUrl);
+
+      ws.current.onopen = () => console.log("✅ Notification WS connected");
+      ws.current.onerror = (e) => console.error("❌ Notification WS error:", e.message);
+
+      ws.current.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          console.log("📩 Notification received:", data);
+
+          if (data.type === "daily_summary") {
+            const newNotif = {
+              title: data.title || "🌱 Soil Summary",
+              message: data.message || "New summary received",
+              summary: data.summary || {},
+              date: data.date || new Date().toLocaleDateString(),
+              time: new Date().toLocaleTimeString(),
+            };
+
+            setHistory((prev) => [newNotif, ...prev]);
+
+            Alert.alert("🌙 Daily Soil Summary", newNotif.message, [
+              {
+                text: "View Summary",
+                onPress: () =>
+                  navigation.navigate("DailySummary", {
+                    date: newNotif.date,
+                    summary: newNotif.summary,
+                  }),
+              },
+              { text: "Close", style: "cancel" },
+            ]);
+          }
+        } catch (err) {
+          console.error("❌ JSON parse error:", err);
+        }
+      };
+
+      ws.current.onclose = () => {
+        console.warn("🔌 WS disconnected — reconnecting in 5s...");
+        setTimeout(connectNotificationWS, 5000);
+      };
+    } catch (err) {
+      console.error("❌ Failed to connect WS:", err);
+    }
   };
 
   useEffect(() => {
@@ -62,7 +80,7 @@ export default function NotificationsPage() {
       <Text style={styles.title}>Notifications</Text>
       <FlatList
         data={history}
-        keyExtractor={(_, index) => index.toString()}
+        keyExtractor={(_, i) => i.toString()}
         renderItem={({ item }) => (
           <TouchableOpacity
             style={styles.notificationBox}

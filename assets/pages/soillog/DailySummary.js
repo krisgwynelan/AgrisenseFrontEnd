@@ -6,6 +6,7 @@ import {
   ActivityIndicator,
   ScrollView,
   TouchableOpacity,
+  Alert,
 } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
@@ -49,11 +50,32 @@ const DailySummary = () => {
       setSoilData(data);
       setLoading(false);
 
-      fetch('http://192.168.1.113:8000/api/store-daily-summary/', {
+      // 🟢 Check if selected date is in the future before saving
+      const today = new Date().toISOString().split('T')[0];
+      if (selectedDate > today) {
+        Alert.alert(
+          "Future Date Selected",
+          "You cannot store or view data for future dates.",
+          [{ text: "OK" }]
+        );
+        return; // Stop execution
+      }
+
+      // ✅ Only store if date is today or in the past
+      fetch('http://192.168.1.23:8000/api/store-daily-summary/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ date: selectedDate, ...data }),
-      }).catch(err => console.error("Daily Summary Error", err));
+      })
+        .then(async (res) => {
+          const result = await res.json();
+          if (!res.ok) {
+            console.warn('⚠️ Server Response:', result.error || result);
+          } else {
+            console.log('✅ Daily Summary:', result.message);
+          }
+        })
+        .catch(err => console.error("Daily Summary Error", err));
     }, 1000);
   };
 
