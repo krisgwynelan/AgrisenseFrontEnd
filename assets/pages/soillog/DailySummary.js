@@ -62,7 +62,7 @@ const DailySummary = () => {
       }
 
       // ✅ Only store if date is today or in the past
-      fetch('http://192.168.1.23:8000/api/store-daily-summary/', {
+      fetch('http://10.187.45.51:8000/api/store-daily-summary/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ date: selectedDate, ...data }),

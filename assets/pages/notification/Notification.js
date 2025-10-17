@@ -11,7 +11,7 @@ export default function NotificationsPage() {
 
   const connectNotificationWS = async () => {
     try {
-      const token = await AsyncStorage.getItem("accessToken");
+      const token = await AsyncStorage.getItem("userToken");
 
       if (!token) {
         console.warn("⚠️ No access token found. Redirecting to login...");
@@ -20,7 +20,8 @@ export default function NotificationsPage() {
         return;
       }
 
-      const wsUrl = `ws://192.168.23:8000/ws/notifications/?token=${token}`;
+      const wsUrl = `ws://10.187.45.51:8000/ws/notifications/?token=${token}`;
+
       console.log("🔌 Connecting to:", wsUrl);
 
       ws.current = new WebSocket(wsUrl);
