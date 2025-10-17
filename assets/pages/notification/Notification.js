@@ -1,42 +1,55 @@
-// Notifications.js
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, Alert } from "react-native";
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, Animated, Pressable } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation } from "@react-navigation/native";
 
 export default function NotificationsPage() {
   const [history, setHistory] = useState([]);
+  const [banner, setBanner] = useState(null); // Current banner
   const ws = useRef(null);
   const navigation = useNavigation();
+
+  const slideAnim = useRef(new Animated.Value(-100)).current; // Banner hidden initially
+
+  const showBanner = (notif) => {
+    setBanner(notif);
+
+    Animated.timing(slideAnim, {
+      toValue: 10, // visible position
+      duration: 300,
+      useNativeDriver: true,
+    }).start();
+
+    // Auto-hide after 5 seconds
+    setTimeout(() => {
+      Animated.timing(slideAnim, {
+        toValue: -100,
+        duration: 300,
+        useNativeDriver: true,
+      }).start(() => setBanner(null));
+    }, 5000);
+  };
 
   const connectNotificationWS = async () => {
     try {
       const token = await AsyncStorage.getItem("userToken");
-
-      if (!token) {
-        console.warn("⚠️ No access token found. Redirecting to login...");
-        Alert.alert("Session Expired", "Please log in again.");
-        navigation.replace("Login");
-        return;
-      }
-
-      const wsUrl = `ws://10.187.45.51:8000/ws/notifications/?token=${token}`;
-
-      console.log("🔌 Connecting to:", wsUrl);
+      const wsUrl = token
+        ? `ws://10.187.45.51:8000/ws/notifications/?token=${token}`
+        : `ws://10.187.45.51:8000/ws/notifications/`;
 
       ws.current = new WebSocket(wsUrl);
 
       ws.current.onopen = () => console.log("✅ Notification WS connected");
+
       ws.current.onerror = (e) => console.error("❌ Notification WS error:", e.message);
 
       ws.current.onmessage = (event) => {
         try {
           const data = JSON.parse(event.data);
-          console.log("📩 Notification received:", data);
 
           if (data.type === "daily_summary") {
             const newNotif = {
-              title: data.title || "🌱 Soil Summary",
+              title: data.title || "🌱 Daily Summary",
               message: data.message || "New summary received",
               summary: data.summary || {},
               date: data.date || new Date().toLocaleDateString(),
@@ -44,28 +57,14 @@ export default function NotificationsPage() {
             };
 
             setHistory((prev) => [newNotif, ...prev]);
-
-            Alert.alert("🌙 Daily Soil Summary", newNotif.message, [
-              {
-                text: "View Summary",
-                onPress: () =>
-                  navigation.navigate("DailySummary", {
-                    date: newNotif.date,
-                    summary: newNotif.summary,
-                  }),
-              },
-              { text: "Close", style: "cancel" },
-            ]);
+            showBanner(newNotif); // Show banner
           }
         } catch (err) {
           console.error("❌ JSON parse error:", err);
         }
       };
 
-      ws.current.onclose = () => {
-        console.warn("🔌 WS disconnected — reconnecting in 5s...");
-        setTimeout(connectNotificationWS, 5000);
-      };
+      ws.current.onclose = () => setTimeout(connectNotificationWS, 5000);
     } catch (err) {
       console.error("❌ Failed to connect WS:", err);
     }
@@ -79,6 +78,23 @@ export default function NotificationsPage() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Notifications</Text>
+
+      {/* Notification Banner */}
+      {banner && (
+        <Animated.View
+          style={[styles.banner, { transform: [{ translateY: slideAnim }] }]}
+        >
+          <Pressable
+            onPress={() =>
+              navigation.navigate("DailySummary", { date: banner.date, summary: banner.summary })
+            }
+          >
+            <Text style={styles.bannerTitle}>{banner.title}</Text>
+            <Text style={styles.bannerMessage}>{banner.message}</Text>
+          </Pressable>
+        </Animated.View>
+      )}
+
       <FlatList
         data={history}
         keyExtractor={(_, i) => i.toString()}
@@ -106,4 +122,18 @@ const styles = StyleSheet.create({
   notificationTitle: { fontWeight: "700", color: "#4A6B4A", fontSize: 16 },
   notificationMessage: { color: "#555", marginTop: 4 },
   notificationTime: { color: "#999", fontSize: 12, marginTop: 6 },
+
+  // Banner styles
+  banner: {
+    position: "absolute",
+    top: 0,
+    left: 10,
+    right: 10,
+    backgroundColor: "#4A6B4A",
+    padding: 16,
+    borderRadius: 10,
+    zIndex: 1000,
+  },
+  bannerTitle: { fontWeight: "700", color: "#fff", fontSize: 16 },
+  bannerMessage: { color: "#fff", marginTop: 4 },
 });
