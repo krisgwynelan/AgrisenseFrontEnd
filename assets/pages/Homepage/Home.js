@@ -48,7 +48,7 @@ const Home = ({ navigation }) => {
       return;
     }
 
-    const wsUrl = `ws://10.187.45.51:8000/ws/soil/?token=${token}`;
+    const wsUrl = `ws://192.168.1.23:8000/ws/soil/?token=${token}`;
       ws.current = new WebSocket(wsUrl);
 
     ws.current.onopen = () => {
@@ -99,7 +99,7 @@ const Home = ({ navigation }) => {
   // ✅ Auto-send soil data to backend
   useEffect(() => {
     if (soilData) {
-      fetch("http://10.187.45.51:8000/api/store-reading/", {
+      fetch("http://192.168.1.23:8000/api/store-reading/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(soilData),
