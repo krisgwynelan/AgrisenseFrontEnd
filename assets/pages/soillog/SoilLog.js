@@ -6,75 +6,146 @@ import {
   TouchableOpacity,
   ScrollView,
   Image,
+  Alert,
 } from 'react-native';
 import { Calendar } from 'react-native-calendars';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function SoilLog() {
   const navigation = useNavigation();
   const ws = useRef(null);
   const [latestData, setLatestData] = useState(null);
-  const today = new Date().toISOString().split('T')[0]; // ✅ get today's date
 
-  const handleDayPress = (day) => {
+  // Get today's date
+  const today = new Date().toISOString().split('T')[0];
+  const currentHour = new Date().getHours();
+
+  // Define if today can be tapped (after midnight)
+  const canTapToday = currentHour >= 0; // Allow today after 12:00 AM
+
+  const handleDayPress = async (day) => {
+    // Prevent tapping future dates
     if (day.dateString > today) {
-      // ✅ prevent selecting future dates
-      alert('You can only view present or past dates.');
+      Alert.alert('Invalid Date', 'You can only view present or past dates.');
       return;
     }
+
+    // Prevent tapping "today" before midnight
+    if (day.dateString === today && !canTapToday) {
+      Alert.alert(
+        'Unavailable',
+        'You can only access today’s data after midnight.'
+      );
+      return;
+    }
+
+    try {
+      const token = await AsyncStorage.getItem('userToken');
+      if (!token) throw new Error('Missing token. Please log in again.');
+
+      const response = await fetch(
+        `http://172.22.102.217:8000/api/soil-summary/?date=${day.dateString}`,
+        {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        const err = await response.json();
+        console.error('Fetch Error:', err);
+        Alert.alert('Error', err.error || 'Server error occurred.');
+        return;
+      }
+
+      const result = await response.json();
+
+      if (result.data && result.data.length > 0) {
+        const summaryToSave = result.data[result.data.length - 1];
+
+        const saveResponse = await fetch(`http://172.22.102.217:8000/api/store-daily-summary/`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            date: day.dateString,
+            temperature: summaryToSave.temperature,
+            ph: summaryToSave.ph,
+            nitrogen: summaryToSave.nitrogen,
+            phosphorus: summaryToSave.phosphorus,
+            potassium: summaryToSave.potassium,
+          }),
+        });
+
+        if (!saveResponse.ok) {
+          const saveErr = await saveResponse.json();
+          console.error('Save Error:', saveErr);
+        } else {
+          console.log('✅ Summary saved for', day.dateString);
+        }
+      }
+    } catch (err) {
+      console.error(err);
+      Alert.alert('Error', err.message);
+    }
+
     navigation.navigate('DailySummary', { selectedDate: day.dateString });
   };
 
   useEffect(() => {
-    ws.current = new WebSocket('ws://192.168.1.23:8000/ws/soil/');
-
-    ws.current.onopen = () => console.log('SoilLog WebSocket connected');
-
-    ws.current.onmessage = (event) => {
+    const connectWebSocket = async () => {
       try {
-        const message = JSON.parse(event.data);
-        if (message.type === 'send_sensor_data') {
-          setLatestData(message.data);
-        }
-      } catch (error) {
-        console.error('WebSocket parse error:', error);
+        const token = await AsyncStorage.getItem('userToken');
+        if (!token) return console.warn('⚠️ No token found.');
+
+        ws.current = new WebSocket(`ws://172.22.102.217:8000/ws/soil/?token=${token}`);
+
+        ws.current.onopen = () => console.log('✅ SoilLog WebSocket connected');
+
+        ws.current.onmessage = (event) => {
+          try {
+            const message = JSON.parse(event.data);
+            if (message.type === 'soil_update') setLatestData(message.data);
+          } catch (error) {
+            console.error('WebSocket parse error:', error);
+          }
+        };
+
+        ws.current.onerror = (error) => console.error('❌ WebSocket error:', error.message);
+        ws.current.onclose = () => console.log('⚠️ SoilLog WebSocket closed');
+      } catch (err) {
+        console.error('Error initializing WebSocket:', err);
       }
     };
 
-    ws.current.onerror = (error) => {
-      console.error('WebSocket error:', error.message);
-    };
+    connectWebSocket();
 
-    ws.current.onclose = () => {
-      console.log('SoilLog WebSocket closed');
-    };
-
-    return () => {
-      ws.current?.close();
-    };
+    return () => ws.current?.close();
   }, []);
 
   return (
     <ScrollView style={styles.container}>
-      {/* Header (CropGuide style) */}
+      {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
           <Ionicons name="arrow-back" size={20} color="#fff" />
         </TouchableOpacity>
         <Text style={styles.headerText}>Soil Log Calendar</Text>
-        <Image
-          source={require('../../images/logo.png')}
-          style={styles.logo}
-          resizeMode="contain"
-        />
+        <Image source={require('../../images/logo.png')} style={styles.logo} resizeMode="contain" />
       </View>
 
       {/* Calendar */}
       <View style={styles.calendarCard}>
         <Calendar
           onDayPress={handleDayPress}
-          maxDate={today} // ✅ disable future dates on calendar
+          maxDate={today}
           theme={{
             selectedDayBackgroundColor: '#4A6B3E',
             selectedDayTextColor: '#fff',
@@ -112,10 +183,7 @@ export default function SoilLog() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#E6F9D5',
-  },
+  container: { flex: 1, backgroundColor: '#E6F9D5' },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -135,15 +203,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  headerText: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#4A6B3E',
-  },
-  logo: {
-    width: 32,
-    height: 32,
-  },
+  headerText: { fontSize: 18, fontWeight: '700', color: '#4A6B3E' },
+  logo: { width: 32, height: 32 },
   calendarCard: {
     marginHorizontal: 20,
     borderRadius: 12,
@@ -153,9 +214,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
     marginBottom: 20,
   },
-  calendar: {
-    borderRadius: 12,
-  },
+  calendar: { borderRadius: 12 },
   previewCard: {
     marginHorizontal: 20,
     backgroundColor: '#ffffff',
@@ -165,17 +224,8 @@ const styles = StyleSheet.create({
     marginTop: 5,
     marginBottom: 20,
   },
-  previewTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    marginBottom: 8,
-    color: '#4A6B3E',
-  },
-  previewText: {
-    fontSize: 14,
-    color: '#333',
-    marginBottom: 5,
-  },
+  previewTitle: { fontSize: 16, fontWeight: '600', marginBottom: 8, color: '#4A6B3E' },
+  previewText: { fontSize: 14, color: '#333', marginBottom: 5 },
   legendContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -186,11 +236,5 @@ const styles = StyleSheet.create({
     backgroundColor: '#E8F5E9',
     borderRadius: 10,
   },
-  legendText: {
-    marginLeft: 10,
-    color: '#4A6B3E',
-    fontSize: 14,
-    flex: 1,
-    flexWrap: 'wrap',
-  },
+  legendText: { marginLeft: 10, color: '#4A6B3E', fontSize: 14, flex: 1, flexWrap: 'wrap' },
 });

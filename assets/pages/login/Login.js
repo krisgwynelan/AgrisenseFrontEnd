@@ -19,7 +19,7 @@ import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const API_BASE = "http://192.168.1.23:8000/api"; // ✅ Your backend IP
+const API_BASE = "http://172.22.102.217:8000/api"; // ✅ Your backend IP
 
 export default function Login({ navigation }) {
   const [username, setUsername] = useState("");
