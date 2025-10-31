@@ -23,7 +23,7 @@ const ForgotPasswordScreen = ({ navigation }) => {
 
   const handleSendResetLink = async () => {
     try {
-      const response = await fetch('http://172.22.102.217:8000/api/request-reset/', {
+      const response = await fetch('http://192.168.1.23:8000/api/request-reset/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
@@ -42,7 +42,7 @@ const ForgotPasswordScreen = ({ navigation }) => {
 
   const handleVerifyOtp = async () => {
     try {
-      const response = await fetch('http://172.22.102.217:8000/api/verify-otp/', {
+      const response = await fetch('http://192.168.1.23:8000/api/verify-otp/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, otp }),
@@ -66,7 +66,7 @@ const ForgotPasswordScreen = ({ navigation }) => {
     }
 
     try {
-      const response = await fetch('http://172.22.102.217:8000/api/reset-password/', {
+      const response = await fetch('http://192.168.1.23:8000/api/reset-password/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, new_password: newPassword, confirm_password: confirmPassword }),

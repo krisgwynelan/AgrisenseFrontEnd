@@ -7,9 +7,9 @@ import {
   Animated,
   Easing,
   TouchableOpacity,
+  ScrollView,
   Modal,
   Pressable,
-  ScrollView,
   BackHandler,
   Dimensions,
   SafeAreaView,
@@ -30,13 +30,13 @@ const thresholds = {
 
 const getConditionColor = (value, type) => {
   const range = thresholds[type];
-  if (!range || value == null) return "#ccc";
-  if (value >= range.good[0] && value <= range.good[1]) return "#B7E4C7";
-  if (value >= range.warning[0] && value <= range.warning[1]) return "#FFF3B0";
-  return "#F8D7DA";
+  if (!range || value == null) return "#DADADA";
+  if (value >= range.good[0] && value <= range.good[1]) return "#C8E6C9";
+  if (value >= range.warning[0] && value <= range.warning[1]) return "#FFF59D";
+  return "#FFCDD2";
 };
 
-const Home = ({ navigation }) => {
+export default function Home({ navigation }) {
   const [soilData, setSoilData] = useState(null);
   const [chartData, setChartData] = useState({
     labels: [],
@@ -46,365 +46,337 @@ const Home = ({ navigation }) => {
     phosphorus: [],
     potassium: [],
   });
+  const [latestTime, setLatestTime] = useState("");
+  const [notifCount, setNotifCount] = useState(0);
   const [modalVisible, setModalVisible] = useState(false);
-  const [logoutModalVisible, setLogoutModalVisible] = useState(false);
   const spinAnim = useRef(new Animated.Value(0)).current;
   const ws = useRef(null);
   const reconnectTimer = useRef(null);
-  const scrollRef = useRef(null); // for auto-scroll
+  const isManuallyClosed = useRef(false);
 
-  // ✅ Handle Android Back Button (Show logout confirmation)
+  // Prevent accidental exit
   useEffect(() => {
-    const backHandler = BackHandler.addEventListener("hardwareBackPress", () => {
-      setLogoutModalVisible(true);
-      return true;
-    });
+    const backHandler = BackHandler.addEventListener("hardwareBackPress", () => true);
     return () => backHandler.remove();
   }, []);
 
-  const handleLogout = async () => {
-    await AsyncStorage.removeItem("userToken");
-    navigation.replace("Login");
-  };
-
-  // ✅ Connect WebSocket
+  // ✅ WebSocket connection (no infinite reconnect loop)
   const connectWebSocket = async () => {
     const token = await AsyncStorage.getItem("userToken");
-    if (!token) {
-      console.warn("⚠️ No token found in storage. Please log in again.");
-      return;
-    }
+    if (!token) return;
 
-    const wsUrl = `ws://172.22.102.217:8000/ws/soil/?token=${token}`;
-    ws.current = new WebSocket(wsUrl);
+    if (ws.current && ws.current.readyState === WebSocket.OPEN) return; // already connected
 
-    ws.current.onopen = () => console.log("✅ Soil WebSocket connected");
-    ws.current.onmessage = (e) => {
+    clearTimeout(reconnectTimer.current);
+    const socket = new WebSocket(`ws://192.168.1.23:8000/ws/soil/?token=${token}`);
+    ws.current = socket;
+
+    socket.onopen = () => console.log("✅ Connected to Soil WebSocket");
+
+    socket.onmessage = (e) => {
       try {
         const msg = JSON.parse(e.data);
         if (msg.type === "soil_update") {
           const data = msg.data;
+          const parsed = {};
+          for (let k in data) parsed[k] = parseFloat(data[k]) || null;
 
-          // ✅ Validate all values (avoid NaN/Infinity)
-          const validData = {};
-          for (let key in data) {
-            const val = parseFloat(data[key]);
-            validData[key] = isNaN(val) || !isFinite(val) ? null : val;
-          }
+          setSoilData(parsed);
 
-          setSoilData(validData);
+          const now = new Date();
+          setLatestTime(now.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          }));
 
-          // ✅ Update chart (ensure unique timestamps)
           setChartData((prev) => {
-            const now = new Date();
-            const timestamp = now.toLocaleTimeString([], {
-              hour: "2-digit",
-              minute: "2-digit",
-              second: "2-digit",
-            });
-
-            const limit = 30; // show last 30 readings
-            const updatedLabels = [...prev.labels, timestamp].slice(-limit);
-
-            const newData = {
-              labels: updatedLabels,
-              temperature: [...prev.temperature, validData.temperature ?? 0].slice(-limit),
-              ph: [...prev.ph, validData.ph ?? 0].slice(-limit),
-              nitrogen: [...prev.nitrogen, validData.nitrogen ?? 0].slice(-limit),
-              phosphorus: [...prev.phosphorus, validData.phosphorus ?? 0].slice(-limit),
-              potassium: [...prev.potassium, validData.potassium ?? 0].slice(-limit),
+            const limit = 10;
+            return {
+              labels: Array(limit).fill(""),
+              temperature: [...prev.temperature, parsed.temperature ?? 0].slice(-limit),
+              ph: [...prev.ph, parsed.ph ?? 0].slice(-limit),
+              nitrogen: [...prev.nitrogen, parsed.nitrogen ?? 0].slice(-limit),
+              phosphorus: [...prev.phosphorus, parsed.phosphorus ?? 0].slice(-limit),
+              potassium: [...prev.potassium, parsed.potassium ?? 0].slice(-limit),
             };
-
-            // ✅ Auto-scroll to right (latest data)
-            setTimeout(() => {
-              scrollRef.current?.scrollToEnd({ animated: true });
-            }, 3);
-
-            return newData;
           });
         }
+
+        if (msg.type === "notification") setNotifCount((p) => p + 1);
       } catch (err) {
-        console.error("❌ Failed to parse soil data:", err);
+        console.error("Parse Error:", err);
       }
     };
-    ws.current.onerror = (err) => console.error("❌ Soil WS error:", err?.message || err);
-    ws.current.onclose = () => {
-      console.warn("⚠️ Soil WebSocket disconnected, retrying in 5s...");
-      reconnectTimer.current = setTimeout(connectWebSocket, 5000);
+
+    socket.onerror = (err) => console.error("WebSocket error:", err.message);
+    socket.onclose = () => {
+      if (!isManuallyClosed.current) {
+        console.log("Reconnecting in 5s...");
+        reconnectTimer.current = setTimeout(connectWebSocket, 5000);
+      }
     };
   };
 
-  // ✅ WebSocket + Animation Setup
   useEffect(() => {
     connectWebSocket();
     Animated.loop(
       Animated.timing(spinAnim, {
         toValue: 1,
-        duration: 1000,
+        duration: 1500,
         easing: Easing.linear,
         useNativeDriver: true,
       })
     ).start();
 
     return () => {
-      ws.current?.close();
+      isManuallyClosed.current = true;
       clearTimeout(reconnectTimer.current);
+      ws.current?.close();
     };
   }, []);
 
-  // ✅ Automatically store readings to backend
-  useEffect(() => {
-    if (soilData) {
-      fetch("http://172.22.102.217:8000/api/store-reading/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(soilData),
-      }).catch((err) => console.error("❌ Sensor Store Error:", err));
-    }
-  }, [soilData]);
-
   const renderDataBox = (label, value, unit, type) => (
-    <View style={[styles.individualBox, { backgroundColor: getConditionColor(value, type) }]}>
-      <Text style={styles.dataText}>
-        {label}: {value != null ? value : "N/A"}
-        {unit}
-      </Text>
+    <View style={[styles.dataBox, { backgroundColor: getConditionColor(value, type) }]}>
+      <Ionicons name={thresholds[type].icon} size={24} color="#3C4D29" style={{ marginBottom: 4 }} />
+      <Text style={styles.dataLabel}>{label}</Text>
+      <Text style={styles.dataValue}>{value != null ? `${value}${unit}` : "N/A"}</Text>
     </View>
   );
 
-  const renderAllStatuses = () => {
-    if (!soilData) return <Text>No data available</Text>;
-    return (
-      <View style={styles.modalView}>
-        <Text style={styles.modalTitle}>Soil Health Overview</Text>
-        <ScrollView showsVerticalScrollIndicator={false}>
-          {Object.keys(thresholds).map((type) => {
-            const info = thresholds[type];
-            const value = soilData[type];
-            const bgColor = getConditionColor(value, type);
-            return (
-              <View key={type} style={[styles.statusCard, { backgroundColor: bgColor }]}>
-                <View style={styles.statusHeader}>
-                  <Ionicons name={info.icon} size={22} color="#333" style={styles.statusIcon} />
-                  <Text style={styles.statusTitle}>{type.toUpperCase()}</Text>
-                </View>
-                <Text style={styles.statusValue}>
-                  Current: {value ?? "N/A"}
-                  {info.unit}
-                </Text>
-                <Text style={styles.statusRange}>
-                  Ideal Range: {info.good[0]} – {info.good[1]} {info.unit}
-                </Text>
-              </View>
-            );
-          })}
-        </ScrollView>
-
-        <Pressable style={styles.closeButton} onPress={() => setModalVisible(false)}>
-          <Text style={styles.closeButtonText}>Close</Text>
-        </Pressable>
-      </View>
-    );
-  };
-
-  // ✅ Chart section (scrollable + auto-scroll)
-  const renderChart = () => {
-    if (chartData.temperature.length === 0) {
-      return <Text style={styles.waitingText}>Waiting for live data...</Text>;
-    }
-
-    const totalPoints = chartData.labels.length;
-    const chartWidth = Math.max(screenWidth, totalPoints * 120);
-
-    return (
-      <ScrollView
-        horizontal
-        ref={scrollRef}
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: 10 }}
-      >
+  const renderChart = () => (
+    <View style={styles.chartContainer}>
+      <Text style={styles.sectionTitle}> Real-Time Soil Chart</Text>
+      {chartData.temperature.length === 0 ? (
+        <Text style={styles.waitingText}>Waiting for live data...</Text>
+      ) : (
         <LineChart
           data={{
             labels: chartData.labels,
             datasets: [
-              { data: chartData.temperature, color: () => "#e74c3c", strokeWidth: 2 },
-              { data: chartData.ph, color: () => "#3498db", strokeWidth: 2 },
-              { data: chartData.nitrogen, color: () => "#2ecc71", strokeWidth: 2 },
-              { data: chartData.phosphorus, color: () => "#f39c12", strokeWidth: 2 },
-              { data: chartData.potassium, color: () => "#9b59b6", strokeWidth: 2 },
+              { data: chartData.temperature, color: () => "#e74c3c" },
+              { data: chartData.ph, color: () => "#3498db" },
+              { data: chartData.nitrogen, color: () => "#2ecc71" },
+              { data: chartData.phosphorus, color: () => "#f39c12" },
+              { data: chartData.potassium, color: () => "#9b59b6" },
             ],
             legend: ["Temp", "pH", "N", "P", "K"],
           }}
-          width={chartWidth}
-          height={250}
+          width={screenWidth - 40}
+          height={240}
           chartConfig={{
-            backgroundColor: "#E6F9D5",
-            backgroundGradientFrom: "#A8E6CF",
-            backgroundGradientTo: "#DCEDC1",
+            backgroundColor: "#F8FFF4",
+            backgroundGradientFrom: "#D9FDD3",
+            backgroundGradientTo: "#F1F8E9",
             decimalPlaces: 2,
-            color: (opacity = 1) => `rgba(0,0,0,${opacity})`,
-            labelColor: (opacity = 1) => `rgba(0,0,0,${opacity})`,
-            propsForDots: { r: "4" },
-            propsForBackgroundLines: { strokeDasharray: "" },
+            color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+            labelColor: () => "#333",
           }}
           bezier
-          style={{ borderRadius: 15, marginVertical: 10 }}
+          style={styles.chartStyle}
         />
-      </ScrollView>
-    );
-  };
+      )}
+      <Text style={styles.timeText}>Time Update: {latestTime}</Text>
+    </View>
+  );
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scrollContainer}>
-        {/* Header */}
-        <View style={styles.header}>
-          <Image source={require("../../images/logo.png")} style={styles.logo} resizeMode="contain" />
-          <Text style={styles.title}>Real-Time Chart</Text>
-          <TouchableOpacity onPress={() => navigation.navigate("Notifications")}>
-            <Ionicons name="notifications-outline" size={24} color="#4A6B3E" />
-          </TouchableOpacity>
-        </View>
+      {/* ✅ HEADER (center title, icons each side) */}
+      <View style={styles.header}>
+        <Image source={require("../../images/logo.png")} style={styles.logo} />
+        <Text style={styles.headerTitle}>Soil Health Monitor</Text>
+        <TouchableOpacity
+          onPress={() => {
+            navigation.navigate("Notifications");
+            setNotifCount(0);
+          }}
+          style={{ position: "relative" }}
+        >
+          <Ionicons name="notifications-outline" size={28} color="#3B4E2E" />
+          {notifCount > 0 && (
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>{notifCount}</Text>
+            </View>
+          )}
+        </TouchableOpacity>
+      </View>
 
+      <ScrollView contentContainerStyle={styles.scrollContainer}>
         {renderChart()}
 
-        <View style={styles.statusHeaderContainer}>
-          <Text style={styles.liveTitle}>Soil Health Status</Text>
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>🌿 Soil Health Status</Text>
         </View>
 
         {soilData ? (
           <View style={styles.readingsContainer}>
             {renderDataBox("Temperature", soilData.temperature, "°C", "temperature")}
             {renderDataBox("pH Level", soilData.ph, "", "ph")}
-            {renderDataBox("Nitrogen", soilData.nitrogen, "", "nitrogen")}
-            {renderDataBox("Phosphorus (P)", soilData.phosphorus, "", "phosphorus")}
-            {renderDataBox("Potassium (K)", soilData.potassium, "", "potassium")}
-
-            <View style={styles.buttonRow}>
-              <TouchableOpacity style={styles.summaryButton} onPress={() => navigation.navigate("SoilLog")}>
-                <Text style={styles.summaryButtonText}>Summary Status</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity style={styles.summaryButton} onPress={() => setModalVisible(true)}>
-                <Text style={styles.summaryButtonText}>View All Status</Text>
-              </TouchableOpacity>
-            </View>
+            {renderDataBox("Nitrogen", soilData.nitrogen, " mg/kg", "nitrogen")}
+            {renderDataBox("Phosphorus", soilData.phosphorus, " mg/kg", "phosphorus")}
+            {renderDataBox("Potassium", soilData.potassium, " mg/kg", "potassium")}
           </View>
         ) : (
-          <Text style={styles.waitingText}>Waiting for live data...</Text>
+          <Text style={styles.waitingText}>Waiting for data...</Text>
         )}
+
+        <TouchableOpacity style={styles.viewAllButton} onPress={() => setModalVisible(true)}>
+          <Text style={styles.viewAllText}>View Detailed Report</Text>
+        </TouchableOpacity>
       </ScrollView>
 
-      {/* Bottom menu */}
-      <View style={styles.menuContainer}>
-        <TouchableOpacity style={styles.menuButton}>
-          <Ionicons name="home-outline" size={22} color="#999" />
-          <Text style={[styles.menuText, { color: "#999" }]}>Home</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.menuButton} onPress={() => navigation.navigate("Profile")}>
-          <Ionicons name="person-outline" size={22} color="#4A6B3E" />
-          <Text style={styles.menuText}>Profile</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.menuButton} onPress={() => navigation.navigate("Map")}>
-          <Ionicons name="map-outline" size={22} color="#4A6B3E" />
-          <Text style={styles.menuText}>Map</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.menuButton} onPress={() => navigation.navigate("Guide")}>
-          <Ionicons name="book-outline" size={22} color="#4A6B3E" />
-          <Text style={styles.menuText}>Guide</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.menuButton} onPress={() => navigation.navigate("SoilLog")}>
-          <Ionicons name="document-text-outline" size={22} color="#4A6B3E" />
-          <Text style={styles.menuText}>Soil Log</Text>
-        </TouchableOpacity>
+      {/* FOOTER NAV */}
+      <View style={styles.footer}>
+        {[
+          { name: "home-outline", label: "Home" },
+          { name: "person-outline", label: "Profile", route: "Profile" },
+          { name: "map-outline", label: "Map", route: "Map" },
+          { name: "book-outline", label: "Guide", route: "Guide" },
+          { name: "document-text-outline", label: "Soil Log", route: "SoilLog" },
+        ].map((item, i) => (
+          <TouchableOpacity
+            key={i}
+            style={styles.footerBtn}
+            onPress={() => item.route && navigation.navigate(item.route)}
+          >
+            <Ionicons name={item.name} size={22} color="#4A6B3E" />
+            <Text style={styles.footerText}>{item.label}</Text>
+          </TouchableOpacity>
+        ))}
       </View>
 
-      {/* Modals */}
+      {/* MODAL */}
       <Modal transparent visible={modalVisible} animationType="slide">
-        <View style={styles.modalOverlay}>{renderAllStatuses()}</View>
-      </Modal>
-
-      <Modal transparent visible={logoutModalVisible} animationType="fade">
         <View style={styles.modalOverlay}>
-          <View style={styles.logoutModal}>
-            <Text style={styles.logoutText}>Are you sure you want to log out?</Text>
-            <View style={styles.logoutButtons}>
-              <Pressable
-                style={[styles.logoutButton, { backgroundColor: "#ccc" }]}
-                onPress={() => setLogoutModalVisible(false)}
-              >
-                <Text style={styles.logoutButtonText}>Cancel</Text>
-              </Pressable>
-              <Pressable
-                style={[styles.logoutButton, { backgroundColor: "#4A6B3E" }]}
-                onPress={handleLogout}
-              >
-                <Text style={[styles.logoutButtonText, { color: "#fff" }]}>Log Out</Text>
-              </Pressable>
-            </View>
+          <View style={styles.modalBox}>
+            <Text style={styles.modalTitle}>Detailed Soil Overview</Text>
+            <ScrollView>
+              {Object.keys(thresholds).map((type) => {
+                const info = thresholds[type];
+                const value = soilData?.[type];
+                return (
+                  <View
+                    key={type}
+                    style={[styles.statusCard, { backgroundColor: getConditionColor(value, type) }]}
+                  >
+                    <View style={{ flexDirection: "row", alignItems: "center" }}>
+                      <Ionicons name={info.icon} size={22} color="#2F4F2F" />
+                      <Text style={styles.statusTitle}>{type.toUpperCase()}</Text>
+                    </View>
+                    <Text style={styles.statusValue}>
+                      Current: {value ?? "N/A"}
+                      {info.unit}
+                    </Text>
+                    <Text style={styles.statusRange}>
+                      Ideal Range: {info.good[0]} - {info.good[1]} {info.unit}
+                    </Text>
+                  </View>
+                );
+              })}
+            </ScrollView>
+            <Pressable style={styles.closeBtn} onPress={() => setModalVisible(false)}>
+              <Text style={styles.closeText}>Close</Text>
+            </Pressable>
           </View>
         </View>
       </Modal>
     </SafeAreaView>
   );
-};
+}
 
-export default Home;
-
-// (Keep your styles below unchanged)
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#E6F9D5" },
-  scrollContainer: { paddingBottom: 100 },
+  container: { flex: 1, backgroundColor: "#F1F8E9" },
+  scrollContainer: { paddingBottom: 120 },
   header: {
     flexDirection: "row",
     alignItems: "center",
-    paddingTop: 40,
-    paddingHorizontal: 20,
     justifyContent: "space-between",
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+    backgroundColor: "#D0E8B5",
+    elevation: 4,
   },
   logo: { width: 40, height: 40 },
-  title: { fontSize: 22, fontWeight: "bold", color: "#4A6B3E" },
-  liveTitle: { fontSize: 18, fontWeight: "600", marginBottom: 15, color: "#3B4E2E" },
-  waitingText: { marginTop: 10, fontSize: 16, color: "#555", textAlign: "center" },
-  readingsContainer: { width: "90%", alignSelf: "center", marginBottom: 20 },
-  individualBox: { padding: 15, borderRadius: 12, marginBottom: 10, elevation: 2 },
-  dataText: { fontSize: 15, color: "#333" },
-  statusHeaderContainer: { flexDirection: "row", justifyContent: "center", alignItems: "center", marginTop: 15 },
-  buttonRow: { flexDirection: "row", justifyContent: "center", marginTop: 10 },
-  summaryButton: { backgroundColor: "#4A6B3E", paddingVertical: 10, paddingHorizontal: 16, borderRadius: 10, marginHorizontal: 8, elevation: 2 },
-  summaryButtonText: { color: "#fff", fontWeight: "600", fontSize: 13 },
-  modalOverlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.4)", justifyContent: "center", alignItems: "center" },
-  modalView: { backgroundColor: "#fff", padding: 20, borderRadius: 15, width: "85%", maxHeight: "80%", elevation: 5 },
-  modalTitle: { fontSize: 18, fontWeight: "bold", marginBottom: 15, textAlign: "center" },
-  statusCard: { padding: 15, borderRadius: 12, marginBottom: 12 },
-  statusHeader: { flexDirection: "row", alignItems: "center", marginBottom: 5 },
-  statusIcon: { marginRight: 8 },
-  statusTitle: { fontSize: 16, fontWeight: "600" },
-  statusValue: { fontSize: 14, marginBottom: 2 },
-  statusRange: { fontSize: 13, color: "#555" },
-  closeButton: { marginTop: 15, backgroundColor: "#4A6B3E", paddingHorizontal: 20, paddingVertical: 10, borderRadius: 10, alignSelf: "center" },
-  closeButtonText: { color: "#fff", fontWeight: "600" },
-  logoutModal: { backgroundColor: "#fff", padding: 25, borderRadius: 15, width: "80%", alignItems: "center" },
-  logoutText: { fontSize: 16, fontWeight: "600", marginBottom: 15, textAlign: "center" },
-  logoutButtons: { flexDirection: "row", justifyContent: "space-between", width: "80%" },
-  logoutButton: { paddingVertical: 10, paddingHorizontal: 25, borderRadius: 10 },
-  logoutButtonText: { fontWeight: "600" },
-  menuContainer: {
+  headerTitle: { fontSize: 20, fontWeight: "bold", color: "#2E4723", textAlign: "center" },
+  badge: {
     position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
+    top: -4,
+    right: -6,
+    backgroundColor: "#E53935",
+    borderRadius: 10,
+    width: 18,
+    height: 18,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  badgeText: { color: "#fff", fontSize: 10, fontWeight: "bold" },
+  chartContainer: {
+    backgroundColor: "#fff",
+    margin: 16,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 12,
+    shadowColor: "#000",
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  chartStyle: { borderRadius: 12 },
+  sectionHeader: { alignItems: "center", marginVertical: 10 },
+  sectionTitle: { fontSize: 18, fontWeight: "bold", color: "#3B4E2E", textAlign: "center" },
+  readingsContainer: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: 10,
+    paddingHorizontal: 10,
+  },
+  dataBox: {
+    width: "45%",
+    borderRadius: 14,
+    paddingVertical: 12,
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOpacity: 0.15,
+    shadowRadius: 5,
+    elevation: 2,
+  },
+  dataLabel: { fontSize: 14, color: "#2F4F2F" },
+  dataValue: { fontSize: 16, fontWeight: "bold", color: "#1B4332" },
+  waitingText: { textAlign: "center", marginVertical: 10, color: "#666" },
+  viewAllButton: {
+    backgroundColor: "#4A6B3E",
+    padding: 12,
+    marginTop: 15,
+    marginHorizontal: 60,
+    borderRadius: 12,
+    alignItems: "center",
+  },
+  viewAllText: { color: "#fff", fontWeight: "bold" },
+  timeText: { textAlign: "center", fontSize: 13, marginTop: 4, color: "#444" },
+  footer: {
     flexDirection: "row",
     justifyContent: "space-around",
-    paddingVertical: 12,
-    borderTopWidth: 1,
-    borderTopColor: "#ccc",
+    alignItems: "center",
     backgroundColor: "#fff",
+    borderTopWidth: 1,
+    borderColor: "#ccc",
+    paddingVertical: 8,
+    position: "absolute",
+    bottom: 0,
+    width: "100%",
   },
-  menuButton: { alignItems: "center" },
-  menuText: { fontSize: 13, marginTop: 4, color: "#4A6B3E" },
+  footerBtn: { alignItems: "center" },
+  footerText: { fontSize: 12, color: "#4A6B3E" },
+  modalOverlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.4)", justifyContent: "center", alignItems: "center" },
+  modalBox: { backgroundColor: "#fff", borderRadius: 15, padding: 20, width: "85%", maxHeight: "80%" },
+  modalTitle: { fontSize: 20, fontWeight: "bold", color: "#3B4E2E", marginBottom: 10, textAlign: "center" },
+  statusCard: { padding: 10, borderRadius: 10, marginBottom: 10 },
+  statusTitle: { fontSize: 15, fontWeight: "bold", marginLeft: 6, color: "#2F4F2F" },
+  statusValue: { color: "#333", fontSize: 13 },
+  statusRange: { color: "#555", fontSize: 12 },
+  closeBtn: { backgroundColor: "#4A6B3E", padding: 10, borderRadius: 10, marginTop: 10, alignSelf: "center" },
+  closeText: { color: "#fff", fontWeight: "bold" },
 });

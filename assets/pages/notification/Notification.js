@@ -113,7 +113,7 @@ export default function NotificationScreen() {
           return;
         }
 
-        const wsUrl = `ws://172.22.102.217:8000/ws/notifications/?token=${token}`;
+        const wsUrl = `ws://192.168.1.23:8000/ws/notifications/?token=${token}`;
         console.log("🔌 Connecting to:", wsUrl);
 
         ws.current = new WebSocket(wsUrl);

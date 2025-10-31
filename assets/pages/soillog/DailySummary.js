@@ -35,7 +35,7 @@ export default function DailySummary() {
       if (!token) throw new Error("Missing token. Please log in again.");
 
       const response = await fetch(
-        `http://172.22.102.217:8000/api/soil-summary/?date=${selectedDate}`,
+        `http://192.168.1.23:8000/api/soil-summary/?date=${selectedDate}`,
         {
           method: "GET",
           headers: {
