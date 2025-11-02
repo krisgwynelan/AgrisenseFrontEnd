@@ -8,13 +8,14 @@ import {
   ActivityIndicator,
   TouchableOpacity,
   Animated,
+  Alert,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LinearGradient } from "expo-linear-gradient";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 
-// ✅ Decode JWT Token to extract user ID
+// Decode JWT Token
 const decodeToken = (token) => {
   try {
     const payload = token.split(".")[1];
@@ -26,8 +27,48 @@ const decodeToken = (token) => {
   }
 };
 
-// ✅ Single notification card
-function NotificationItem({ item, navigation }) {
+// AsyncStorage helper
+const addNotification = async (userId, notification) => {
+  try {
+    const key = `notifications_${userId}`;
+    const stored = await AsyncStorage.getItem(key);
+    const arr = stored ? JSON.parse(stored) : [];
+    const updated = [notification, ...arr];
+    await AsyncStorage.setItem(key, JSON.stringify(updated));
+    return updated;
+  } catch (err) {
+    console.error("❌ Failed to store notification:", err);
+    return [];
+  }
+};
+
+const getNotifications = async (userId) => {
+  try {
+    const key = `notifications_${userId}`;
+    const stored = await AsyncStorage.getItem(key);
+    return stored ? JSON.parse(stored) : [];
+  } catch (err) {
+    console.error("❌ Failed to get notifications:", err);
+    return [];
+  }
+};
+
+// Delete specific notification
+const deleteNotification = async (userId, notifId, setNotifications) => {
+  try {
+    const key = `notifications_${userId}`;
+    const stored = await AsyncStorage.getItem(key);
+    const arr = stored ? JSON.parse(stored) : [];
+    const updated = arr.filter((n) => n.id !== notifId);
+    await AsyncStorage.setItem(key, JSON.stringify(updated));
+    setNotifications(updated);
+  } catch (err) {
+    console.error("❌ Failed to delete notification:", err);
+  }
+};
+
+// Notification Item
+function NotificationItem({ item, navigation, onDelete }) {
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -40,36 +81,50 @@ function NotificationItem({ item, navigation }) {
 
   const handlePress = () => {
     navigation.navigate("DailySummary", {
+      summary: item.summary,
       selectedDate: new Date(item.date).toISOString().split("T")[0],
-      summary: item.summary, // ✅ Pass the summary data too
     });
+  };
+
+  const confirmDelete = () => {
+    Alert.alert(
+      "Delete Notification",
+      "Are you sure you want to delete this notification?",
+      [
+        { text: "Cancel", style: "cancel" },
+        { text: "Delete", style: "destructive", onPress: onDelete },
+      ]
+    );
   };
 
   return (
     <Animated.View style={{ opacity: fadeAnim }}>
-      <TouchableOpacity
-        style={styles.notificationItem}
-        onPress={handlePress}
-        activeOpacity={0.9}
-      >
-        <View style={styles.iconContainer}>
-          <MaterialCommunityIcons name="leaf" size={32} color="#43A047" />
-        </View>
-
-        <View style={styles.textContainer}>
-          <Text style={styles.title}>{item.title || "🌿 Soil Update"}</Text>
-          <Text style={styles.message} numberOfLines={2}>
-            {item.message || "No message content"}
-          </Text>
-
-          <View style={styles.footerRow}>
-            <MaterialCommunityIcons name="clock-outline" size={14} color="#777" />
-            <Text style={styles.timestamp}>
-              {item.date ? new Date(item.date).toLocaleString() : "No date available"}
-            </Text>
+      <View style={styles.notificationItem}>
+        <TouchableOpacity style={{ flex: 1 }} onPress={handlePress} activeOpacity={0.9}>
+          <View style={styles.rowContainer}>
+            <View style={styles.iconContainer}>
+              <MaterialCommunityIcons name="leaf" size={32} color="#43A047" />
+            </View>
+            <View style={styles.textContainer}>
+              <Text style={styles.title}>{item.title || "🌿 Soil Update"}</Text>
+              <Text style={styles.message} numberOfLines={2}>
+                {item.message || "No message content"}
+              </Text>
+              <View style={styles.footerRow}>
+                <MaterialCommunityIcons name="clock-outline" size={14} color="#777" />
+                <Text style={styles.timestamp}>
+                  {item.date ? new Date(item.date).toLocaleString() : "No date"}
+                </Text>
+              </View>
+            </View>
           </View>
-        </View>
-      </TouchableOpacity>
+        </TouchableOpacity>
+
+        {/* Delete Button */}
+        <TouchableOpacity style={styles.deleteButton} onPress={confirmDelete}>
+          <MaterialCommunityIcons name="delete-outline" size={24} color="#D32F2F" />
+        </TouchableOpacity>
+      </View>
     </Animated.View>
   );
 }
@@ -80,130 +135,116 @@ export default function NotificationScreen() {
   const ws = useRef(null);
   const navigation = useNavigation();
   const [userId, setUserId] = useState(null);
+  const reconnectTimer = useRef(null);
 
-  // 🔹 Load notifications for this specific user
+  // Load notifications from AsyncStorage
   useEffect(() => {
     const loadNotifications = async () => {
-      try {
-        const token = await AsyncStorage.getItem("userToken");
-        if (!token) return;
-        const id = decodeToken(token);
-        if (!id) return;
+      const token = await AsyncStorage.getItem("userToken");
+      if (!token) return;
+      const id = decodeToken(token);
+      if (!id) return;
+      setUserId(id);
 
-        setUserId(id);
-
-        const stored = await AsyncStorage.getItem(`notifications_${id}`);
-        if (stored) setNotifications(JSON.parse(stored));
-      } catch (err) {
-        console.error("❌ Failed to load notifications:", err);
-      }
+      const stored = await getNotifications(id);
+      setNotifications(stored);
     };
     loadNotifications();
   }, []);
 
-  // 🔹 Setup WebSocket connection
+  // WebSocket connection with auto-reconnect
   useEffect(() => {
     if (!userId) return;
 
     const connectWebSocket = async () => {
-      try {
-        const token = await AsyncStorage.getItem("userToken");
-        if (!token) {
-          console.warn("⚠️ No token found in AsyncStorage");
-          return;
+      const token = await AsyncStorage.getItem("userToken");
+      if (!token) return;
+
+      ws.current = new WebSocket(`ws://192.168.125.51:8000/ws/notifications/?token=${token}`);
+
+      ws.current.onopen = () => {
+        console.log("✅ WebSocket connected!");
+        setConnected(true);
+        if (reconnectTimer.current) {
+          clearTimeout(reconnectTimer.current);
+          reconnectTimer.current = null;
         }
+      };
 
-        const wsUrl = `ws://192.168.1.23:8000/ws/notifications/?token=${token}`;
-        console.log("🔌 Connecting to:", wsUrl);
+      ws.current.onmessage = async (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          const msg = data.message || data;
+          const summaryData = msg.summary || data.summary || {};
 
-        ws.current = new WebSocket(wsUrl);
+          const safeSummary = {
+            temperature: summaryData.temperature || 0,
+            ph: summaryData.ph || 0,
+            nitrogen: summaryData.nitrogen || 0,
+            phosphorus: summaryData.phosphorus || 0,
+            potassium: summaryData.potassium || 0,
+          };
 
-        ws.current.onopen = () => {
-          console.log("✅ WebSocket connected!");
-          setConnected(true);
-        };
+          const now = new Date().toISOString();
+          const newNotif = {
+            id: Date.now().toString(),
+            title: msg.title || "🌿 Soil Notification",
+            message: typeof msg === "object" ? msg.message || "No message" : msg.toString(),
+            summary: safeSummary,
+            date: msg.date || now,
+          };
 
-        ws.current.onmessage = async (event) => {
-          console.log("📩 Message received:", event.data);
+          const updated = await addNotification(userId, newNotif);
+          setNotifications(updated);
+        } catch (err) {
+          console.error("❌ Error parsing WebSocket message:", err);
+        }
+      };
 
-          try {
-            const data = JSON.parse(event.data);
-            const msg = data.message || data;
+      ws.current.onclose = () => {
+        console.warn("⚠️ WebSocket disconnected");
+        setConnected(false);
+        if (!reconnectTimer.current) {
+          reconnectTimer.current = setTimeout(connectWebSocket, 5000);
+        }
+      };
 
-            // ✅ Ensure summary data is extracted properly
-            const summaryData =
-              msg.summary ||
-              data.summary ||
-              (typeof msg === "object" && msg.note ? msg : {});
-
-            const now = new Date().toISOString();
-            const newNotif = {
-              id: Date.now().toString(),
-              title: msg.title || "🌿 Soil Notification",
-              message:
-                typeof msg === "object" ? msg.message || "No message" : msg.toString(),
-              summary: summaryData, // ✅ Fixed here
-              date: msg.date || now,
-            };
-
-            setNotifications((prev) => {
-              const updated = [newNotif, ...prev];
-              AsyncStorage.setItem(`notifications_${userId}`, JSON.stringify(updated));
-              return updated;
-            });
-
-            console.log("💾 Stored notification:", newNotif);
-          } catch (err) {
-            console.error("❌ Error parsing message:", err);
-          }
-        };
-
-        ws.current.onclose = () => {
-          console.warn("⚠️ WebSocket disconnected");
-          setConnected(false);
-        };
-
-        ws.current.onerror = (error) => {
-          console.error("⚠️ WebSocket error:", error);
-        };
-      } catch (err) {
-        console.error("❌ Error connecting WebSocket:", err);
-      }
+      ws.current.onerror = (error) => {
+        console.error("⚠️ WebSocket error:", error);
+        ws.current.close();
+      };
     };
 
     connectWebSocket();
-
     return () => {
-      if (ws.current) ws.current.close();
+      ws.current?.close();
+      if (reconnectTimer.current) clearTimeout(reconnectTimer.current);
     };
   }, [userId]);
 
   return (
     <LinearGradient colors={["#E8F5E9", "#FFFFFF"]} style={styles.container}>
       <SafeAreaView style={{ flex: 1 }}>
-        {/* Header */}
         <View style={styles.headerRow}>
-          <TouchableOpacity
-            onPress={() => navigation.goBack()}
-            style={styles.backButton}
-            activeOpacity={0.7}
-          >
+          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
             <MaterialCommunityIcons name="arrow-left" size={28} color="#2E7D32" />
           </TouchableOpacity>
           <Text style={styles.header}>Notifications</Text>
         </View>
 
-        {/* Connection Loader */}
         {!connected && (
           <ActivityIndicator size="large" color="#4CAF50" style={{ marginTop: 20 }} />
         )}
 
-        {/* Notification List */}
         <FlatList
           data={notifications}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
-            <NotificationItem item={item} navigation={navigation} />
+            <NotificationItem
+              item={item}
+              navigation={navigation}
+              onDelete={() => deleteNotification(userId, item.id, setNotifications)}
+            />
           )}
           ListEmptyComponent={
             <Text style={styles.emptyText}>No notifications yet 🌱</Text>
@@ -216,7 +257,7 @@ export default function NotificationScreen() {
   );
 }
 
-// ✅ Modern UI styles
+// Styles
 const styles = StyleSheet.create({
   container: { flex: 1 },
   headerRow: {
@@ -236,11 +277,9 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: "800",
     color: "#1B5E20",
-    letterSpacing: 0.5,
   },
   notificationItem: {
     flexDirection: "row",
-    alignItems: "flex-start",
     backgroundColor: "#FFFFFF",
     padding: 16,
     marginHorizontal: 15,
@@ -251,7 +290,10 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 3 },
     shadowRadius: 6,
     elevation: 3,
+    justifyContent: "space-between",
+    alignItems: "center",
   },
+  rowContainer: { flexDirection: "row", alignItems: "center", flex: 1 },
   iconContainer: {
     backgroundColor: "#E8F5E9",
     borderRadius: 50,
@@ -259,20 +301,14 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   textContainer: { flex: 1 },
-  title: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#2E7D32",
-    marginBottom: 2,
-  },
-  message: {
-    fontSize: 15,
-    color: "#333",
-    marginTop: 4,
-    lineHeight: 20,
-  },
+  title: { fontSize: 17, fontWeight: "700", color: "#2E7D32" },
+  message: { fontSize: 15, color: "#333", marginTop: 4 },
   footerRow: { flexDirection: "row", alignItems: "center", marginTop: 8 },
   timestamp: { fontSize: 12, color: "#777", marginLeft: 4 },
+  deleteButton: {
+    marginLeft: 10,
+    padding: 6,
+  },
   emptyText: {
     textAlign: "center",
     color: "#999",

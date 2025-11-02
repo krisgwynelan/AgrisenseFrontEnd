@@ -60,22 +60,39 @@ export default function Home({ navigation }) {
     return () => backHandler.remove();
   }, []);
 
-  // ✅ WebSocket connection (no infinite reconnect loop)
+  // Load notification count from AsyncStorage when page loads or focuses
+  useEffect(() => {
+    const loadNotif = async () => {
+      const storedCount = await AsyncStorage.getItem("notifCount");
+      if (storedCount) setNotifCount(parseInt(storedCount));
+    };
+
+    loadNotif();
+
+    const unsubscribe = navigation.addListener("focus", () => {
+      loadNotif();
+    });
+
+    return unsubscribe;
+  }, [navigation]);
+
+  // ✅ WebSocket connection
   const connectWebSocket = async () => {
     const token = await AsyncStorage.getItem("userToken");
     if (!token) return;
 
-    if (ws.current && ws.current.readyState === WebSocket.OPEN) return; // already connected
+    if (ws.current && ws.current.readyState === WebSocket.OPEN) return;
 
     clearTimeout(reconnectTimer.current);
-    const socket = new WebSocket(`ws://192.168.1.23:8000/ws/soil/?token=${token}`);
+    const socket = new WebSocket(`ws://192.168.125.51:8000/ws/soil/?token=${token}`);
     ws.current = socket;
 
     socket.onopen = () => console.log("✅ Connected to Soil WebSocket");
 
-    socket.onmessage = (e) => {
+    socket.onmessage = async (e) => {
       try {
         const msg = JSON.parse(e.data);
+
         if (msg.type === "soil_update") {
           const data = msg.data;
           const parsed = {};
@@ -103,7 +120,13 @@ export default function Home({ navigation }) {
           });
         }
 
-        if (msg.type === "notification") setNotifCount((p) => p + 1);
+        if (msg.type === "notification") {
+          setNotifCount((p) => {
+            const newCount = p + 1;
+            AsyncStorage.setItem("notifCount", newCount.toString());
+            return newCount;
+          });
+        }
       } catch (err) {
         console.error("Parse Error:", err);
       }
@@ -146,7 +169,7 @@ export default function Home({ navigation }) {
 
   const renderChart = () => (
     <View style={styles.chartContainer}>
-      <Text style={styles.sectionTitle}> Real-Time Soil Chart</Text>
+      
       {chartData.temperature.length === 0 ? (
         <Text style={styles.waitingText}>Waiting for live data...</Text>
       ) : (
@@ -182,14 +205,14 @@ export default function Home({ navigation }) {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* ✅ HEADER (center title, icons each side) */}
       <View style={styles.header}>
         <Image source={require("../../images/logo.png")} style={styles.logo} />
         <Text style={styles.headerTitle}>Soil Health Monitor</Text>
         <TouchableOpacity
-          onPress={() => {
+          onPress={async () => {
             navigation.navigate("Notifications");
             setNotifCount(0);
+            await AsyncStorage.setItem("notifCount", "0");
           }}
           style={{ position: "relative" }}
         >

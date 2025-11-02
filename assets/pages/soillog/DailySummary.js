@@ -1,69 +1,32 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
   View,
   Text,
   StyleSheet,
-  ActivityIndicator,
-  TouchableOpacity,
   ScrollView,
-  Image,
   SafeAreaView,
   Dimensions,
+  Image,
 } from "react-native";
-import { useRoute, useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Progress from "react-native-progress";
 import { LineChart } from "react-native-chart-kit";
+import { useRoute, useNavigation } from "@react-navigation/native";
 
 const screenWidth = Dimensions.get("window").width;
 
 export default function DailySummary() {
   const route = useRoute();
   const navigation = useNavigation();
-  const { selectedDate } = route.params;
+  const { summary, selectedDate } = route.params; // <-- data comes from notification
 
-  const [summaryData, setSummaryData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  const fetchSummary = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const token = await AsyncStorage.getItem("userToken");
-      if (!token) throw new Error("Missing token. Please log in again.");
-
-      const response = await fetch(
-        `http://192.168.1.23:8000/api/soil-summary/?date=${selectedDate}`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      if (!response.ok) throw new Error(`Server error: ${response.status}`);
-
-      const result = await response.json();
-      if (result.data && result.data.length > 0) {
-        setSummaryData(result.data[result.data.length - 1]);
-      } else {
-        setError("No summary data found for this date.");
-      }
-    } catch (err) {
-      console.error("Fetch Error:", err);
-      setError("Failed to fetch summary data.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchSummary();
-  }, [selectedDate]);
+  if (!summary) {
+    return (
+      <SafeAreaView style={styles.center}>
+        <Text style={{ color: "red" }}>No summary data available 🌱</Text>
+      </SafeAreaView>
+    );
+  }
 
   const getColor = (key, value) => {
     switch (key) {
@@ -99,7 +62,6 @@ export default function DailySummary() {
   };
 
   const calculateOverallScore = () => {
-    if (!summaryData) return 0;
     const metrics = [
       { key: "temperature", min: 20, max: 35 },
       { key: "ph", min: 5.5, max: 7.5 },
@@ -110,7 +72,7 @@ export default function DailySummary() {
 
     let totalScore = 0;
     metrics.forEach((item) => {
-      const value = summaryData[item.key];
+      const value = summary[item.key];
       if (value < item.min || value > item.max) totalScore += 0;
       else if (
         value < item.min + (item.max - item.min) * 0.2 ||
@@ -127,42 +89,42 @@ export default function DailySummary() {
   const overallColor =
     overallScore >= 80 ? "#4CAF50" : overallScore >= 50 ? "#FFB84C" : "#FF4C4C";
 
-  const chartData =
-    summaryData && {
-      labels: ["Temp", "pH", "N", "P", "K"],
-      datasets: [
-        {
-          data: [
-            summaryData.temperature,
-            summaryData.ph,
-            summaryData.nitrogen,
-            summaryData.phosphorus,
-            summaryData.potassium,
-          ],
-          color: () => "#4A6B3E",
-          strokeWidth: 2,
-        },
-      ],
-    };
+  const chartData = {
+    labels: ["Temp", "pH", "N", "P", "K"],
+    datasets: [
+      {
+        data: [
+          summary.temperature,
+          summary.ph,
+          summary.nitrogen,
+          summary.phosphorus,
+          summary.potassium,
+        ],
+        color: () => "#4A6B3E",
+        strokeWidth: 2,
+      },
+    ],
+  };
 
-  const dotColors = summaryData
-    ? [
-        getColor("temperature", summaryData.temperature),
-        getColor("ph", summaryData.ph),
-        getColor("nitrogen", summaryData.nitrogen),
-        getColor("phosphorus", summaryData.phosphorus),
-        getColor("potassium", summaryData.potassium),
-      ]
-    : [];
+  const dotColors = [
+    getColor("temperature", summary.temperature),
+    getColor("ph", summary.ph),
+    getColor("nitrogen", summary.nitrogen),
+    getColor("phosphorus", summary.phosphorus),
+    getColor("potassium", summary.potassium),
+  ];
 
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView style={{ paddingBottom: 100 }}>
         {/* Header */}
         <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Ionicons name="arrow-back" size={24} color="#fff" />
-          </TouchableOpacity>
+          <Ionicons
+            name="arrow-back"
+            size={24}
+            color="#fff"
+            onPress={() => navigation.goBack()}
+          />
           <Text style={styles.headerText}>Daily Summary</Text>
           <Image source={require("../../images/logo.png")} style={styles.logo} />
         </View>
@@ -173,112 +135,93 @@ export default function DailySummary() {
           <Text style={styles.dateText}>{selectedDate}</Text>
         </View>
 
-        {/* Loading / Error */}
-        {loading ? (
-          <View style={styles.center}>
-            <ActivityIndicator size="large" color="#4A6B3E" />
-            <Text style={{ color: "#4A6B3E", marginTop: 8 }}>
-              Loading summary...
+        {/* Summary */}
+        <View style={styles.summaryCard}>
+          {/* Soil Health Score */}
+          <View style={{ alignItems: "center", marginBottom: 20 }}>
+            <Text style={styles.soilHealthLabel}>🌿 Soil Health Score</Text>
+            <Text style={[styles.soilHealthValue, { color: overallColor }]}>
+              {overallScore}% Healthy
             </Text>
+            <Progress.Bar
+              progress={overallScore / 100}
+              width={200}
+              height={12}
+              borderRadius={10}
+              color={overallColor}
+              unfilledColor="#E0E0E0"
+              style={{ marginTop: 8 }}
+            />
           </View>
-        ) : error ? (
-          <View style={styles.center}>
-            <Text style={{ color: "red", textAlign: "center" }}>{error}</Text>
-          </View>
-        ) : (
-          summaryData && (
-            <View style={styles.summaryCard}>
-              {/* Soil Health Score */}
-              <View style={{ alignItems: "center", marginBottom: 20 }}>
-                <Text style={styles.soilHealthLabel}>🌿 Soil Health Score</Text>
-                <Text style={[styles.soilHealthValue, { color: overallColor }]}>
-                  {overallScore}% Healthy
-                </Text>
+
+          {/* Metric bars */}
+          {[
+            { key: "temperature", label: "Temperature (°C)", min: 20, max: 35 },
+            { key: "ph", label: "pH Level", min: 5.5, max: 7.5 },
+            { key: "nitrogen", label: "Nitrogen (N)", min: 10, max: 50 },
+            { key: "phosphorus", label: "Phosphorus (P)", min: 5, max: 25 },
+            { key: "potassium", label: "Potassium (K)", min: 80, max: 250 },
+          ].map((item, i) => {
+            const value = summary[item.key];
+            const percent = getPercentage(value, item.min, item.max);
+            const color = getColor(item.key, value);
+            return (
+              <View key={i} style={styles.metricCard}>
+                <View style={styles.metricHeader}>
+                  <Text style={styles.metricLabel}>{item.label}</Text>
+                  <Text style={[styles.metricValue, { color }]}>
+                    {value} ({percent.toFixed(0)}%)
+                  </Text>
+                </View>
                 <Progress.Bar
-                  progress={overallScore / 100}
-                  width={200}
-                  height={12}
+                  progress={percent / 100}
+                  width={null}
+                  height={10}
                   borderRadius={10}
-                  color={overallColor}
+                  color={color}
                   unfilledColor="#E0E0E0"
-                  style={{ marginTop: 8 }}
                 />
               </View>
+            );
+          })}
 
-              {/* Metric bars */}
-              {[
-                { key: "temperature", label: "Temperature (°C)", min: 20, max: 35 },
-                { key: "ph", label: "pH Level", min: 5.5, max: 7.5 },
-                { key: "nitrogen", label: "Nitrogen (N)", min: 10, max: 50 },
-                { key: "phosphorus", label: "Phosphorus (P)", min: 5, max: 25 },
-                { key: "potassium", label: "Potassium (K)", min: 80, max: 250 },
-              ].map((item, i) => {
-                const value = summaryData[item.key];
-                const percent = getPercentage(value, item.min, item.max);
-                const color = getColor(item.key, value);
-                return (
-                  <View key={i} style={styles.metricCard}>
-                    <View style={styles.metricHeader}>
-                      <Text style={styles.metricLabel}>{item.label}</Text>
-                      <Text style={[styles.metricValue, { color }]}>
-                        {value} ({percent.toFixed(0)}%)
-                      </Text>
-                    </View>
-                    <Progress.Bar
-                      progress={percent / 100}
-                      width={null}
-                      height={10}
-                      borderRadius={10}
-                      color={color}
-                      unfilledColor="#E0E0E0"
-                    />
-                  </View>
-                );
-              })}
-
-              {/* Dynamic Graph */}
-              <Text style={styles.graphTitle}>📈 Summary Graph</Text>
-              <View style={styles.chartContainer}>
-                <LineChart
-                  data={chartData}
-                  width={screenWidth - 50}
-                  height={230}
-                  yAxisLabel=""
-                  chartConfig={{
-                    backgroundGradientFrom: "#E8F5E9",
-                    backgroundGradientTo: "#C8E6C9",
-                    decimalPlaces: 1,
-                    color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-                    labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-                    propsForDots: {
-                      r: "6",
-                      strokeWidth: "2",
-                      stroke: "#333",
-                    },
+          {/* Graph */}
+          <Text style={styles.graphTitle}>📈 Summary Graph</Text>
+          <View style={styles.chartContainer}>
+            <LineChart
+              data={chartData}
+              width={screenWidth - 50}
+              height={230}
+              yAxisLabel=""
+              chartConfig={{
+                backgroundGradientFrom: "#E8F5E9",
+                backgroundGradientTo: "#C8E6C9",
+                decimalPlaces: 1,
+                color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+                labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+                propsForDots: { r: "6", strokeWidth: "2", stroke: "#333" },
+              }}
+              bezier
+              withOuterLines={false}
+              withInnerLines={false}
+              style={styles.chartStyle}
+              renderDotContent={({ x, y, index }) => (
+                <View
+                  key={index}
+                  style={{
+                    position: "absolute",
+                    top: y - 5,
+                    left: x - 5,
+                    width: 10,
+                    height: 10,
+                    borderRadius: 5,
+                    backgroundColor: dotColors[index],
                   }}
-                  bezier
-                  withOuterLines={false}
-                  withInnerLines={false}
-                  style={styles.chartStyle}
-                  renderDotContent={({ x, y, index }) => (
-                    <View
-                      key={index}
-                      style={{
-                        position: "absolute",
-                        top: y - 5,
-                        left: x - 5,
-                        width: 10,
-                        height: 10,
-                        borderRadius: 5,
-                        backgroundColor: dotColors[index],
-                      }}
-                    />
-                  )}
                 />
-              </View>
-            </View>
-          )
-        )}
+              )}
+            />
+          </View>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -306,7 +249,6 @@ const styles = StyleSheet.create({
   },
   dateLabel: { fontWeight: "bold", fontSize: 14, color: "#4A6B3E" },
   dateText: { fontSize: 16, color: "#333", marginTop: 3 },
-  center: { alignItems: "center", justifyContent: "center", marginTop: 30 },
   summaryCard: {
     backgroundColor: "#fff",
     marginHorizontal: 20,
@@ -339,7 +281,6 @@ const styles = StyleSheet.create({
     marginTop: 10,
     paddingVertical: 10,
   },
-  chartStyle: {
-    borderRadius: 15,
-  },
+  chartStyle: { borderRadius: 15 },
+  center: { flex: 1, alignItems: "center", justifyContent: "center" },
 });
