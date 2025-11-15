@@ -32,7 +32,7 @@ export default function SoilLog() {
         const token = await AsyncStorage.getItem("userToken");
         if (!token) return;
 
-        const res = await fetch("http://192.168.125.51:8000/api/soil-summary/", {
+        const res = await fetch("http://192.168.1.23:8000/api/soil-summary/", {
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
@@ -61,7 +61,7 @@ export default function SoilLog() {
         const token = await AsyncStorage.getItem("userToken");
         if (!token) return;
 
-        const wsUrl = `ws://192.168.125.51:8000/ws/soil/?token=${token}`;
+        const wsUrl = `ws://192.168.1.23:8000/ws/soil/?token=${token}`;
         socketRef.current = new WebSocket(wsUrl);
 
         socketRef.current.onopen = () =>
@@ -120,7 +120,7 @@ export default function SoilLog() {
 
       // 🔹 Step 1: Fetch Celery-generated summary for this date
       const res = await fetch(
-        `http://192.168.125.51:8000/api/soil-summary/?date=${selected}`,
+        `http://192.168.1.23:8000/api/soil-summary/?date=${selected}`,
         {
           headers: {
             "Content-Type": "application/json",
@@ -136,7 +136,7 @@ export default function SoilLog() {
 
         // 🔹 Step 2: POST Celery summary data to store-daily-summary
         console.log(`📤 Posting Celery data for ${selected}`);
-        await fetch("http://192.168.125.51:8000/api/store-daily-summary/", {
+        await fetch("http://192.168.1.23:8000/api/store-daily-summary/", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

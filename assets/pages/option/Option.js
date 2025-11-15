@@ -1,213 +1,122 @@
-// assets/pages/option/Option.js
-import React, { useEffect, useRef } from 'react';
-import {
-  View,
-  Text,
-  Image,
-  StyleSheet,
-  TouchableOpacity,
-  SafeAreaView,
-  Platform,
-  StatusBar,
-  Animated,
-} from 'react-native';
+import React from 'react';
+import { View, Text, Image, StyleSheet, TouchableOpacity, ImageBackground } from 'react-native';
+import { SwiperFlatList } from 'react-native-swiper-flatlist';
 
-export default function Option({ navigation }) {
-  const logoOpacity = useRef(new Animated.Value(0)).current;
-  const logoTranslate = useRef(new Animated.Value(-30)).current;
-  const bottomOpacity = useRef(new Animated.Value(0)).current;
-  const bottomTranslate = useRef(new Animated.Value(30)).current;
-
-  useEffect(() => {
-    Animated.sequence([
-      Animated.parallel([
-        Animated.timing(logoOpacity, {
-          toValue: 1,
-          duration: 400,
-          useNativeDriver: true,
-        }),
-        Animated.timing(logoTranslate, {
-          toValue: 0,
-          duration: 400,
-          useNativeDriver: true,
-        }),
-      ]),
-      Animated.parallel([
-        Animated.timing(bottomOpacity, {
-          toValue: 1,
-          duration: 400,
-          useNativeDriver: true,
-        }),
-        Animated.timing(bottomTranslate, {
-          toValue: 0,
-          duration: 400,
-          useNativeDriver: true,
-        }),
-      ]),
-    ]).start();
-  }, []);
-
-  const handleLogin = () => {
-    navigation.navigate('Login');
-  };
-
-  const handleRegister = () => {
-    navigation.navigate('Register');
-  };
-
+export default function IntroScreen({ navigation }) {
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <ImageBackground
+      source={require('../../images/bg.jpg')}
+      style={styles.background} 
+    >
       <View style={styles.container}>
-        {/* Logo Section */}
-        <Animated.View
-          style={[
-            styles.logoSection,
-            {
-              opacity: logoOpacity,
-              transform: [{ translateY: logoTranslate }],
-            },
-          ]}
+        <SwiperFlatList
+          style={styles.wrapper}
+          autoplay={true}
+          autoplayTimeout={3}
+          dot={<View style={styles.dot} />}
+          activeDot={<View style={styles.activeDot} />}
         >
-          <Image
-            source={require('../../images/logo.png')}
-            style={styles.logo}
-            resizeMode="contain"
-          />
-          <Text style={styles.title}>AGRISENSE</Text>
-        </Animated.View>
-
-        {/* Bottom Section */}
-        <Animated.View
-          style={[
-            styles.bottomSection,
-            {
-              opacity: bottomOpacity,
-              transform: [{ translateY: bottomTranslate }],
-            },
-          ]}
-        >
-          <Text style={styles.welcomeText}>Let's Get Started!</Text>
-          <Text style={styles.subText}>
-            Sign in to your existing account or{'\n'}register a new one.
-          </Text>
-
-          <View style={styles.buttonContainer}>
-            <TouchableOpacity
-              style={styles.loginButton}
-              onPress={handleLogin}
-              activeOpacity={0.85}
-            >
-              <Text style={styles.loginButtonText}>Login</Text>
-            </TouchableOpacity>
-
-            <Text style={styles.orText}>or</Text>
-
-            <TouchableOpacity
-              style={styles.registerButton}
-              onPress={handleRegister}
-              activeOpacity={0.85}
-            >
-              <Text style={styles.registerButtonText}>Register</Text>
-            </TouchableOpacity>
+          {/* Slide 1 */}
+          <View style={styles.slide}>
+            <Image source={require('../../images/holding.jpg')} style={styles.headerImage} />
+            <View style={styles.smallImagesContainer}>
+              <Image source={require('../../images/slider.jpg')} style={styles.smallImage1} />
+              <Image source={require('../../images/man.jpg')} style={styles.smallImage2} />
+              <Image source={require('../../images/slide1.webp')} style={styles.smallImage3} />
+            </View>
+            <View style={styles.welcomeMessage}>
+              <Text style={styles.welcomeText}>Welcome to Agrisense!</Text>
+              <Text style={styles.welcomeText}>Get real-time soil data.</Text>
+            </View>
           </View>
-        </Animated.View>
+
+          {/* Slide 2 */}
+          <View style={styles.slide}>
+            <Image source={require('../../images/slider3.jpg')} style={styles.headerImage} />
+            <View style={styles.smallImagesContainer}>
+              <Image source={require('../../images/slider6.jpg')} style={styles.smallImage6} />
+            </View>
+            <View style={styles.welcomeMessage}>
+              <Text style={styles.welcomeText}>Monitor soil nutrients, ph Level,</Text>
+              <Text style={styles.welcomeText}>and temperature anywhere, anytime.</Text>
+            </View>
+          </View>
+
+          {/* Slide 3 */}
+          <View style={styles.slide}>
+            <Image source={require('../../images/slider4.jpg')} style={styles.headerImage} />
+            <View style={styles.smallImagesContainer}>
+              <Image source={require('../../images/slider5.jpg')} style={styles.smallImage4} />
+              <Image source={require('../../images/slider.jpg')} style={styles.smallImage5} />
+            </View>
+            <View style={styles.welcomeMessage}>
+              <Text style={styles.welcomeText}>Access soil and crop guides</Text>
+              <Text style={styles.welcomeText}>to nurture your farm.</Text>
+            </View>
+          </View>
+        </SwiperFlatList>
+
+        {/* Single Button */}
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity
+            style={styles.navigateButton} 
+            onPress={() => navigation.navigate('Login')}
+          >
+            <Text style={styles.buttonText}>Get Started</Text>
+          </TouchableOpacity>
+        </View>
       </View>
-    </SafeAreaView>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
+  background: {
     flex: 1,
-    backgroundColor: '#E3FFCE',
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+    justifyContent: 'center',
   },
   container: {
     flex: 1,
-    justifyContent: 'space-between',
+    backgroundColor: 'transparent',
   },
-  logoSection: {
+  slide: {
+    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: 100,
-    paddingBottom: 40,
+    width: 360,
   },
-  logo: {
-    width: 140,
-    height: 140,
-    marginBottom: 10,
-  },
-  title: {
-    fontSize: 34,
-    fontWeight: '800',
-    color: '#4A6B3E',
-    letterSpacing: 2,
-  },
-  bottomSection: {
-    backgroundColor: '#4A6B3E',
+  headerImage: {
     width: '100%',
-    paddingHorizontal: 30,
-    paddingTop: 40,
-    paddingBottom: Platform.OS === 'ios' ? 50 : 40,
-    borderTopLeftRadius: 40,
-    borderTopRightRadius: 40,
-    alignItems: 'center',
-    elevation: 12,
+    height: 580,
+    resizeMode: 'cover',
   },
-  welcomeText: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: '#FFFFFF',
-    marginBottom: 10,
+  smallImagesContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    position: 'absolute',
+    top: 50,
   },
-  subText: {
-    fontSize: 16,
-    color: '#FFFFFF',
+  smallImage1: { width: 100, height: 100, top: 100, left: 50, borderRadius: 10 },
+  smallImage2: { width: 150, height: 100, top: 70, left: 110, borderRadius: 10 },
+  smallImage3: { width: 150, height: 100, borderRadius: 10, top: 280, right: 70 },
+  smallImage4: { width: 100, height: 100, borderRadius: 10, top: 280, right: 45 },
+  smallImage5: { width: 150, height: 100, borderRadius: 10, top: 300, left: 45 },
+  smallImage6: { width: 150, height: 100, top: 190, borderRadius: 10, left: 0 },
+  welcomeMessage: { marginTop: 70, bottom: 50, alignItems: 'center' },
+  welcomeText: { fontSize: 18, color: '#fff', textAlign: 'center' },
+  dot: { backgroundColor: '#bbb', width: 8, height: 8, borderRadius: 4, margin: 3 },
+  activeDot: { backgroundColor: '#2db14f', width: 8, height: 8, borderRadius: 4, margin: 3 },
+  buttonContainer: { justifyContent: 'center', alignItems: 'center', marginBottom: 50 },
+  navigateButton: {
+    backgroundColor: 'green',
+    paddingVertical: 15,
+    paddingHorizontal: 60,
+    borderRadius: 30,
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 18,
     textAlign: 'center',
-    marginBottom: 35,
-    lineHeight: 22,
-    opacity: 0.85,
-  },
-  buttonContainer: {
-    width: '100%',
-    alignItems: 'center',
-  },
-  loginButton: {
-    backgroundColor: '#FFFFFF',
-    width: '100%',
-    paddingVertical: 15,
-    borderRadius: 30,
-    alignItems: 'center',
-    marginBottom: 15,
-    shadowColor: '#000',
-    shadowOpacity: 0.15,
-    shadowOffset: { width: 0, height: 2 },
-    shadowRadius: 4,
-    elevation: 4,
-  },
-  loginButtonText: {
-    color: '#4A6B3E',
-    fontSize: 18,
-    fontWeight: '600',
-  },
-  orText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    marginBottom: 15,
-    opacity: 0.8,
-  },
-  registerButton: {
-    backgroundColor: 'transparent',
-    borderWidth: 2,
-    borderColor: '#FFFFFF',
-    width: '100%',
-    paddingVertical: 15,
-    borderRadius: 30,
-    alignItems: 'center',
-  },
-  registerButtonText: {
-    color: '#FFFFFF',
-    fontSize: 18,
-    fontWeight: '600',
+    fontWeight: 'bold',
   },
 });

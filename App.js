@@ -8,7 +8,6 @@ import { createStackNavigator } from '@react-navigation/stack';
 import Welcome from './assets/pages/welcome/Welcome';
 import Option from './assets/pages/option/Option';
 import Login from './assets/pages/login/Login';
-import Register from './assets/pages/register/Register';
 import ForgotPassword from './assets/pages/forgotpassword/Forgotpassword';
 import Home from './assets/pages/Homepage/Home';
 
@@ -61,7 +60,6 @@ export default function App() {
         <Stack.Screen name="Welcome" component={Welcome} options={{ headerShown: false }} />
         <Stack.Screen name="Option" component={Option} options={{ headerShown: false }} />
         <Stack.Screen name="Login" component={Login} options={{ headerShown: false }} />
-        <Stack.Screen name="Register" component={Register} options={{ headerShown: false }} />
         <Stack.Screen name="ForgotPassword" component={ForgotPassword} options={{ headerShown: false }} />
         <Stack.Screen name="Home" component={Home} options={{ headerShown: false }} />
         <Stack.Screen name="Map" component={Map} options={{ headerShown: false }} />

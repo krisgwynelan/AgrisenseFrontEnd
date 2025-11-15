@@ -160,7 +160,7 @@ export default function NotificationScreen() {
       const token = await AsyncStorage.getItem("userToken");
       if (!token) return;
 
-      ws.current = new WebSocket(`ws://192.168.125.51:8000/ws/notifications/?token=${token}`);
+      ws.current = new WebSocket(`ws://192.168.1.23:8000/ws/notifications/?token=${token}`);
 
       ws.current.onopen = () => {
         console.log("✅ WebSocket connected!");
@@ -271,25 +271,29 @@ const styles = StyleSheet.create({
     marginRight: 12,
     backgroundColor: "#C8E6C9",
     borderRadius: 50,
-    padding: 6,
+    padding: 8,
+    justifyContent: "center",
+    alignItems: "center",
   },
   header: {
     fontSize: 24,
     fontWeight: "800",
     color: "#1B5E20",
+    flex: 1,
+    textAlign: "center",
   },
   notificationItem: {
     flexDirection: "row",
     backgroundColor: "#FFFFFF",
     padding: 16,
-    marginHorizontal: 15,
-    marginVertical: 6,
-    borderRadius: 18,
+    marginHorizontal: 16,
+    marginVertical: 8,
+    borderRadius: 16,
     shadowColor: "#000",
-    shadowOpacity: 0.1,
-    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.05,
+    shadowOffset: { width: 0, height: 4 },
     shadowRadius: 6,
-    elevation: 3,
+    elevation: 4,
     justifyContent: "space-between",
     alignItems: "center",
   },
@@ -297,17 +301,26 @@ const styles = StyleSheet.create({
   iconContainer: {
     backgroundColor: "#E8F5E9",
     borderRadius: 50,
-    padding: 8,
+    padding: 10,
     marginRight: 12,
+    justifyContent: "center",
+    alignItems: "center",
   },
   textContainer: { flex: 1 },
   title: { fontSize: 17, fontWeight: "700", color: "#2E7D32" },
-  message: { fontSize: 15, color: "#333", marginTop: 4 },
-  footerRow: { flexDirection: "row", alignItems: "center", marginTop: 8 },
+  message: { fontSize: 15, color: "#4B4B4B", marginTop: 4 },
+  footerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 8,
+    opacity: 0.6,
+  },
   timestamp: { fontSize: 12, color: "#777", marginLeft: 4 },
   deleteButton: {
     marginLeft: 10,
     padding: 6,
+    justifyContent: "center",
+    alignItems: "center",
   },
   emptyText: {
     textAlign: "center",

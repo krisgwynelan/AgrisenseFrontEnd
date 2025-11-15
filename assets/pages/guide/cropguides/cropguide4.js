@@ -1,5 +1,6 @@
 "use client"
 
+
 import { useState } from "react"
 import {
   View,
@@ -14,6 +15,7 @@ import {
 } from "react-native"
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons"
 import { useNavigation } from "@react-navigation/native"
+
 
 // Translation data
 const TRANSLATIONS = {
@@ -358,6 +360,7 @@ const TRANSLATIONS = {
   },
 }
 
+
 // Language Toggle Component
 const LanguageToggle = ({ currentLanguage, onLanguageChange }) => (
   <View style={styles.languageToggle}>
@@ -376,6 +379,7 @@ const LanguageToggle = ({ currentLanguage, onLanguageChange }) => (
   </View>
 )
 
+
 // Reusable Components
 const ProgressBar = ({ progress, completedSteps, totalSteps, t }) => (
   <View style={styles.progressContainer}>
@@ -392,6 +396,7 @@ const ProgressBar = ({ progress, completedSteps, totalSteps, t }) => (
     </View>
   </View>
 )
+
 
 const StepNavigation = ({ steps, currentStep, completedSteps, onStepPress }) => (
   <View style={styles.stepNavigation}>
@@ -424,12 +429,14 @@ const StepNavigation = ({ steps, currentStep, completedSteps, onStepPress }) => 
   </View>
 )
 
+
 const CompleteButton = ({ onPress, children, isLoading = false }) => (
   <TouchableOpacity style={styles.completeButton} onPress={onPress} disabled={isLoading} activeOpacity={0.8}>
     <Text style={styles.completeButtonText}>{children}</Text>
     <MaterialCommunityIcons name="chevron-right" size={20} color="#fff" />
   </TouchableOpacity>
 )
+
 
 // Main Component
 export default function SoilMoistureGuide() {
@@ -442,16 +449,19 @@ export default function SoilMoistureGuide() {
   const [showCompletionModal, setShowCompletionModal] = useState(false)
   const t = TRANSLATIONS[language]
 
+
   const handleStepComplete = (stepIndex) => {
     if (!completedSteps.includes(stepIndex)) {
       const newCompletedSteps = [...completedSteps, stepIndex]
       setCompletedSteps(newCompletedSteps)
+
 
       Animated.timing(progressAnim, {
         toValue: (newCompletedSteps.length / t.steps.length) * 100,
         duration: 600,
         useNativeDriver: false,
       }).start()
+
 
       setIsNavigating(true)
       setTimeout(() => {
@@ -465,11 +475,13 @@ export default function SoilMoistureGuide() {
     }
   }
 
+
   const renderWhyImportantStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.whyImportant.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.whyImportant.subtitle}</Text>
       <Text style={styles.description}>{t.stepContent.whyImportant.description}</Text>
+
 
       <View style={styles.benefitsCard}>
         {t.stepContent.whyImportant.benefits.map((benefit, index) => (
@@ -480,7 +492,9 @@ export default function SoilMoistureGuide() {
         ))}
       </View>
 
+
       <Text style={styles.sources}>{t.stepContent.whyImportant.sources}</Text>
+
 
       <CompleteButton onPress={() => handleStepComplete(0)} isLoading={isNavigating}>
         {t.stepContent.whyImportant.button}
@@ -488,10 +502,12 @@ export default function SoilMoistureGuide() {
     </View>
   )
 
+
   const renderSoilWaterTypesStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.soilWaterTypes.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.soilWaterTypes.subtitle}</Text>
+
 
       {t.stepContent.soilWaterTypes.types.map((type, index) => (
         <View key={index} style={styles.benefitsCard}>
@@ -505,6 +521,7 @@ export default function SoilMoistureGuide() {
         </View>
       ))}
 
+
       <View style={styles.tipCard}>
         <MaterialCommunityIcons name="lightbulb-outline" size={24} color="#D97706" />
         <View style={styles.tipContent}>
@@ -512,16 +529,19 @@ export default function SoilMoistureGuide() {
         </View>
       </View>
 
+
       <CompleteButton onPress={() => handleStepComplete(1)} isLoading={isNavigating}>
         {t.stepContent.soilWaterTypes.button}
       </CompleteButton>
     </View>
   )
 
+
   const renderTechniquesStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.techniques.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.techniques.subtitle}</Text>
+
 
       {t.stepContent.techniques.techniques.map((technique, index) => (
         <View key={index} style={styles.benefitsCard}>
@@ -535,7 +555,9 @@ export default function SoilMoistureGuide() {
         </View>
       ))}
 
+
       <Text style={styles.sources}>{t.stepContent.techniques.source}</Text>
+
 
       <CompleteButton onPress={() => handleStepComplete(2)} isLoading={isNavigating}>
         {t.stepContent.techniques.button}
@@ -543,10 +565,12 @@ export default function SoilMoistureGuide() {
     </View>
   )
 
+
   const renderMonitorAdjustStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.monitorAdjust.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.monitorAdjust.subtitle}</Text>
+
 
       <View style={styles.monitoringGrid}>
         {t.stepContent.monitorAdjust.tools.map((tool, index) => (
@@ -566,6 +590,7 @@ export default function SoilMoistureGuide() {
         ))}
       </View>
 
+
       <Text style={styles.sectionTitle}>{t.stepContent.monitorAdjust.signs.title}</Text>
       {t.stepContent.monitorAdjust.signs.problems.map((problem, index) => (
         <View key={index} style={styles.benefitItem}>
@@ -574,7 +599,9 @@ export default function SoilMoistureGuide() {
         </View>
       ))}
 
+
       <Text style={styles.description}>{t.stepContent.monitorAdjust.evidence}</Text>
+
 
       <CompleteButton onPress={() => handleStepComplete(3)} isLoading={isNavigating}>
         {t.stepContent.monitorAdjust.button}
@@ -582,12 +609,15 @@ export default function SoilMoistureGuide() {
     </View>
   )
 
+
   const renderIrrigationSoilTypeStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.irrigationSoilType.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.irrigationSoilType.subtitle}</Text>
 
+
       <Text style={styles.tableTitle}>{t.stepContent.irrigationSoilType.tableTitle}</Text>
+
 
       <View style={styles.rotationTable}>
         <View style={styles.rotationHeader}>
@@ -608,7 +638,9 @@ export default function SoilMoistureGuide() {
         ))}
       </View>
 
+
       <Text style={styles.sources}>{t.stepContent.irrigationSoilType.source}</Text>
+
 
       <CompleteButton onPress={() => handleStepComplete(4)} isLoading={isNavigating}>
         {t.stepContent.irrigationSoilType.button}
@@ -616,10 +648,12 @@ export default function SoilMoistureGuide() {
     </View>
   )
 
+
   const renderActionStepsStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.actionSteps.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.actionSteps.subtitle}</Text>
+
 
       <View style={styles.actionStepsContainer}>
         {t.stepContent.actionSteps.steps.map((step, index) => (
@@ -635,6 +669,7 @@ export default function SoilMoistureGuide() {
         ))}
       </View>
 
+
       <View style={styles.tipCard}>
         <MaterialCommunityIcons name="lightbulb-outline" size={24} color="#D97706" />
         <View style={styles.tipContent}>
@@ -643,11 +678,13 @@ export default function SoilMoistureGuide() {
         </View>
       </View>
 
+
       <CompleteButton onPress={() => handleStepComplete(5)} isLoading={isNavigating}>
         {t.stepContent.actionSteps.button}
       </CompleteButton>
     </View>
   )
+
 
   const renderStepContent = () => {
     const steps = [
@@ -661,11 +698,14 @@ export default function SoilMoistureGuide() {
     return steps[currentStep]?.() || null
   }
 
+
   const progress = (completedSteps.length / t.steps.length) * 100
+
 
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#F0FDF4" />
+
 
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
@@ -674,6 +714,7 @@ export default function SoilMoistureGuide() {
         <Text style={styles.headerTitle}>{t.headerTitle}</Text>
         <LanguageToggle currentLanguage={language} onLanguageChange={setLanguage} />
       </View>
+
 
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <ProgressBar progress={progress} completedSteps={completedSteps.length} totalSteps={t.steps.length} t={t} />
@@ -685,6 +726,7 @@ export default function SoilMoistureGuide() {
         />
         {renderStepContent()}
       </ScrollView>
+
 
       {/* Completion Modal */}
       <Modal
@@ -715,445 +757,75 @@ export default function SoilMoistureGuide() {
   )
 }
 
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#E3FFCE",
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
-    paddingTop: 20,
-    paddingBottom: 16,
-    backgroundColor: "#E3FFCE",
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#4A6B3E",
-    flex: 1,
-    textAlign: "center",
-    marginHorizontal: 16,
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#4A6B3E",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  languageToggle: {
-    flexDirection: "row",
-    backgroundColor: "#fff",
-    borderRadius: 20,
-    paddingVertical: 4,
-    paddingHorizontal: 6,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 4,
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  languageButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 16,
-    minWidth: 45,
-    justifyContent: "center",
-  },
-  activeLanguageButton: {
-    backgroundColor: "#4A6B3E",
-  },
-  languageButtonText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "#6B7280",
-    marginLeft: 2,
-  },
-  activeLanguageButtonText: {
-    color: "#fff",
-  },
-  scrollView: {
-    flex: 1,
-  },
-  progressContainer: {
-    margin: 16,
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  progressHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 16,
-  },
-  progressTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#16A34A",
-  },
-  progressBadge: {
-    backgroundColor: "#F3F4F6",
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 12,
-  },
-  progressBadgeText: {
-    fontSize: 12,
-    color: "#6B7280",
-    fontWeight: "600",
-  },
-  progressBar: {
-    height: 10,
-    backgroundColor: "#E5E7EB",
-    borderRadius: 5,
-    overflow: "hidden",
-  },
-  progressFill: {
-    height: "100%",
-    backgroundColor: "#16A34A",
-    borderRadius: 5,
-  },
-  stepNavigation: {
-    paddingHorizontal: 16,
-    marginBottom: 16,
-  },
-  stepTab: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    marginRight: 12,
-    borderRadius: 24,
-    backgroundColor: "#fff",
-    borderWidth: 2,
-    borderColor: "#E5E7EB",
-    minWidth: 140,
-  },
-  activeStepTab: {
-    backgroundColor: "#16A34A",
-    borderColor: "#16A34A",
-  },
-  completedStepTab: {
-    backgroundColor: "#DCFCE7",
-    borderColor: "#16A34A",
-  },
-  stepTabText: {
-    fontSize: 11,
-    fontWeight: "600",
-    color: "#6B7280",
-    textAlign: "center",
-  },
-  activeStepTabText: {
-    color: "#fff",
-  },
-  completedStepTabText: {
-    color: "#16A34A",
-  },
-  stepContainer: {
-    margin: 16,
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  stepTitle: {
-    fontSize: 24,
-    fontWeight: "800",
-    color: "#16A34A",
-    marginBottom: 8,
-  },
-  stepSubtitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: "#374151",
-    marginBottom: 16,
-  },
-  description: {
-    fontSize: 16,
-    color: "#6B7280",
-    lineHeight: 24,
-    marginBottom: 20,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 12,
-    marginTop: 8,
-  },
-  tableTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 16,
-    textAlign: "center",
-  },
-  benefitsCard: {
-    backgroundColor: "#F0FDF4",
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: "#DCFCE7",
-  },
-  benefitItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  benefitText: {
-    fontSize: 15,
-    color: "#16A34A",
-    marginLeft: 12,
-    fontWeight: "500",
-    flex: 1,
-  },
-  sources: {
-    fontSize: 13,
-    color: "#6B7280",
-    fontStyle: "italic",
-    marginBottom: 12,
-  },
-  tipCard: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    backgroundColor: "#FFFBEB",
-    padding: 20,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#FDE68A",
-    marginBottom: 24,
-  },
-  tipContent: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  tipTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#D97706",
-    marginBottom: 8,
-  },
-  tipText: {
-    fontSize: 15,
-    color: "#D97706",
-    lineHeight: 22,
-    fontStyle: "italic",
-    marginBottom: 8,
-  },
-  rotationTable: {
-    marginBottom: 24,
-  },
-  rotationHeader: {
-    flexDirection: "row",
-    backgroundColor: "#F9FAFB",
-    paddingVertical: 12,
-    borderRadius: 8,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  rotationHeaderText: {
-    flex: 1,
-    textAlign: "center",
-    fontSize: 13,
-    fontWeight: "700",
-    color: "#374151",
-  },
-  rotationRow: {
-    flexDirection: "row",
-    marginBottom: 12,
-  },
-  plotCell: {
-    flex: 1,
-    padding: 12,
-    borderRadius: 8,
-    marginHorizontal: 2,
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-    backgroundColor: "#F9FAFB",
-  },
-  plotName: {
-    fontSize: 11,
-    fontWeight: "600",
-    textAlign: "center",
-    color: "#374151",
-  },
-  monitoringGrid: {
-    marginBottom: 24,
-  },
-  monitoringItem: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    marginBottom: 20,
-    backgroundColor: "#F9FAFB",
-    padding: 16,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  monitoringIconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#DCFCE7",
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 16,
-  },
-  monitoringItemContent: {
-    flex: 1,
-  },
-  monitoringItemTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 4,
-  },
-  monitoringItemDescription: {
-    fontSize: 14,
-    color: "#6B7280",
-    lineHeight: 20,
-  },
-  actionStepsContainer: {
-    marginBottom: 24,
-  },
-  actionStepCard: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-    borderRadius: 12,
-    padding: 20,
-    marginBottom: 16,
-    backgroundColor: "#fff",
-  },
-  stepNumberBadge: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#16A34A",
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 16,
-  },
-  stepNumber: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#fff",
-  },
-  actionStepContent: {
-    flex: 1,
-  },
-  actionStepTitle: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 8,
-  },
-  actionStepDescription: {
-    fontSize: 15,
-    color: "#6B7280",
-    lineHeight: 22,
-  },
-  completeButton: {
-    backgroundColor: "#16A34A",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    borderRadius: 12,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  completeButtonText: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#fff",
-    marginRight: 8,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.6)",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 20,
-  },
-  completionModal: {
-    backgroundColor: "#fff",
-    borderRadius: 16,
-    padding: 32,
-    alignItems: "center",
-    width: "90%",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 8,
-  },
-  completionIconContainer: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: "#DCFCE7",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  completionTitle: {
-    fontSize: 26,
-    fontWeight: "800",
-    color: "#16A34A",
-    marginBottom: 16,
-    textAlign: "center",
-  },
-  completionText: {
-    fontSize: 16,
-    color: "#16A34A",
-    textAlign: "center",
-    lineHeight: 24,
-    marginBottom: 24,
-  },
-  completionButton: {
-    backgroundColor: "#16A34A",
-    paddingHorizontal: 32,
-    paddingVertical: 16,
-    borderRadius: 12,
-    flexDirection: "row",
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  completionButtonText: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#fff",
-  },
-})
+  container: { flex: 1, backgroundColor: "#E3FFCE" },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16, backgroundColor: "#E3FFCE" },
+  headerTitle: { fontSize: 18, fontWeight: "700", color: "#4A6B3E", flex: 1, textAlign: "center", marginHorizontal: 16 },
+  backButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#4A6B3E", justifyContent: "center", alignItems: "center" },
+  languageToggle: { flexDirection: "row", backgroundColor: "#fff", borderRadius: 20, paddingVertical: 4, paddingHorizontal: 6, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 4, alignItems: "center", borderWidth: 1, borderColor: "#E5E7EB" },
+  languageButton: { flexDirection: "row", alignItems: "center", paddingHorizontal: 8, paddingVertical: 4, borderRadius: 16, minWidth: 45, justifyContent: "center" },
+  activeLanguageButton: { backgroundColor: "#4A6B3E" },
+  languageButtonText: { fontSize: 12, fontWeight: "600", color: "#6B7280", marginLeft: 2 },
+  activeLanguageButtonText: { color: "#fff" },
+  scrollView: { flex: 1 },
+  progressContainer: { margin: 16, backgroundColor: "#fff", borderRadius: 12, padding: 16, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 2 },
+  progressHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 },
+  progressTitle: { fontSize: 18, fontWeight: "700", color: "#16A34A" },
+  progressBadge: { backgroundColor: "#F3F4F6", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
+  progressBadgeText: { fontSize: 12, color: "#6B7280", fontWeight: "600" },
+  progressBar: { height: 10, backgroundColor: "#E5E7EB", borderRadius: 5, overflow: "hidden" },
+  progressFill: { height: "100%", backgroundColor: "#16A34A", borderRadius: 5 },
+  stepNavigation: { paddingHorizontal: 16, marginBottom: 16 },
+  stepTab: { flexDirection: "row", alignItems: "center", paddingHorizontal: 16, paddingVertical: 12, marginRight: 12, borderRadius: 24, backgroundColor: "#fff", borderWidth: 2, borderColor: "#E5E7EB", minWidth: 140 },
+  activeStepTab: { backgroundColor: "#16A34A", borderColor: "#16A34A" },
+  completedStepTab: { backgroundColor: "#DCFCE7", borderColor: "#16A34A" },
+  stepTabText: { fontSize: 11, fontWeight: "600", color: "#6B7280", textAlign: "center" },
+  activeStepTabText: { color: "#fff" },
+  completedStepTabText: { color: "#16A34A" },
+  stepContainer: { margin: 16, backgroundColor: "#fff", borderRadius: 12, padding: 16, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 2 },
+  stepTitle: { fontSize: 24, fontWeight: "800", color: "#16A34A", marginBottom: 8 },
+  stepSubtitle: { fontSize: 18, fontWeight: "600", color: "#374151", marginBottom: 16 },
+  description: { fontSize: 16, color: "#6B7280", lineHeight: 24, marginBottom: 20 },
+  sectionTitle: { fontSize: 18, fontWeight: "700", color: "#374151", marginBottom: 12, marginTop: 8 },
+  tableTitle: { fontSize: 18, fontWeight: "700", color: "#374151", marginBottom: 16, textAlign: "center" },
+  benefitsCard: { backgroundColor: "#F0FDF4", padding: 20, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#DCFCE7" },
+  benefitItem: { flexDirection: "row", alignItems: "center", marginBottom: 12 },
+  benefitText: { fontSize: 15, color: "#16A34A", marginLeft: 12, fontWeight: "500", flex: 1 },
+  sources: { fontSize: 13, color: "#6B7280", fontStyle: "italic", marginBottom: 12 },
+  tipCard: { flexDirection: "row", alignItems: "flex-start", backgroundColor: "#FFFBEB", padding: 20, borderRadius: 12, borderWidth: 1, borderColor: "#FDE68A", marginBottom: 24 },
+  tipContent: { flex: 1, marginLeft: 12 },
+  tipTitle: { fontSize: 16, fontWeight: "700", color: "#D97706", marginBottom: 8 },
+  tipText: { fontSize: 15, color: "#D97706", lineHeight: 22, fontStyle: "italic", marginBottom: 8 },
+  rotationTable: { marginBottom: 24 },
+  rotationHeader: { flexDirection: "row", backgroundColor: "#F9FAFB", paddingVertical: 12, borderRadius: 8, marginBottom: 12, borderWidth: 1, borderColor: "#E5E7EB" },
+  rotationHeaderText: { flex: 1, textAlign: "center", fontSize: 13, fontWeight: "700", color: "#374151" },
+  rotationRow: { flexDirection: "row", marginBottom: 12 },
+  plotCell: { flex: 1, padding: 12, borderRadius: 8, marginHorizontal: 2, alignItems: "center", borderWidth: 1, borderColor: "#E5E7EB", backgroundColor: "#F9FAFB" },
+  plotName: { fontSize: 11, fontWeight: "600", textAlign: "center", color: "#374151" },
+  monitoringGrid: { marginBottom: 24 },
+  monitoringItem: { flexDirection: "row", alignItems: "flex-start", marginBottom: 20, backgroundColor: "#F9FAFB", padding: 16, borderRadius: 12, borderWidth: 1, borderColor: "#E5E7EB" },
+  monitoringIconContainer: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#DCFCE7", justifyContent: "center", alignItems: "center", marginRight: 16 },
+  monitoringItemContent: { flex: 1 },
+  monitoringItemTitle: { fontSize: 16, fontWeight: "700", color: "#374151", marginBottom: 4 },
+  monitoringItemDescription: { fontSize: 14, color: "#6B7280", lineHeight: 20 },
+  actionStepsContainer: { marginBottom: 24 },
+  actionStepCard: { flexDirection: "row", alignItems: "flex-start", borderWidth: 1, borderColor: "#E5E7EB", borderRadius: 12, padding: 20, marginBottom: 16, backgroundColor: "#fff" },
+  stepNumberBadge: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#16A34A", justifyContent: "center", alignItems: "center", marginRight: 16 },
+  stepNumber: { fontSize: 16, fontWeight: "700", color: "#fff" },
+  actionStepContent: { flex: 1 },
+  actionStepTitle: { fontSize: 17, fontWeight: "700", color: "#374151", marginBottom: 8 },
+  actionStepDescription: { fontSize: 15, color: "#6B7280", lineHeight: 22 },
+  completeButton: { backgroundColor: "#16A34A", flexDirection: "row", alignItems: "center", justifyContent: "center", paddingVertical: 16, paddingHorizontal: 24, borderRadius: 12, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
+  completeButtonText: { fontSize: 17, fontWeight: "700", color: "#fff", marginRight: 8 },
+  modalOverlay: { flex: 1, backgroundColor: "rgba(0, 0, 0, 0.6)", justifyContent: "center", alignItems: "center", padding: 20 },
+  completionModal: { backgroundColor: "#fff", borderRadius: 16, padding: 32, alignItems: "center", width: "90%", shadowColor: "#000", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 12, elevation: 8 },
+  completionIconContainer: { width: 80, height: 80, borderRadius: 40, backgroundColor: "#DCFCE7", justifyContent: "center", alignItems: "center", marginBottom: 20 },
+  completionTitle: { fontSize: 26, fontWeight: "800", color: "#16A34A", marginBottom: 16, textAlign: "center" },
+  completionText: { fontSize: 16, color: "#16A34A", textAlign: "center", lineHeight: 24, marginBottom: 24 },
+  completionButton: { backgroundColor: "#16A34A", paddingHorizontal: 32, paddingVertical: 16, borderRadius: 12, flexDirection: "row", alignItems: "center", shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
+  completionButtonText: { fontSize: 17, fontWeight: "700", color: "#fff" }
+});
+
+
+

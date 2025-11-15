@@ -1,5 +1,6 @@
 "use client"
 
+
 import { useState } from "react"
 import {
   View,
@@ -15,7 +16,8 @@ import {
 import { Ionicons } from "@expo/vector-icons"
 import { useNavigation } from "@react-navigation/native"
 
-// Translation data for companion planting
+
+// Updated Translation data with the new provided content
 const TRANSLATIONS = {
   en: {
     headerTitle: "Companion Planting Techniques",
@@ -24,170 +26,195 @@ const TRANSLATIONS = {
     nextUp: "Next Up:",
     tapToContinue: "Tap to continue →",
     steps: [
-      { title: "Why Use Companion Planting?" },
-      { title: "Companion Planting Pairings" },
-      { title: "Seasonal Companion Strategy"},
-      { title: "Companion Planting Check-In"},
-      { title: "Steps for Companion Planting for Beginners"},
+      { title: "Understanding the Benefits" },
+      { title: "Proven Pairings and Crop Partnerships" },
+      { title: "Companion Planting Table" },
+      { title: "Seasonal Implementation Strategy" },
+      { title: "Monitoring, Adaptation, and Measurement" },
+      { title: "Beginner Action Steps" },
     ],
     companionPairs: {
       threeSisters: {
-        name: "Corn + Beans + Squash",
-        plants: ["Corn", "Beans", "Squash"],
-        benefits: "Structure, nitrogen, weed suppression",
+        name: "Corn + Mungbean",
+        plants: ["Corn", "Mungbean"],
+        benefits: "Shade + Nitrogen fixation",
         description:
-          "The classic 'Three Sisters' combination where corn provides structure for beans to climb, beans fix nitrogen for all plants, and squash leaves suppress weeds while retaining soil moisture.",
+          "Corn provides partial shade for mungbean; mungbean fixes nitrogen, enriching the soil. Common in upland farms in Bukidnon and Davao del Norte.",
         tips: [
-          "Plant corn first, then beans 2-3 weeks later",
-          "Add squash around the base",
-          "Space properly for sunlight",
+          "Plant corn first, then mungbean 2 weeks later",
+          "Ensure spacing for sunlight and airflow",
+          "Harvest mungbean before corn matures",
         ],
       },
-      tomatoBasil: {
-        name: "Tomatoes + Basil",
-        plants: ["Tomatoes", "Basil"],
-        benefits: "Pest control, flavor boost",
+      ricePeanut: {
+        name: "Rice + Peanut",
+        plants: ["Rice", "Peanut"],
+        benefits: "Soil fertility + Pest reduction",
         description:
-          "Basil repels aphids, spider mites, and hornworms from tomatoes while potentially improving tomato flavor. This classic Mediterranean pairing works in both garden and kitchen.",
-        tips: ["Plant basil around tomato base", "Pinch basil flowers for better growth", "Harvest both together"],
-      },
-      carrotOnion: {
-        name: "Carrots + Onions",
-        plants: ["Carrots", "Onions", "Lettuce"],
-        benefits: "Scent masking, root diversity",
-        description:
-          "Onions mask the scent of carrots from carrot flies, while carrots help break up soil for onion roots. Lettuce can be interplanted as it matures quickly.",
+          "Peanut improves soil fertility during rice fallow periods, reduces pest incidence, and increases overall yield. Practiced in North Cotabato and Maguindanao.",
         tips: [
-          "Alternate rows of carrots and onions",
-          "Add lettuce between for space efficiency",
-          "Harvest lettuce first",
+          "Plant peanut after rice harvest",
+          "Use short-duration peanut varieties",
+          "Rotate annually to prevent disease",
         ],
       },
-      cabbageDill: {
-        name: "Cabbage + Dill",
-        plants: ["Cabbage", "Dill"],
-        benefits: "Attracts pest predators",
+      tomatoEggplant: {
+        name: "Tomato + Eggplant",
+        plants: ["Tomato", "Eggplant"],
+        benefits: "Space efficiency + Pest control",
         description:
-          "Dill attracts beneficial insects like parasitic wasps that prey on cabbage worms and aphids. The umbrella-shaped flowers provide landing platforms for beneficial insects.",
+          "Tomato + Eggplant maximizes space and shares pollinators; interplanting garlic or onions reduces fruit borer attacks. Common in backyard gardens and small farms in Davao and Bukidnon.",
         tips: [
-          "Let some dill go to flower",
-          "Plant dill around cabbage perimeter",
-          "Succession plant dill for continuous blooms",
+          "Alternate rows of tomato and eggplant",
+          "Plant garlic/onion as border or inter-row",
+          "Harvest garlic early to free space",
         ],
       },
-      cucumberRadish: {
-        name: "Cucumbers + Radishes",
-        plants: ["Cucumbers", "Radishes"],
-        benefits: "Trap pests, improve soil",
+      cabbageOkra: {
+        name: "Cabbage + Okra",
+        plants: ["Cabbage", "Okra"],
+        benefits: "Shade + Wind protection",
         description:
-          "Radishes act as trap crops for cucumber beetles and help break up compacted soil. They mature quickly, leaving space for cucumber vines to spread.",
+          "Okra provides partial shade for cabbage seedlings, reducing wind stress. Observed in South Cotabato and Davao del Sur.",
         tips: [
-          "Plant radishes first as trap crop",
-          "Harvest radishes before cucumbers spread",
-          "Use radish leaves as mulch",
+          "Plant okra 2–3 weeks before cabbage",
+          "Space okra to allow filtered light",
+          "Use okra pods early to reduce shading",
         ],
       },
-      repellentFlowers: {
-        name: "Marigolds, Nasturtiums, Chives",
-        plants: ["Marigolds", "Nasturtiums", "Chives"],
-        benefits: "Repel pests, attract beneficials",
+      ampalayaPeanut: {
+        name: "Ampalaya (Bitter Gourd) + Peanut",
+        plants: ["Ampalaya", "Peanut"],
+        benefits: "Nitrogen boost + Vertical support",
         description:
-          "These companion plants serve as natural pest deterrents while attracting pollinators and beneficial insects. They can be planted throughout the garden as living mulch.",
+          "Peanut improves nitrogen availability, while ampalaya vines climb supports. Practiced in Mindanao smallholder farms.",
         tips: [
-          "Scatter throughout garden beds",
-          "Choose varieties that bloom all season",
-          "Deadhead for continuous flowers",
+          "Set up trellis before planting ampalaya",
+          "Sow peanut between trellis rows",
+          "Harvest peanut before ampalaya spreads",
+        ],
+      },
+      leafyGarlic: {
+        name: "Leafy Vegetables (Lettuce, Kangkong) + Garlic/Onion",
+        plants: ["Lettuce", "Kangkong", "Garlic", "Onion"],
+        benefits: "Repels aphids + Leaf miners",
+        description:
+          "Garlic or onion repels aphids and leaf miners, improving leafy vegetable growth. Applied in urban gardens and small farms throughout Mindanao.",
+        tips: [
+          "Plant garlic/onion every 3–4 rows of greens",
+          "Use green onions for faster effect",
+          "Replant garlic bulbs seasonally",
         ],
       },
     },
     stepContent: {
       whyUse: {
-        title: "Why Use Companion Planting?",
-        subtitle: "Discover the natural benefits of strategic plant partnerships",
+        title: "Understanding the Benefits",
+        subtitle: "Why Practice Companion Planting?",
         description:
-          "Companion planting harnesses natural plant relationships to create healthier, more productive gardens.",
+          "Companion planting provides multiple advantages, including pest control, attraction of beneficial insects, soil health enhancement, and structural support with microclimate regulation.",
         benefits: [
-          "Natural pest control",
-          "Attracting pollinators and predators",
-          "Enhancing soil health and moisture",
-          "Providing structure and shade",
+          "Pest Control – Disrupts pest activity, masks crop scents, and allows for trap crops.",
+          "Attraction of Beneficial Insects – Encourages pollinators and natural predators to support crop health.",
+          "Soil Health – Enhances nitrogen fixation, improves nutrient cycling, and conserves soil moisture.",
+          "Structural Support and Microclimate Regulation – Provides shade, supports climbing plants, and moderates field temperature.",
         ],
-        sources: "Sources: Wikipedia, ResearchGate, MasterClass, GardeningKnowHow",
-        button: "Learn Proven Pairings",
+        sources:
+          "References: Organic pest and disease management strategies. In Principles of organic horticulture for sustainable farming (pp. 157–188). Golden Leaf Publisher.",
+        button: "Explore Proven Pairings",
       },
       pairings: {
-        title: "Reliable Crop Combinations Companion Pairings",
-        subtitle: "Time-tested plant combinations - tap on cards to learn more",
-        description: "These companion pairings have been proven effective by gardeners and researchers worldwide:",
-        tip: "Tip: Intermix herbs and flowers with crops to deter pests and draw pollinators.",
+        title: "Proven Pairings and Crop Partnerships",
+        subtitle: "Effective Strategies in the Philippines",
+        description:
+          "The following examples illustrate effective companion planting strategies in the Philippines:",
+        tip: "Tip: Incorporate herbs and flowering plants near crops to disrupt pest activity and support pollinator populations.",
+        button: "View Companion Table",
+      },
+      planningTable: {
+        title: "Companion Planting Table",
+        subtitle: "Key Pairings and Benefits",
+        description: "Use this table to plan effective companion combinations:",
+        tableTitle: "Companion Planting Guide",
+        pairs: [
+          { pairing: "Corn–Beans–Squash", benefit: "Structural support + Nitrogen fixation + Weed suppression" },
+          { pairing: "Tomatoes + Basil", benefit: "Pest resistance + Improved flavor + Pollinator attraction" },
+          { pairing: "Carrots + Onions", benefit: "Pest masking + Complementary root depth" },
+          { pairing: "Cabbage + Dill", benefit: "Attracts predatory insects" },
+          { pairing: "Cucumbers + Radishes", benefit: "Trap pests + Improve soil structure" },
+          { pairing: "Marigolds + Vegetables", benefit: "Repel nematodes/pests + Attract beneficial insects" },
+        ],
+        sources:
+          "References: MasterClass. (2021). Complete companion planting guide. https://www.masterclass.com/articles/complete-companion-planting-guide",
         button: "Plan Seasonal Strategy",
       },
       seasonal: {
-        title: "Strategic Multi-Year Plant Rotation Using Companions",
-        subtitle: "Multi-year companion planting rotation plan",
-        description: "Rotate companion plantings annually to maximize benefits and prevent soil depletion:",
-        tableTitle: "Multi-Year Plan Example:",
+        title: "Seasonal Implementation Strategy",
+        subtitle: "Multi-Year Rotation for Sustainability",
+        description:
+          "A multi-year companion planting rotation enhances pest control, balances nutrients, and promotes biodiversity:",
+        tableTitle: "4-Year Companion Rotation Plan",
         years: [
-          { year: 1, planting: "Corn + beans + squash" },
-          { year: 2, planting: "Tomatoes with basil and marigolds" },
-          { year: 3, planting: "Carrots–onions and lettuces–onions + dill" },
-          { year: 4, planting: "Cucumbers + radishes + border chives" },
+          { year: 1, planting: "Corn with Mungbean and Squash (Three Sisters)", function: "" },
+          { year: 2, planting: "Tomato with Balanoi and Ahito", function: "" },
+          { year: 3, planting: "Carrot and Onion beds with Lettuce and Cabbage interplanted with Dill", function: "" },
+          { year: 4, planting: "Cucumber with trap Radish and Chives along the borders", function: "" },
         ],
-        button: "Learn Monitoring",
+        button: "Learn Monitoring Practices",
       },
       monitoring: {
-        title: "Monitoring and Adjusting",
-        subtitle: "Track success and optimize your companion plantings",
+        title: "Monitoring, Adaptation, and Measurement",
+        subtitle: "Track and Optimize Your System",
         aspects: [
           {
-            title: "Record pest presence by pair",
-            description: "Note which companion combinations effectively reduce pest problems",
+            title: "Track pest damage and incidence across companion plant pairings",
+            description: "Identify which combinations reduce pest pressure most effectively",
             icon: "bug-outline",
           },
           {
-            title: "Track beneficial insect activity",
-            description: "Observe and document increases in pollinators and predatory insects",
+            title: "Observe beneficial insect activity",
+            description: "Monitor ladybugs, lacewings, and other natural predators",
             icon: "flower-outline",
           },
           {
-            title: "Measure crop yields and flavor quality",
-            description: "Compare harvests and taste from companion planted vs. solo crops",
+            title: "Measure yield and quality improvements",
+            description: "Note flavor enhancement (e.g., tomato–basil) and overall productivity",
             icon: "analytics-outline",
           },
           {
-            title: "Rotate families to avoid allelopathy/pest buildup",
-            description: "Prevent negative plant interactions and pest accumulation over time",
+            title: "Rotate plant families annually",
+            description: "Prevent allelopathic effects and reduce pest buildup",
             icon: "refresh-outline",
           },
         ],
-        button: "Show Beginner Steps",
+        button: "Beginner Action Steps",
       },
       beginnerSteps: {
-        title: "Learn the Basics of Growing Plant Partners",
-        subtitle: "Simple steps to start your companion planting journey",
+        title: "Beginner Action Steps",
+        subtitle: "Start Your Companion Planting Journey",
         steps: [
           {
-            title: "Draw a map of your garden",
-            description: "Plan your space and identify areas suitable for different companion combinations",
+            title: "Create a garden map with crop groupings and companion pairings",
+            description: "Visualize layout and rotation zones",
           },
           {
-            title: "Choose 3–5 companion pairs",
-            description: "Start small with proven combinations that suit your climate and preferences",
+            title: "Select 3–5 companion plant combinations",
+            description: "Choose based on local climate, soil, and seed availability",
           },
           {
-            title: "Include herbs/flowers in every bed",
-            description: "Add beneficial plants throughout your garden for maximum pest control and pollination",
+            title: "Include pollinator-friendly flowers and herbs in each bed",
+            description: "Add marigolds, dill, basil, or nasturtiums",
           },
           {
-            title: "Track outcomes seasonally",
-            description: "Keep records of what works best in your specific growing conditions",
+            title: "Record seasonal outcomes and observations",
+            description: "Track pest levels, yield, and plant health",
           },
           {
-            title: "Adjust yearly based on results",
-            description: "Modify your companion planting strategy based on your observations and results",
+            title: "Adjust pairings in subsequent seasons based on results",
+            description: "Refine your system using real-world data",
           },
         ],
-        button: "I'm Ready to Start!",
+        button: "I'm Ready to Plant!",
       },
     },
     modal: {
@@ -196,8 +223,8 @@ const TRANSLATIONS = {
       tips: "Tips:",
       completionTitle: "Guide Complete!",
       completionText:
-        "You've mastered the art of companion planting! Your garden will be more productive, pest-resistant, and beautiful.",
-      completionButton: "Fantastic!",
+        "You've mastered companion planting! Your farm will be more resilient, productive, and sustainable.",
+      completionButton: "Well Done!",
     },
   },
   tl: {
@@ -207,177 +234,195 @@ const TRANSLATIONS = {
     nextUp: "Susunod:",
     tapToContinue: "Pindutin para magpatuloy →",
     steps: [
-      { title: "Bakit Gumamit ng Companion Planting?" },
-      { title: "Napatunayang Companion Pairings" },
-      { title: "Panahonang Estratehiya para sa Kasamang Halaman" },
-      { title: "Pagbabantay at Pag-aayos" },
-      { title: "Mga Hakbang para sa Nagsisimula" },
+      { title: "Pag-unawa sa mga Benepisyo" },
+      { title: "Napatunayang mga Pairing at Pakikipagtulungan sa Pananim" },
+      { title: "Talahanayan ng Companion Planting" },
+      { title: "Estratehiya sa Pagpapatupad sa Panahon" },
+      { title: "Pagmamanman, Pag-aangkop, at Pagsukat" },
+      { title: "Mga Hakbang para sa Baguhan" },
     ],
     companionPairs: {
       threeSisters: {
-        name: "Mais + Sitaw + Kalabasa",
-        plants: ["Mais", "Sitaw", "Kalabasa"],
-        benefits: "Istraktura, nitrogen, pagsupil sa damo",
+        name: "Mais + Munggo",
+        plants: ["Mais", "Munggo"],
+        benefits: "Lilim + Nitrogen fixation",
         description:
-          "Ang klasikong 'Three Sisters' combination kung saan ang mais ay nagbibigay ng istraktura para sa sitaw na aakyatin, ang sitaw ay nag-fix ng nitrogen para sa lahat ng halaman, at ang dahon ng kalabasa ay sumusupil sa damo habang nagreretain ng moisture sa lupa.",
+          "Ang mais ay nagbibigay ng bahagyang lilim para sa munggo; ang munggo ay nagfi-fix ng nitrogen. Karaniwan sa Bukidnon at Davao del Norte.",
         tips: [
-          "Itanim muna ang mais, tapos ang sitaw pagkatapos ng 2-3 linggo",
-          "Idagdag ang kalabasa sa paligid ng base",
-          "Mag-space nang tama para sa sikat ng araw",
+          "Itanim muna ang mais, munggo pagkatapos ng 2 linggo",
+          "Siguraduhing may espasyo para sa araw",
+          "Anihin ang munggo bago matanda ang mais",
         ],
       },
-      tomatoBasil: {
-        name: "Kamatis + Balanoy",
-        plants: ["Kamatis", "Balanoy"],
-        benefits: "Kontrol sa peste, pagpapabuti ng lasa",
+      ricePeanut: {
+        name: "Palay + Mani",
+        plants: ["Palay", "Mani"],
+        benefits: "Pagpapabuti ng lupa + Pagbawas ng peste",
         description:
-          "Ang balanoy ay tumatakot sa aphids, spider mites, at hornworms mula sa kamatis habang posibleng pinapabuti ang lasa ng kamatis. Ang klasikong Mediterranean pairing na ito ay gumagana sa hardin at kusina.",
+          "Pinapabuti ng mani ang fertility ng lupa sa panahon ng fallow ng palay, binabawasan ang peste. Ginagawa sa North Cotabato at Maguindanao.",
         tips: [
-          "Itanim ang balanoy sa paligid ng base ng kamatis",
-          "Pitasin ang mga bulaklak ng balanoy para sa mas magandang paglaki",
-          "Mag-harvest ng pareho nang sabay",
+          "Itanim ang mani pagkatapos ng ani ng palay",
+          "Gumamit ng maikling uri ng mani",
+          "I-rotate taun-taon",
         ],
       },
-      carrotOnion: {
-        name: "Karot + Sibuyas",
-        plants: ["Karot", "Sibuyas", "Lettuce"],
-        benefits: "Pagtago ng amoy, diversity ng ugat",
+      tomatoEggplant: {
+        name: "Kamatis + Talong",
+        plants: ["Kamatis", "Talong"],
+        benefits: "Paggamit ng espasyo + Pest control",
         description:
-          "Ang sibuyas ay nagtago sa amoy ng karot mula sa carrot flies, habang ang karot ay tumutulong na sirain ang lupa para sa ugat ng sibuyas. Ang lettuce ay maaaring i-interplant dahil mabilis itong lumaki.",
+          "Pinakikinabangan ang espasyo at pollinators; ang bawang o sibuyas ay nagtataboy ng fruit borer. Karaniwan sa Davao at Bukidnon.",
         tips: [
-          "Mag-alternate ng rows ng karot at sibuyas",
-          "Idagdag ang lettuce sa pagitan para sa space efficiency",
-          "Mag-harvest ng lettuce muna",
+          "Mag-alternate ng rows ng kamatis at talong",
+          "Itanim ang bawang bilang border",
+          "Anihin ang bawang nang maaga",
         ],
       },
-      cabbageDill: {
-        name: "Repolyo + Dill",
-        plants: ["Repolyo", "Dill"],
-        benefits: "Umaakit sa mga predator ng peste",
+      cabbageOkra: {
+        name: "Repolyo + Okra",
+        plants: ["Repolyo", "Okra"],
+        benefits: "Lilim + Proteksyon sa hangin",
         description:
-          "Ang dill ay umaakit sa beneficial insects tulad ng parasitic wasps na kumakain sa cabbage worms at aphids. Ang umbrella-shaped na mga bulaklak ay nagbibigay ng landing platforms para sa beneficial insects.",
+          "Ang okra ay nagbibigay ng bahagyang lilim sa mga seedling ng repolyo. Nakikita sa South Cotabato at Davao del Sur.",
         tips: [
-          "Hayaang mamulak ang ilang dill",
-          "Itanim ang dill sa paligid ng perimeter ng repolyo",
-          "Mag-succession plant ng dill para sa tuloy-tuloy na bulaklak",
+          "Itanim ang okra 2–3 linggo bago ang repolyo",
+          "Maglagay ng espasyo para sa liwanag",
+          "Gamitin ang okra nang maaga",
         ],
       },
-      cucumberRadish: {
-        name: "Pipino + Labanos",
-        plants: ["Pipino", "Labanos"],
-        benefits: "Trap pests, pagpapabuti ng lupa",
+      ampalayaPeanut: {
+        name: "Ampalaya + Mani",
+        plants: ["Ampalaya", "Mani"],
+        benefits: "Nitrogen + Vertical support",
         description:
-          "Ang labanos ay gumagawa bilang trap crops para sa cucumber beetles at tumutulong na sirain ang compacted soil. Mabilis silang lumaki, nag-iiwan ng space para sa cucumber vines na kumalat.",
+          "Pinapahusay ng mani ang nitrogen, habang umaakyat ang ampalaya sa trellis. Ginagawa sa maliliit na bukirin sa Mindanao.",
         tips: [
-          "Itanim muna ang labanos bilang trap crop",
-          "Mag-harvest ng labanos bago kumalat ang pipino",
-          "Gamitin ang dahon ng labanos bilang mulch",
+          "Maglagay ng trellis bago magtanim",
+          "Itanim ang mani sa pagitan ng trellis",
+          "Anihin ang mani bago kumalat ang ampalaya",
         ],
       },
-      repellentFlowers: {
-        name: "Marigolds, Nasturtiums, Chives",
-        plants: ["Marigolds", "Nasturtiums", "Chives"],
-        benefits: "Tumatakot sa peste, umaakit sa beneficial",
+      leafyGarlic: {
+        name: "Mga Gulay na Madahon (Lettuce, Kangkong) + Bawang/Sibuyas",
+        plants: ["Lettuce", "Kangkong", "Bawang", "Sibuyas"],
+        benefits: "Nagtataboy ng aphids + Leaf miners",
         description:
-          "Ang mga companion plants na ito ay nagsisilbi bilang natural na pest deterrents habang umaakit sa pollinators at beneficial insects. Maaari silang itanim sa buong hardin bilang living mulch.",
+          "Ang bawang o sibuyas ay nagtataboy ng aphids at leaf miners. Ginagamit sa urban gardens sa buong Mindanao.",
         tips: [
-          "Ikalat sa buong garden beds",
-          "Pumili ng varieties na namumulaklak buong season",
-          "Mag-deadhead para sa tuloy-tuloy na bulaklak",
+          "Itanim ang bawang tuwing 3–4 na hanay",
+          "Gumamit ng green onions para sa mabilis na epekto",
+          "Itanim ulit ang bawang bawat season",
         ],
       },
     },
     stepContent: {
       whyUse: {
-        title: "Bakit Gumamit ng Companion Planting?",
-        subtitle: "Tuklasin ang natural na benepisyo ng strategic plant partnerships",
+        title: "Pag-unawa sa mga Benepisyo",
+        subtitle: "Bakit Gumamit ng Companion Planting?",
         description:
-          "Ang companion planting ay gumagamit ng natural na relasyon ng mga halaman para makagawa ng mas malusog at mas produktibong hardin.",
+          "Nagbibigay ng maraming benepisyo ang companion planting, kabilang ang pest control, pag-akit ng beneficial insects, pagpapahusay ng lupa, at structural support.",
         benefits: [
-          "Natural na kontrol sa peste",
-          "Pag-akit sa mga pollinators at predators",
-          "Pagpapabuti ng kalusugan at moisture ng lupa",
-          "Pagbibigay ng istraktura at lilim",
+          "Pest Control – Nabubuwag ang aktibidad ng peste, natatakpan ang amoy ng pananim, at may trap crops.",
+          "Attraction of Beneficial Insects – Umaakit ng pollinators at natural predators.",
+          "Soil Health – Pinapahusay ang nitrogen fixation, nutrient cycling, at moisture conservation.",
+          "Structural Support at Microclimate – Nagbibigay ng lilim, suporta sa umaakyat, at temperatura moderation.",
         ],
-        sources: "Sources: Wikipedia, ResearchGate, MasterClass, GardeningKnowHow",
-        button: "Matuto ng Napatunayang Pairings",
+        sources:
+          "Sanggunian: Organic pest and disease management strategies. Golden Leaf Publisher.",
+        button: "Tuklasin ang mga Pairing",
       },
       pairings: {
-        title: "Napatunayang Companion Pairings",
-        subtitle: "Mga time-tested na kombinasyon ng halaman - pindutin ang mga card para matuto pa",
+        title: "Napatunayang mga Pairing at Pakikipagtulungan sa Pananim",
+        subtitle: "Mga Epektibong Estratihiya sa Pilipinas",
         description:
-          "Ang mga companion pairings na ito ay napatunayan nang epektibo ng mga hardinero at researchers sa buong mundo:",
-        tip: "Tip: Ihalo ang mga herbs at bulaklak sa mga pananim para takutin ang peste at akitin ang pollinators.",
+          "Ipinapakita ng mga sumusunod na halimbawa ang epektibong companion planting sa Pilipinas:",
+        tip: "Tip: Maglagay ng herbs at bulaklak malapit sa pananim upang maabala ang peste at suportahan ang pollinators.",
+        button: "Tingnan ang Talahanayan",
+      },
+      planningTable: {
+        title: "Talahanayan ng Companion Planting",
+        subtitle: "Mga Pangunahing Pairing at Benepisyo",
+        description: "Gamitin ito para magplano ng epektibong kombinasyon:",
+        tableTitle: "Gabay sa Companion Planting",
+        pairs: [
+          { pairing: "Mais–Munggo–Kalabasa", benefit: "Suporta + Nitrogen fixation + Pagsupil sa damo" },
+          { pairing: "Kamatis + Balanoy", benefit: "Pest resistance + Pinahusay na lasa + Pollinator" },
+          { pairing: "Karot + Sibuyas", benefit: "Pest masking + Root depth" },
+          { pairing: "Repolyo + Dill", benefit: "Umaakit ng predatory insects" },
+          { pairing: "Pipino + Labanos", benefit: "Trap pests + Soil structure" },
+          { pairing: "Marigolds/Nasturtiums + Gulay", benefit: "Nematode/pest control + Beneficial insects" },
+        ],
+        sources:
+          "Sanggunian: MasterClass (2021), Van Beek’s (n.d.), Real Simple (n.d.)",
         button: "Magplano ng Seasonal Strategy",
       },
       seasonal: {
-        title: "Estratehiya sa Panahon",
-        subtitle: "Multi-year companion planting rotation plan",
+        title: "Estratehiya sa Pagpapatupad sa Panahon",
+        subtitle: "Multi-Taong Rotation para sa Sustainability",
         description:
-          "Mag-rotate ng companion plantings taun-taon para ma-maximize ang benefits at maiwasan ang soil depletion:",
-        tableTitle: "Halimbawa ng Multi-Year Plan:",
+          "Pinapahusay ng multi-year rotation ang pest control, balanse ng nutrients, at biodiversity:",
+        tableTitle: "4-Taong Plano sa Rotation",
         years: [
-          { year: 1, planting: "Mais + sitaw + kalabasa" },
-          { year: 2, planting: "Kamatis na may balanoy at marigolds" },
-          { year: 3, planting: "Karot–sibuyas at lettuce–sibuyas + dill" },
-          { year: 4, planting: "Pipino + labanos + border chives" },
+          { year: 1, planting: "Mais na may Munggo at Kalabasa (Three Sisters)", function: "" },
+          { year: 2, planting: "Kamatis na may Balanoi at Ahito", function: "" },
+          { year: 3, planting: "Karot at Sibuyas na may Lettuce at Repolyo kasama ang Dill", function: "" },
+          { year: 4, planting: "Pipino na may trap Radish at Chives sa gilid", function: "" },
         ],
         button: "Matuto ng Monitoring",
       },
       monitoring: {
-        title: "Pagbabantay at Pag-aayos",
-        subtitle: "Bantayan ang tagumpay at i-optimize ang inyong companion plantings",
+        title: "Pagmamanman, Pag-aangkop, at Pagsukat",
+        subtitle: "Subaybayan at I-optimize ang Sistema",
         aspects: [
           {
-            title: "Mag-record ng pest presence by pair",
-            description: "Tandaan kung aling companion combinations ang epektibong nagbabawas ng pest problems",
+            title: "Subaybayan ang pinsala ng peste sa bawat pairing",
+            description: "Alamin kung aling kombinasyon ang pinakaepektibo",
             icon: "bug-outline",
           },
           {
-            title: "Bantayan ang beneficial insect activity",
-            description: "Obserbahan at i-document ang pagtaas ng pollinators at predatory insects",
+            title: "Obserbahan ang aktibidad ng beneficial insects",
+            description: "Tingnan ang ladybugs, lacewings, at iba pa",
             icon: "flower-outline",
           },
           {
-            title: "Sukatin ang crop yields at flavor quality",
-            description: "Ihambing ang ani at lasa mula sa companion planted vs. solo crops",
+            title: "Sukatin ang ani at kalidad",
+            description: "Tandaan ang flavor enhancement at productivity",
             icon: "analytics-outline",
           },
           {
-            title: "Mag-rotate ng families para maiwasan ang allelopathy/pest buildup",
-            description: "Pigilan ang negative plant interactions at pest accumulation sa paglipas ng panahon",
+            title: "I-rotate ang plant families taun-taon",
+            description: "Maiwasan ang allelopathy at pest buildup",
             icon: "refresh-outline",
           },
         ],
-        button: "Ipakita ang Beginner Steps",
+        button: "Mga Hakbang para sa Baguhan",
       },
       beginnerSteps: {
-        title: "Mga Hakbang para sa Nagsisimula",
-        subtitle: "Simpleng hakbang para simulan ang inyong companion planting journey",
+        title: "Mga Hakbang para sa Baguhan",
+        subtitle: "Simulan ang Inyong Paglalakbay",
         steps: [
           {
-            title: "Gumawa ng mapa ng inyong hardin",
-            description:
-              "Magplano ng inyong space at kilalanin ang mga lugar na angkop para sa iba't ibang companion combinations",
+            title: "Gumawa ng mapa ng hardin na may crop groupings",
+            description: "Ipakita ang layout at rotation zones",
           },
           {
-            title: "Pumili ng 3–5 companion pairs",
-            description: "Magsimula sa maliit na may napatunayang combinations na angkop sa inyong klima at preference",
+            title: "Pumili ng 3–5 companion combinations",
+            description: "Base sa klima, lupa, at binhi",
           },
           {
-            title: "Isama ang herbs/flowers sa bawat bed",
-            description: "Magdagdag ng beneficial plants sa buong hardin para sa maximum pest control at pollination",
+            title: "Maglagay ng herbs o bulaklak sa bawat bed",
+            description: "Marigolds, dill, basil, o nasturtiums",
           },
           {
-            title: "Bantayan ang mga resulta bawat season",
-            description: "Mag-keep ng records kung ano ang pinakamahusay sa inyong specific growing conditions",
+            title: "Itala ang mga resulta bawat season",
+            description: "Peste, ani, at kalusugan ng halaman",
           },
           {
-            title: "Mag-adjust taun-taon base sa mga resulta",
-            description: "Baguhin ang inyong companion planting strategy base sa inyong observations at mga resulta",
+            title: "Ayusin ang pairings base sa resulta",
+            description: "Gamitin ang data mula sa nakaraan",
           },
         ],
-        button: "Handa na Akong Magsimula!",
+        button: "Handa na Akong Magtanim!",
       },
     },
     modal: {
@@ -386,21 +431,23 @@ const TRANSLATIONS = {
       tips: "Mga Tip:",
       completionTitle: "Tapos na ang Gabay!",
       completionText:
-        "Natutunan ninyo na ang sining ng companion planting! Mas magiging produktibo, pest-resistant, at maganda ang inyong hardin.",
+        "Natutunan ninyo na ang companion planting! Mas matibay at produktibo ang inyong bukirin.",
       completionButton: "Napakagaling!",
     },
   },
 }
 
-// Data constants for companion pairs
+
+// Companion group colors and emojis (updated to match new pairings)
 const COMPANION_GROUPS = {
-  threeSisters: { color: "#16A34A", bgColor: "#DCFCE7", emoji: "🌽" },
-  tomatoBasil: { color: "#DC2626", bgColor: "#FEE2E2", emoji: "🍅" },
-  carrotOnion: { color: "#EA580C", bgColor: "#FED7AA", emoji: "🥕" },
-  cabbageDill: { color: "#059669", bgColor: "#A7F3D0", emoji: "🥬" },
-  cucumberRadish: { color: "#0891B2", bgColor: "#CFFAFE", emoji: "🥒" },
-  repellentFlowers: { color: "#7C3AED", bgColor: "#EDE9FE", emoji: "🌻" },
+  threeSisters: { color: "#16A34A", BgColor: "#DCFCE7", emoji: "🌽" },
+  ricePeanut: { color: "#CA8A04", BgColor: "#FEF3C7", emoji: "🌾" },
+  tomatoEggplant: { color: "#DC2626", BgColor: "#FEE2E2", emoji: "🍅" },
+  cabbageOkra: { color: "#059669", BgColor: "#A7F3D0", emoji: "🥬" },
+  ampalayaPeanut: { color: "#7C3AED", BgColor: "#EDE9FE", emoji: "🥒" },
+  leafyGarlic: { color: "#EA580C", BgColor: "#FED7AA", emoji: "🥗" },
 }
+
 
 // Language Toggle Component
 const LanguageToggle = ({ currentLanguage, onLanguageChange }) => (
@@ -420,7 +467,8 @@ const LanguageToggle = ({ currentLanguage, onLanguageChange }) => (
   </View>
 )
 
-// Reusable Components
+
+// Reusable Components (unchanged)
 const ProgressBar = ({ progress, completedSteps, totalSteps, t }) => (
   <View style={styles.progressContainer}>
     <View style={styles.progressHeader}>
@@ -436,6 +484,7 @@ const ProgressBar = ({ progress, completedSteps, totalSteps, t }) => (
     </View>
   </View>
 )
+
 
 const StepNavigation = ({ steps, currentStep, completedSteps, onStepPress }) => (
   <View style={styles.stepNavigation}>
@@ -468,10 +517,10 @@ const StepNavigation = ({ steps, currentStep, completedSteps, onStepPress }) => 
   </View>
 )
 
-// Interactive Companion Pair Card (with modal for pairings step only)
+
 const CompanionPairCard = ({ pairKey, pair, onPress, t, interactive = false }) => (
   <TouchableOpacity
-    style={[styles.companionCard, { backgroundColor: pair.bgColor }]}
+    style={[styles.companionCard, { backgroundColor: pair.BgColor }]}
     onPress={interactive ? () => onPress(pairKey) : undefined}
     activeOpacity={interactive ? 0.7 : 1}
     disabled={!interactive}
@@ -490,6 +539,7 @@ const CompanionPairCard = ({ pairKey, pair, onPress, t, interactive = false }) =
   </TouchableOpacity>
 )
 
+
 const CompleteButton = ({ onPress, children, isLoading = false }) => (
   <TouchableOpacity style={styles.completeButton} onPress={onPress} disabled={isLoading} activeOpacity={0.8}>
     <Text style={styles.completeButtonText}>{children}</Text>
@@ -497,7 +547,8 @@ const CompleteButton = ({ onPress, children, isLoading = false }) => (
   </TouchableOpacity>
 )
 
-// Main Component
+
+// Main Component (updated step titles and content)
 export default function CompanionPlantingGuide() {
   const navigation = useNavigation()
   const [currentStep, setCurrentStep] = useState(0)
@@ -510,16 +561,19 @@ export default function CompanionPlantingGuide() {
   const [language, setLanguage] = useState("en")
   const t = TRANSLATIONS[language]
 
+
   const handleStepComplete = (stepIndex) => {
     if (!completedSteps.includes(stepIndex)) {
       const newCompletedSteps = [...completedSteps, stepIndex]
       setCompletedSteps(newCompletedSteps)
+
 
       Animated.timing(progressAnim, {
         toValue: (newCompletedSteps.length / t.steps.length) * 100,
         duration: 600,
         useNativeDriver: false,
       }).start()
+
 
       setIsNavigating(true)
       setTimeout(() => {
@@ -533,6 +587,7 @@ export default function CompanionPlantingGuide() {
     }
   }
 
+
   const handlePairPress = (pairKey) => {
     setSelectedPair({
       ...COMPANION_GROUPS[pairKey],
@@ -542,11 +597,13 @@ export default function CompanionPlantingGuide() {
     setShowPairModal(true)
   }
 
+
   const renderWhyUseStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.whyUse.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.whyUse.subtitle}</Text>
       <Text style={styles.description}>{t.stepContent.whyUse.description}</Text>
+
 
       <View style={styles.benefitsCard}>
         {t.stepContent.whyUse.benefits.map((benefit, index) => (
@@ -557,9 +614,11 @@ export default function CompanionPlantingGuide() {
         ))}
       </View>
 
+
       <View style={styles.sourcesCard}>
         <Text style={styles.sources}>{t.stepContent.whyUse.sources}</Text>
       </View>
+
 
       <CompleteButton onPress={() => handleStepComplete(0)} isLoading={isNavigating}>
         {t.stepContent.whyUse.button}
@@ -567,11 +626,13 @@ export default function CompanionPlantingGuide() {
     </View>
   )
 
+
   const renderPairingsStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.pairings.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.pairings.subtitle}</Text>
       <Text style={styles.description}>{t.stepContent.pairings.description}</Text>
+
 
       <View style={styles.companionsContainer}>
         {Object.entries(COMPANION_GROUPS).map(([key, pair]) => (
@@ -579,10 +640,12 @@ export default function CompanionPlantingGuide() {
         ))}
       </View>
 
+
       <View style={styles.tipCard}>
         <Ionicons name="bulb-outline" size={24} color="#D97706" />
         <Text style={styles.tipText}>{t.stepContent.pairings.tip}</Text>
       </View>
+
 
       <CompleteButton onPress={() => handleStepComplete(1)} isLoading={isNavigating}>
         {t.stepContent.pairings.button}
@@ -590,13 +653,52 @@ export default function CompanionPlantingGuide() {
     </View>
   )
 
+
+  const renderPlanningTableStep = () => (
+    <View style={styles.stepContainer}>
+      <Text style={styles.stepTitle}>{t.stepContent.planningTable.title}</Text>
+      <Text style={styles.stepSubtitle}>{t.stepContent.planningTable.subtitle}</Text>
+      <Text style={styles.description}>{t.stepContent.planningTable.description}</Text>
+
+
+      <Text style={styles.tableTitle}>{t.stepContent.planningTable.tableTitle}</Text>
+
+
+      <View style={styles.seasonalTable}>
+        {t.stepContent.planningTable.pairs.map((item, index) => (
+          <View key={index} style={styles.seasonalRow}>
+            <View style={styles.yearCell}>
+              <Text style={styles.yearText}>{item.pairing}</Text>
+            </View>
+            <View style={styles.plantingCell}>
+              <Text style={styles.plantingText}>{item.benefit}</Text>
+            </View>
+          </View>
+        ))}
+      </View>
+
+
+      <View style={styles.sourcesCard}>
+        <Text style={styles.sources}>{t.stepContent.planningTable.sources}</Text>
+      </View>
+
+
+      <CompleteButton onPress={() => handleStepComplete(2)} isLoading={isNavigating}>
+        {t.stepContent.planningTable.button}
+      </CompleteButton>
+    </View>
+  )
+
+
   const renderSeasonalStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.seasonal.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.seasonal.subtitle}</Text>
       <Text style={styles.description}>{t.stepContent.seasonal.description}</Text>
 
+
       <Text style={styles.tableTitle}>{t.stepContent.seasonal.tableTitle}</Text>
+
 
       <View style={styles.seasonalTable}>
         {t.stepContent.seasonal.years.map((yearData, index) => (
@@ -611,16 +713,19 @@ export default function CompanionPlantingGuide() {
         ))}
       </View>
 
-      <CompleteButton onPress={() => handleStepComplete(2)} isLoading={isNavigating}>
+
+      <CompleteButton onPress={() => handleStepComplete(3)} isLoading={isNavigating}>
         {t.stepContent.seasonal.button}
       </CompleteButton>
     </View>
   )
 
+
   const renderMonitoringStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.monitoring.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.monitoring.subtitle}</Text>
+
 
       <View style={styles.monitoringGrid}>
         {t.stepContent.monitoring.aspects.map((aspect, index) => (
@@ -636,16 +741,19 @@ export default function CompanionPlantingGuide() {
         ))}
       </View>
 
-      <CompleteButton onPress={() => handleStepComplete(3)} isLoading={isNavigating}>
+
+      <CompleteButton onPress={() => handleStepComplete(4)} isLoading={isNavigating}>
         {t.stepContent.monitoring.button}
       </CompleteButton>
     </View>
   )
 
+
   const renderBeginnerStepsStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.beginnerSteps.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.beginnerSteps.subtitle}</Text>
+
 
       <View style={styles.actionStepsContainer}>
         {t.stepContent.beginnerSteps.steps.map((step, index) => (
@@ -661,16 +769,19 @@ export default function CompanionPlantingGuide() {
         ))}
       </View>
 
-      <CompleteButton onPress={() => handleStepComplete(4)} isLoading={isNavigating}>
+
+      <CompleteButton onPress={() => handleStepComplete(5)} isLoading={isNavigating}>
         {t.stepContent.beginnerSteps.button}
       </CompleteButton>
     </View>
   )
 
+
   const renderStepContent = () => {
     const steps = [
       renderWhyUseStep,
       renderPairingsStep,
+      renderPlanningTableStep,
       renderSeasonalStep,
       renderMonitoringStep,
       renderBeginnerStepsStep,
@@ -678,11 +789,14 @@ export default function CompanionPlantingGuide() {
     return steps[currentStep]?.() || null
   }
 
+
   const progress = (completedSteps.length / t.steps.length) * 100
+
 
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#F0FDF4" />
+
 
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
@@ -691,6 +805,7 @@ export default function CompanionPlantingGuide() {
         <Text style={styles.headerTitle}>{t.headerTitle}</Text>
         <LanguageToggle currentLanguage={language} onLanguageChange={setLanguage} />
       </View>
+
 
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <ProgressBar progress={progress} completedSteps={completedSteps.length} totalSteps={t.steps.length} t={t} />
@@ -703,13 +818,9 @@ export default function CompanionPlantingGuide() {
         {renderStepContent()}
       </ScrollView>
 
-      {/* Companion Pair Modal (only for Proven Pairings step) */}
-      <Modal
-        visible={showPairModal}
-        animationType="slide"
-        transparent={true}
-        onRequestClose={() => setShowPairModal(false)}
-      >
+
+      {/* Pair Modal */}
+      <Modal visible={showPairModal} animationType="slide" transparent={true} onRequestClose={() => setShowPairModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             {selectedPair && (
@@ -742,13 +853,9 @@ export default function CompanionPlantingGuide() {
         </View>
       </Modal>
 
+
       {/* Completion Modal */}
-      <Modal
-        visible={showCompletionModal}
-        animationType="fade"
-        transparent={true}
-        onRequestClose={() => setShowCompletionModal(false)}
-      >
+      <Modal visible={showCompletionModal} animationType="fade" transparent={true} onRequestClose={() => setShowCompletionModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={styles.completionModal}>
             <View style={styles.completionIconContainer}>
@@ -756,11 +863,7 @@ export default function CompanionPlantingGuide() {
             </View>
             <Text style={styles.completionTitle}>{t.modal.completionTitle}</Text>
             <Text style={styles.completionText}>{t.modal.completionText}</Text>
-            <TouchableOpacity
-              style={styles.completionButton}
-              onPress={() => setShowCompletionModal(false)}
-              activeOpacity={0.8}
-            >
+            <TouchableOpacity style={styles.completionButton} onPress={() => setShowCompletionModal(false)}>
               <Text style={styles.completionButtonText}>{t.modal.completionButton}</Text>
               <Ionicons name="checkmark" size={20} color="#fff" style={{ marginLeft: 8 }} />
             </TouchableOpacity>
@@ -771,559 +874,93 @@ export default function CompanionPlantingGuide() {
   )
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#E3FFCE",
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
-    paddingTop: 20,
-    paddingBottom: 16,
-    backgroundColor: "#E3FFCE",
-  },
-  headerTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#4A6B3E",
-    flex: 1,
-    textAlign: "center",
-    marginHorizontal: 16,
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#4A6B3E",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  languageToggle: {
-    flexDirection: "row",
-    backgroundColor: "#fff",
-    borderRadius: 20,
-    paddingVertical: 4,
-    paddingHorizontal: 6,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 4,
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  languageButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 16,
-    minWidth: 45,
-    justifyContent: "center",
-  },
-  activeLanguageButton: {
-    backgroundColor: "#4A6B3E",
-  },
-  languageButtonText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "#6B7280",
-    marginLeft: 2,
-  },
-  activeLanguageButtonText: {
-    color: "#fff",
-  },
 
-  scrollView: {
-    flex: 1,
-  },
-  progressContainer: {
-    margin: 16,
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  progressHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 16,
-  },
-  progressTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#16A34A",
-  },
-  progressBadge: {
-    backgroundColor: "#F3F4F6",
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 12,
-  },
-  progressBadgeText: {
-    fontSize: 12,
-    color: "#6B7280",
-    fontWeight: "600",
-  },
-  progressBar: {
-    height: 10,
-    backgroundColor: "#E5E7EB",
-    borderRadius: 5,
-    overflow: "hidden",
-  },
-  progressFill: {
-    height: "100%",
-    backgroundColor: "#16A34A",
-    borderRadius: 5,
-  },
-  stepNavigation: {
-    paddingHorizontal: 16,
-    marginBottom: 16,
-  },
-  stepTab: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    marginRight: 12,
-    borderRadius: 24,
-    backgroundColor: "#fff",
-    borderWidth: 2,
-    borderColor: "#E5E7EB",
-    minWidth: 160,
-  },
-  activeStepTab: {
-    backgroundColor: "#16A34A",
-    borderColor: "#16A34A",
-  },
-  completedStepTab: {
-    backgroundColor: "#DCFCE7",
-    borderColor: "#16A34A",
-  },
-  stepTabText: {
-    fontSize: 11,
-    fontWeight: "600",
-    color: "#6B7280",
-    textAlign: "center",
-  },
-  activeStepTabText: {
-    color: "#fff",
-  },
-  completedStepTabText: {
-    color: "#16A34A",
-  },
-  stepContainer: {
-    margin: 16,
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  stepTitle: {
-    fontSize: 24,
-    fontWeight: "800",
-    color: "#16A34A",
-    marginBottom: 8,
-  },
-  stepSubtitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: "#374151",
-    marginBottom: 16,
-  },
-  description: {
-    fontSize: 16,
-    color: "#6B7280",
-    lineHeight: 24,
-    marginBottom: 20,
-  },
-  tableTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 16,
-    textAlign: "center",
-  },
-  benefitsCard: {
-    backgroundColor: "#F0FDF4",
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: "#DCFCE7",
-  },
-  benefitItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  benefitText: {
-    fontSize: 15,
-    color: "#16A34A",
-    marginLeft: 12,
-    fontWeight: "500",
-    flex: 1,
-  },
-  sourcesCard: {
-    backgroundColor: "#EFF6FF",
-    padding: 16,
-    borderRadius: 12,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: "#DBEAFE",
-  },
-  sources: {
-    fontSize: 13,
-    color: "#1E40AF",
-    fontStyle: "italic",
-    textAlign: "center",
-  },
-  companionsContainer: {
-    marginBottom: 24,
-  },
-  companionCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  companionEmoji: {
-    fontSize: 36,
-    marginRight: 16,
-  },
-  companionInfo: {
-    flex: 1,
-  },
-  companionName: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 8,
-  },
-  companionBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
-    alignSelf: "flex-start",
-    marginBottom: 8,
-  },
-  companionBadgeText: {
-    fontSize: 12,
-    color: "#fff",
-    fontWeight: "600",
-  },
-  companionPlants: {
-    fontSize: 14,
-    color: "#6B7280",
-    lineHeight: 20,
-  },
-  tipCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#FFFBEB",
-    padding: 20,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#FDE68A",
-    marginBottom: 24,
-  },
-  tipText: {
-    fontSize: 15,
-    color: "#D97706",
-    lineHeight: 22,
-    marginLeft: 12,
-    flex: 1,
-    fontStyle: "italic",
-  },
-  seasonalTable: {
-    marginBottom: 24,
-  },
-  seasonalRow: {
-    flexDirection: "row",
-    marginBottom: 12,
-    backgroundColor: "#F9FAFB",
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  yearCell: {
-    backgroundColor: "#16A34A",
-    padding: 16,
-    borderTopLeftRadius: 8,
-    borderBottomLeftRadius: 8,
-    justifyContent: "center",
-    alignItems: "center",
-    minWidth: 80,
-  },
-  yearText: {
-    fontSize: 14,
-    fontWeight: "700",
-    color: "#fff",
-  },
-  plantingCell: {
-    flex: 1,
-    padding: 16,
-    justifyContent: "center",
-  },
-  plantingText: {
-    fontSize: 15,
-    color: "#374151",
-    fontWeight: "500",
-  },
-  monitoringGrid: {
-    marginBottom: 24,
-  },
-  monitoringItem: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    marginBottom: 20,
-    backgroundColor: "#F9FAFB",
-    padding: 16,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  monitoringIconContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: "#DCFCE7",
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 16,
-  },
-  monitoringContent: {
-    flex: 1,
-  },
-  monitoringTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 8,
-  },
-  monitoringDescription: {
-    fontSize: 14,
-    color: "#6B7280",
-    lineHeight: 20,
-  },
-  actionStepsContainer: {
-    marginBottom: 24,
-  },
-  actionStepCard: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-    borderRadius: 12,
-    padding: 20,
-    marginBottom: 16,
-    backgroundColor: "#fff",
-  },
-  stepNumberBadge: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#16A34A",
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 16,
-  },
-  stepNumber: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#fff",
-  },
-  actionStepContent: {
-    flex: 1,
-  },
-  actionStepTitle: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 8,
-  },
-  actionStepDescription: {
-    fontSize: 15,
-    color: "#6B7280",
-    lineHeight: 22,
-  },
-  completeButton: {
-    backgroundColor: "#16A34A",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    borderRadius: 12,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  completeButtonText: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#fff",
-    marginRight: 8,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.6)",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 20,
-  },
-  modalContent: {
-    backgroundColor: "#fff",
-    borderRadius: 16,
-    padding: 24,
-    width: "100%",
-    maxHeight: "80%",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 8,
-  },
-  modalHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  modalTitleContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    flex: 1,
-  },
-  modalEmoji: {
-    fontSize: 28,
-    marginRight: 12,
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: "700",
-    color: "#16A34A",
-  },
-  modalCloseButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#F3F4F6",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  modalBadge: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 12,
-    alignSelf: "flex-start",
-    marginBottom: 20,
-  },
-  modalBadgeText: {
-    fontSize: 14,
-    color: "#fff",
-    fontWeight: "700",
-  },
-  modalDescription: {
-    fontSize: 15,
-    color: "#6B7280",
-    lineHeight: 22,
-    marginBottom: 20,
-  },
-  modalSectionTitle: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 12,
-    marginTop: 8,
-  },
-  modalPlants: {
-    fontSize: 15,
-    color: "#6B7280",
-    marginBottom: 20,
-    lineHeight: 22,
-  },
-  modalTipItem: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    marginBottom: 12,
-  },
-  modalTipText: {
-    fontSize: 15,
-    color: "#374151",
-    marginLeft: 12,
-    flex: 1,
-    lineHeight: 22,
-  },
-  completionModal: {
-    backgroundColor: "#fff",
-    borderRadius: 16,
-    padding: 32,
-    alignItems: "center",
-    width: "90%",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 8,
-  },
-  completionIconContainer: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: "#DCFCE7",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  completionTitle: {
-    fontSize: 26,
-    fontWeight: "800",
-    color: "#16A34A",
-    marginBottom: 16,
-    textAlign: "center",
-  },
-  completionText: {
-    fontSize: 16,
-    color: "#16A34A",
-    textAlign: "center",
-    lineHeight: 24,
-    marginBottom: 24,
-  },
-  completionButton: {
-    backgroundColor: "#16A34A",
-    paddingHorizontal: 32,
-    paddingVertical: 16,
-    borderRadius: 12,
-    flexDirection: "row",
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  completionButtonText: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#fff",
-  },
-})
+// Styles (unchanged, only BgColor corrected in COMPANION_GROUPS usage)
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: "#E3FFCE" },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16, backgroundColor: "#E3FFCE" },
+  headerTitle: { fontSize: 16, fontWeight: "700", color: "#4A6B3E", flex: 1, textAlign: "center", marginHorizontal: 16 },
+  backButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#4A6B3E", justifyContent: "center", alignItems: "center" },
+  languageToggle: { flexDirection: "row", backgroundColor: "#fff", borderRadius: 20, paddingVertical: 4, paddingHorizontal: 6, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 4, alignItems: "center", borderWidth: 1, borderColor: "#E5E7EB" },
+  languageButton: { flexDirection: "row", alignItems: "center", paddingHorizontal: 8, paddingVertical: 4, borderRadius: 16, minWidth: 45, justifyContent: "center" },
+  activeLanguageButton: { backgroundColor: "#4A6B3E" },
+  languageButtonText: { fontSize: 12, fontWeight: "600", color: "#6B7280", marginLeft: 2 },
+  activeLanguageButtonText: { color: "#fff" },
+  scrollView: { flex: 1 },
+  progressContainer: { margin: 16, backgroundColor: "#fff", borderRadius: 12, padding: 16, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 2 },
+  progressHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 },
+  progressTitle: { fontSize: 18, fontWeight: "700", color: "#16A34A" },
+  progressBadge: { backgroundColor: "#F3F4F6", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
+  progressBadgeText: { fontSize: 12, color: "#6B7280", fontWeight: "600" },
+  progressBar: { height: 10, backgroundColor: "#E5E7EB", borderRadius: 5, overflow: "hidden" },
+  progressFill: { height: "100%", backgroundColor: "#16A34A", borderRadius: 5 },
+  stepNavigation: { paddingHorizontal: 16, marginBottom: 16 },
+  stepTab: { flexDirection: "row", alignItems: "center", paddingHorizontal: 16, paddingVertical: 12, marginRight: 12, borderRadius: 24, backgroundColor: "#fff", borderWidth: 2, borderColor: "#E5E7EB", minWidth: 160 },
+  activeStepTab: { backgroundColor: "#16A34A", borderColor: "#16A34A" },
+  completedStepTab: { backgroundColor: "#DCFCE7", borderColor: "#16A34A" },
+  stepTabText: { fontSize: 11, fontWeight: "600", color: "#6B7280", textAlign: "center" },
+  activeStepTabText: { color: "#fff" },
+  completedStepTabText: { color: "#16A34A" },
+  stepContainer: { margin: 16, backgroundColor: "#fff", borderRadius: 12, padding: 16, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 2 },
+  stepTitle: { fontSize: 24, fontWeight: "800", color: "#16A34A", marginBottom: 8 },
+  stepSubtitle: { fontSize: 18, fontWeight: "600", color: "#374151", marginBottom: 16 },
+  description: { fontSize: 16, color: "#6B7280", lineHeight: 24, marginBottom: 20 },
+  tableTitle: { fontSize: 18, fontWeight: "700", color: "#374151", marginBottom: 16, textAlign: "center" },
+  benefitsCard: { backgroundColor: "#F0FDF4", padding: 20, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#DCFCE7" },
+  benefitItem: { flexDirection: "row", alignItems: "center", marginBottom: 12 },
+  benefitText: { fontSize: 15, color: "#16A34A", marginLeft: 12, fontWeight: "500", flex: 1 },
+  sourcesCard: { backgroundColor: "#EFF6FF", padding: 16, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#DBEAFE" },
+  sources: { fontSize: 13, color: "#1E40AF", fontStyle: "italic", textAlign: "center" },
+  companionsContainer: { marginBottom: 24 },
+  companionCard: { flexDirection: "row", alignItems: "center", padding: 20, borderRadius: 12, marginBottom: 16, borderWidth: 1, borderColor: "#E5E7EB" },
+  companionEmoji: { fontSize: 36, marginRight: 16 },
+  companionInfo: { flex: 1 },
+  companionName: { fontSize: 18, fontWeight: "700", color: "#374151", marginBottom: 8 },
+  companionBadge: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, alignSelf: "flex-start", marginBottom: 8 },
+  companionBadgeText: { fontSize: 12, color: "#fff", fontWeight: "600" },
+  companionPlants: { fontSize: 14, color: "#6B7280", lineHeight: 20 },
+  tipCard: { flexDirection: "row", alignItems: "center", backgroundColor: "#FFFBEB", padding: 20, borderRadius: 12, borderWidth: 1, borderColor: "#FDE68A", marginBottom: 24 },
+  tipText: { fontSize: 15, color: "#D97706", lineHeight: 22, marginLeft: 12, flex: 1, fontStyle: "italic" },
+  seasonalTable: { marginBottom: 24 },
+  seasonalRow: { flexDirection: "row", marginBottom: 12, backgroundColor: "#F9FAFB", borderRadius: 8, borderWidth: 1, borderColor: "#E5E7EB", overflow: "hidden" },
+  yearCell: { backgroundColor: "#16A34A", padding: 16, justifyContent: "center", alignItems: "center", minWidth: 80 },
+  yearText: { fontSize: 14, fontWeight: "700", color: "#fff", textAlign: "center" },
+  plantingCell: { flex: 1, padding: 16, justifyContent: "center", borderLeftWidth: 1, borderLeftColor: "#E5E7EB" },
+  plantingText: { fontSize: 14, color: "#374151", fontWeight: "500" },
+  monitoringGrid: { marginBottom: 24 },
+  monitoringItem: { flexDirection: "row", alignItems: "flex-start", marginBottom: 20, backgroundColor: "#F9FAFB", padding: 16, borderRadius: 12, borderWidth: 1, borderColor: "#E5E7EB" },
+  monitoringIconContainer: { width: 48, height: 48, borderRadius: 24, backgroundColor: "#DCFCE7", justifyContent: "center", alignItems: "center", marginRight: 16 },
+  monitoringContent: { flex: 1 },
+  monitoringTitle: { fontSize: 16, fontWeight: "700", color: "#374151", marginBottom: 8 },
+  monitoringDescription: { fontSize: 14, color: "#6B7280", lineHeight: 20 },
+  actionStepsContainer: { marginBottom: 24 },
+  actionStepCard: { flexDirection: "row", alignItems: "flex-start", borderWidth: 1, borderColor: "#E5E7EB", borderRadius: 12, padding: 20, marginBottom: 16, backgroundColor: "#fff" },
+  stepNumberBadge: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#16A34A", justifyContent: "center", alignItems: "center", marginRight: 16 },
+  stepNumber: { fontSize: 16, fontWeight: "700", color: "#fff" },
+  actionStepContent: { flex: 1 },
+  actionStepTitle: { fontSize: 17, fontWeight: "700", color: "#374151", marginBottom: 8 },
+  actionStepDescription: { fontSize: 15, color: "#6B7280", lineHeight: 22 },
+  completeButton: { backgroundColor: "#16A34A", flexDirection: "row", alignItems: "center", justifyContent: "center", paddingVertical: 16, paddingHorizontal: 24, borderRadius: 12, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
+  completeButtonText: { fontSize: 17, fontWeight: "700", color: "#fff", marginRight: 8 },
+  modalOverlay: { flex: 1, backgroundColor: "rgba(0, 0, 0, 0.6)", justifyContent: "center", alignItems: "center", padding: 20 },
+  modalContent: { backgroundColor: "#fff", borderRadius: 16, padding: 24, width: "100%", maxHeight: "80%", shadowColor: "#000", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 12, elevation: 8 },
+  modalHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 20 },
+  modalTitleContainer: { flexDirection: "row", alignItems: "center", flex: 1 },
+  modalEmoji: { fontSize: 28, marginRight: 12 },
+  modalTitle: { fontSize: 20, fontWeight: "700", color: "#16A34A" },
+  modalCloseButton: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#F3F4F6", justifyContent: "center", alignItems: "center" },
+  modalBadge: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: 12, alignSelf: "flex-start", marginBottom: 20 },
+  modalBadgeText: { fontSize: 14, color: "#fff", fontWeight: "700" },
+  modalDescription: { fontSize: 15, color: "#6B7280", lineHeight: 22, marginBottom: 20 },
+  modalSectionTitle: { fontSize: 17, fontWeight: "700", color: "#374151", marginBottom: 12, marginTop: 8 },
+  modalPlants: { fontSize: 15, color: "#6B7280", marginBottom: 20, lineHeight: 22 },
+  modalTipItem: { flexDirection: "row", alignItems: "flex-start", marginBottom: 12 },
+  modalTipText: { fontSize: 15, color: "#374151", marginLeft: 12, flex: 1, lineHeight: 22 },
+  completionModal: { backgroundColor: "#fff", borderRadius: 16, padding: 32, alignItems: "center", width: "90%", shadowColor: "#000", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 12, elevation: 8 },
+  completionIconContainer: { width: 80, height: 80, borderRadius: 40, backgroundColor: "#DCFCE7", justifyContent: "center", alignItems: "center", marginBottom: 20 },
+  completionTitle: { fontSize: 26, fontWeight: "800", color: "#16A34A", marginBottom: 16, textAlign: "center" },
+  completionText: { fontSize: 16, color: "#16A34A", textAlign: "center", lineHeight: 24, marginBottom: 24 },
+  completionButton: { backgroundColor: "#16A34A", paddingHorizontal: 32, paddingVertical: 16, borderRadius: 12, flexDirection: "row", alignItems: "center", shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
+  completionButtonText: { fontSize: 17, fontWeight: "700", color: "#fff" },
+});
+

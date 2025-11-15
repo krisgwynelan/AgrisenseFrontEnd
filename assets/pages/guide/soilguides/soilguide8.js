@@ -1,5 +1,6 @@
 "use client"
 
+
 import { useState } from "react"
 import {
   View,
@@ -14,6 +15,7 @@ import {
 } from "react-native"
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons"
 import { useNavigation } from "@react-navigation/native"
+
 
 // Translation data for Vermicomposting Guide
 const TRANSLATIONS = {
@@ -372,12 +374,14 @@ const TRANSLATIONS = {
   },
 }
 
+
 // Worm Materials for visual styling (renamed from COMPOST_INGREDIENTS)
 const COMPOST_INGREDIENTS = {
   good: { color: "#2F855A", bgColor: "#E6FFFA", icon: "checkmark-circle-outline", iconLibrary: "Ionicons" },
   avoid: { color: "#DC2626", bgColor: "#FEF2F2", icon: "close-circle-outline", iconLibrary: "Ionicons" },
   bedding: { color: "#B45309", bgColor: "#FFF7ED", icon: "layers-outline", iconLibrary: "Ionicons" },
 }
+
 
 // Language Toggle Component
 const LanguageToggle = ({ currentLanguage, onLanguageChange }) => (
@@ -397,6 +401,7 @@ const LanguageToggle = ({ currentLanguage, onLanguageChange }) => (
   </View>
 )
 
+
 // Reusable Components
 const ProgressBar = ({ progress, completedSteps, totalSteps, t }) => (
   <View style={styles.progressContainer}>
@@ -413,6 +418,7 @@ const ProgressBar = ({ progress, completedSteps, totalSteps, t }) => (
     </View>
   </View>
 )
+
 
 const StepNavigation = ({ steps, currentStep, completedSteps, onStepPress }) => (
   <View style={styles.stepNavigation}>
@@ -445,6 +451,7 @@ const StepNavigation = ({ steps, currentStep, completedSteps, onStepPress }) => 
   </View>
 )
 
+
 // Interactive Worm Material Card (renamed from CompostIngredientCard)
 const CompostIngredientCard = ({ ingredientKey, ingredient, onPress, t, interactive = false }) => {
   const IconComponent = ingredient.iconLibrary === "MaterialCommunityIcons" ? MaterialCommunityIcons : Ionicons
@@ -470,12 +477,14 @@ const CompostIngredientCard = ({ ingredientKey, ingredient, onPress, t, interact
   )
 }
 
+
 const CompleteButton = ({ onPress, children, isLoading = false }) => (
   <TouchableOpacity style={styles.completeButton} onPress={onPress} disabled={isLoading} activeOpacity={0.8}>
     <Text style={styles.completeButtonText}>{children}</Text>
     <Ionicons name="chevron-forward" size={20} color="#fff" />
   </TouchableOpacity>
 )
+
 
 // Main Component
 export default function VermicompostingGuide() {
@@ -489,18 +498,22 @@ export default function VermicompostingGuide() {
   const [isNavigating, setIsNavigating] = useState(false)
   const [language, setLanguage] = useState("en")
 
+
   const t = TRANSLATIONS[language]
+
 
   const handleStepComplete = (stepIndex) => {
     if (!completedSteps.includes(stepIndex)) {
       const newCompletedSteps = [...completedSteps, stepIndex]
       setCompletedSteps(newCompletedSteps)
 
+
       Animated.timing(progressAnim, {
         toValue: (newCompletedSteps.length / t.steps.length) * 100,
         duration: 600,
         useNativeDriver: false,
       }).start()
+
 
       setIsNavigating(true)
       setTimeout(() => {
@@ -514,6 +527,7 @@ export default function VermicompostingGuide() {
     }
   }
 
+
   const handleIngredientPress = (ingredientKey) => {
     setSelectedIngredient({
       ...COMPOST_INGREDIENTS[ingredientKey],
@@ -523,11 +537,13 @@ export default function VermicompostingGuide() {
     setShowIngredientModal(true)
   }
 
+
   const renderCompostingStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.composting.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.composting.subtitle}</Text>
       <Text style={styles.description}>{t.stepContent.composting.description}</Text>
+
 
       <View style={styles.benefitsCard}>
         {t.stepContent.composting.benefits.map((benefit, index) => (
@@ -538,11 +554,13 @@ export default function VermicompostingGuide() {
         ))}
       </View>
 
+
       <View style={styles.evidenceCard}>
         <Text style={styles.evidenceTitle}>{t.stepContent.composting.evidenceTitle}</Text>
         <Text style={styles.evidenceText}>{t.stepContent.composting.evidenceText}</Text>
         <Text style={styles.sources}>{t.stepContent.composting.sources}</Text>
       </View>
+
 
       <CompleteButton onPress={() => handleStepComplete(0)} isLoading={isNavigating}>
         {t.stepContent.composting.button}
@@ -550,11 +568,13 @@ export default function VermicompostingGuide() {
     </View>
   )
 
+
   const renderIngredientsStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.ingredients.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.ingredients.subtitle}</Text>
       <Text style={styles.description}>{t.stepContent.ingredients.description}</Text>
+
 
       <View style={styles.compostIngredientsContainer}>
         {Object.entries(COMPOST_INGREDIENTS).map(([key, ingredient]) => (
@@ -569,6 +589,7 @@ export default function VermicompostingGuide() {
         ))}
       </View>
 
+
       <View style={styles.tipCard}>
         <Ionicons name="bulb-outline" size={24} color="#B45309" />
         <View style={styles.tipContent}>
@@ -577,16 +598,19 @@ export default function VermicompostingGuide() {
         </View>
       </View>
 
+
       <CompleteButton onPress={() => handleStepComplete(1)} isLoading={isNavigating}>
         {t.stepContent.ingredients.button}
       </CompleteButton>
     </View>
   )
 
+
   const renderStartCompostingStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.startComposting.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.startComposting.subtitle}</Text>
+
 
       <Text style={styles.sectionTitle}>{t.stepContent.startComposting.homeGarden.title}</Text>
       <View style={styles.benefitsCard}>
@@ -598,6 +622,7 @@ export default function VermicompostingGuide() {
         ))}
       </View>
 
+
       <Text style={styles.sectionTitle}>{t.stepContent.startComposting.farm.title}</Text>
       <View style={styles.benefitsCard}>
         {t.stepContent.startComposting.farm.steps.map((step, index) => (
@@ -608,7 +633,9 @@ export default function VermicompostingGuide() {
         ))}
       </View>
 
+
       <Text style={styles.sources}>{t.stepContent.startComposting.source}</Text>
+
 
       <CompleteButton onPress={() => handleStepComplete(2)} isLoading={isNavigating}>
         {t.stepContent.startComposting.button}
@@ -616,11 +643,13 @@ export default function VermicompostingGuide() {
     </View>
   )
 
+
   const renderBenefitsStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.benefits.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.benefits.subtitle}</Text>
       <Text style={styles.description}>{t.stepContent.benefits.description}</Text>
+
 
       <Text style={styles.sectionTitle}>Worm Castings Benefits</Text>
       <View style={styles.benefitsCard}>
@@ -632,6 +661,7 @@ export default function VermicompostingGuide() {
         ))}
       </View>
 
+
       <Text style={styles.sectionTitle}>Soil Engineering Benefits</Text>
       <View style={styles.benefitsCard}>
         {t.stepContent.benefits.soilHealth.map((item, index) => (
@@ -641,6 +671,7 @@ export default function VermicompostingGuide() {
           </View>
         ))}
       </View>
+
 
       <Text style={styles.sectionTitle}>Plant Growth Benefits</Text>
       <View style={styles.benefitsCard}>
@@ -652,11 +683,13 @@ export default function VermicompostingGuide() {
         ))}
       </View>
 
+
       <View style={styles.evidenceCard}>
         <Text style={styles.evidenceTitle}>{t.stepContent.benefits.evidenceTitle}</Text>
         <Text style={styles.evidenceText}>{t.stepContent.benefits.evidenceText}</Text>
         <Text style={styles.sources}>{t.stepContent.benefits.source}</Text>
       </View>
+
 
       <CompleteButton onPress={() => handleStepComplete(3)} isLoading={isNavigating}>
         {t.stepContent.benefits.button}
@@ -664,10 +697,12 @@ export default function VermicompostingGuide() {
     </View>
   )
 
+
   const renderMistakesStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.mistakes.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.mistakes.subtitle}</Text>
+
 
       <View style={styles.mistakesContainer}>
         {t.stepContent.mistakes.mistakes.map((mistake, index) => (
@@ -681,6 +716,7 @@ export default function VermicompostingGuide() {
         ))}
       </View>
 
+
       <View style={styles.tipCard}>
         <Ionicons name="bulb-outline" size={24} color="#B45309" />
         <View style={styles.tipContent}>
@@ -689,16 +725,19 @@ export default function VermicompostingGuide() {
         </View>
       </View>
 
+
       <CompleteButton onPress={() => handleStepComplete(4)} isLoading={isNavigating}>
         {t.stepContent.mistakes.button}
       </CompleteButton>
     </View>
   )
 
+
   const renderFirstStepsStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.firstSteps.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.firstSteps.subtitle}</Text>
+
 
       <View style={styles.actionStepsContainer}>
         {t.stepContent.firstSteps.steps.map((step, index) => (
@@ -714,6 +753,7 @@ export default function VermicompostingGuide() {
         ))}
       </View>
 
+
       <View style={styles.tipCard}>
         <Ionicons name="bulb-outline" size={24} color="#B45309" />
         <View style={styles.tipContent}>
@@ -722,11 +762,13 @@ export default function VermicompostingGuide() {
         </View>
       </View>
 
+
       <CompleteButton onPress={() => handleStepComplete(5)} isLoading={isNavigating}>
         {t.stepContent.firstSteps.button}
       </CompleteButton>
     </View>
   )
+
 
   const renderStepContent = () => {
     const steps = [
@@ -740,11 +782,14 @@ export default function VermicompostingGuide() {
     return steps[currentStep]?.() || null
   }
 
+
   const progress = (completedSteps.length / t.steps.length) * 100
+
 
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#F7FAF7" />
+
 
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
@@ -753,6 +798,7 @@ export default function VermicompostingGuide() {
         <Text style={styles.headerTitle}>{t.headerTitle}</Text>
         <LanguageToggle currentLanguage={language} onLanguageChange={setLanguage} />
       </View>
+
 
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <ProgressBar progress={progress} completedSteps={completedSteps.length} totalSteps={t.steps.length} t={t} />
@@ -764,6 +810,7 @@ export default function VermicompostingGuide() {
         />
         {renderStepContent()}
       </ScrollView>
+
 
       {/* Ingredient Modal */}
       <Modal
@@ -795,14 +842,18 @@ export default function VermicompostingGuide() {
                   </TouchableOpacity>
                 </View>
 
+
                 <View style={[styles.modalBadge, { backgroundColor: selectedIngredient.color }]}>
                   <Text style={styles.modalBadgeText}>{selectedIngredient.role}</Text>
                 </View>
 
+
                 <Text style={styles.modalDescription}>{selectedIngredient.description}</Text>
+
 
                 <Text style={styles.modalSectionTitle}>{t.modal.examples}</Text>
                 <Text style={styles.modalExamples}>{selectedIngredient.examples.join(", ")}</Text>
+
 
                 <Text style={styles.modalSectionTitle}>{t.modal.benefits}</Text>
                 {selectedIngredient.benefits.map((benefit, index) => (
@@ -816,6 +867,7 @@ export default function VermicompostingGuide() {
           </View>
         </View>
       </Modal>
+
 
       {/* Completion Modal */}
       <Modal
@@ -846,527 +898,89 @@ export default function VermicompostingGuide() {
   )
 }
 
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#E3FFCE",
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
-    paddingTop: 20,
-    paddingBottom: 16,
-    backgroundColor: "#E3FFCE",
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#4A6B3E",
-    flex: 1,
-    textAlign: "center",
-    marginHorizontal: 16,
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#4A6B3E",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  languageToggle: {
-    flexDirection: "row",
-    backgroundColor: "#fff",
-    borderRadius: 20,
-    paddingVertical: 4,
-    paddingHorizontal: 6,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 4,
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  languageButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 16,
-    minWidth: 45,
-    justifyContent: "center",
-  },
-  activeLanguageButton: {
-    backgroundColor: "#4A6B3E",
-  },
-  languageButtonText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "#6B7280",
-  },
-  activeLanguageButtonText: {
-    color: "#fff",
-  },
-  scrollView: {
-    flex: 1,
-  },
-  progressContainer: {
-    margin: 16,
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  progressHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 16,
-  },
-  progressTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#2F855A",
-  },
-  progressBadge: {
-    backgroundColor: "#F3F4F6",
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 12,
-  },
-  progressBadgeText: {
-    fontSize: 12,
-    color: "#6B7280",
-    fontWeight: "600",
-  },
-  progressBar: {
-    height: 10,
-    backgroundColor: "#E5E7EB",
-    borderRadius: 5,
-    overflow: "hidden",
-  },
-  progressFill: {
-    height: "100%",
-    backgroundColor: "#2F855A",
-    borderRadius: 5,
-  },
-  stepNavigation: {
-    paddingHorizontal: 16,
-    marginBottom: 16,
-  },
-  stepTab: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    marginRight: 12,
-    borderRadius: 24,
-    backgroundColor: "#fff",
-    borderWidth: 2,
-    borderColor: "#E5E7EB",
-    minWidth: 140,
-  },
-  activeStepTab: {
-    backgroundColor: "#2F855A",
-    borderColor: "#2F855A",
-  },
-  completedStepTab: {
-    backgroundColor: "#E6FFFA",
-    borderColor: "#2F855A",
-  },
-  stepTabText: {
-    fontSize: 11,
-    fontWeight: "600",
-    color: "#6B7280",
-    textAlign: "center",
-  },
-  activeStepTabText: {
-    color: "#fff",
-  },
-  completedStepTabText: {
-    color: "#2F855A",
-  },
-  stepContainer: {
-    margin: 16,
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  stepTitle: {
-    fontSize: 24,
-    fontWeight: "800",
-    color: "#2F855A",
-    marginBottom: 8,
-  },
-  stepSubtitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: "#374151",
-    marginBottom: 16,
-  },
-  description: {
-    fontSize: 16,
-    color: "#6B7280",
-    lineHeight: 24,
-    marginBottom: 20,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 12,
-    marginTop: 8,
-  },
-  benefitsCard: {
-    backgroundColor: "#F0FDF4",
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: "#DCFCE7",
-  },
-  benefitItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  benefitText: {
-    fontSize: 15,
-    color: "#2F855A",
-    marginLeft: 12,
-    fontWeight: "500",
-    flex: 1,
-  },
-  evidenceCard: {
-    backgroundColor: "#EBF8FF",
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: "#BEE3F8",
-  },
-  evidenceTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#2B6CB0",
-    marginBottom: 12,
-  },
-  evidenceText: {
-    fontSize: 15,
-    color: "#2B6CB0",
-    marginBottom: 12,
-    lineHeight: 22,
-  },
-  sources: {
-    fontSize: 13,
-    color: "#6B7280",
-    fontStyle: "italic",
-    marginBottom: 12,
-  },
-  compostIngredientsContainer: {
-    marginBottom: 24,
-  },
-  compostIngredientCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  compostIngredientInfo: {
-    flex: 1,
-  },
-  compostIngredientName: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 8,
-  },
-  compostIngredientBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
-    alignSelf: "flex-start",
-    marginBottom: 8,
-  },
-  compostIngredientBadgeText: {
-    fontSize: 12,
-    color: "#fff",
-    fontWeight: "600",
-  },
-  compostIngredientExamples: {
-    fontSize: 14,
-    color: "#6B7280",
-    lineHeight: 20,
-  },
-  tipCard: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    backgroundColor: "#FFFBEB",
-    padding: 20,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#FDE68A",
-    marginBottom: 24,
-  },
-  tipContent: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  tipTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#B45309",
-    marginBottom: 8,
-  },
-  tipText: {
-    fontSize: 15,
-    color: "#B45309",
-    lineHeight: 22,
-    fontStyle: "italic",
-    marginBottom: 8,
-  },
-  mistakesContainer: {
-    marginBottom: 24,
-  },
-  mistakeItem: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    marginBottom: 20,
-    backgroundColor: "#F0FDF4",
-    padding: 16,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#DCFCE7",
-  },
-  mistakeContent: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  mistakeTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#2F855A",
-    marginBottom: 4,
-  },
-  mistakeDescription: {
-    fontSize: 14,
-    color: "#6B7280",
-    lineHeight: 20,
-  },
-  actionStepsContainer: {
-    marginBottom: 24,
-  },
-  actionStepCard: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-    borderRadius: 12,
-    padding: 20,
-    marginBottom: 16,
-    backgroundColor: "#fff",
-  },
-  stepNumberBadge: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#2F855A",
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 16,
-  },
-  stepNumber: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#fff",
-  },
-  actionStepContent: {
-    flex: 1,
-  },
-  actionStepTitle: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 8,
-  },
-  actionStepDescription: {
-    fontSize: 15,
-    color: "#6B7280",
-    lineHeight: 22,
-  },
-  completeButton: {
-    backgroundColor: "#2F855A",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    borderRadius: 12,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  completeButtonText: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#fff",
-    marginRight: 8,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.6)",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 20,
-  },
-  modalContent: {
-    backgroundColor: "#fff",
-    borderRadius: 16,
-    padding: 24,
-    width: "100%",
-    maxHeight: "80%",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 8,
-  },
-  modalHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  modalTitleContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    flex: 1,
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: "700",
-    color: "#2F855A",
-  },
-  modalCloseButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#F3F4F6",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  modalBadge: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 12,
-    alignSelf: "flex-start",
-    marginBottom: 20,
-  },
-  modalBadgeText: {
-    fontSize: 14,
-    color: "#fff",
-    fontWeight: "700",
-  },
-  modalDescription: {
-    fontSize: 15,
-    color: "#6B7280",
-    lineHeight: 22,
-    marginBottom: 20,
-  },
-  modalSectionTitle: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 12,
-    marginTop: 8,
-  },
-  modalExamples: {
-    fontSize: 15,
-    color: "#6B7280",
-    marginBottom: 20,
-    lineHeight: 22,
-  },
-  modalBenefitItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  modalBenefitText: {
-    fontSize: 15,
-    color: "#374151",
-    marginLeft: 12,
-    flex: 1,
-    lineHeight: 22,
-  },
-  completionModal: {
-    backgroundColor: "#fff",
-    borderRadius: 16,
-    padding: 32,
-    alignItems: "center",
-    width: "90%",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 8,
-  },
-  completionIconContainer: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: "#E6FFFA",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  completionTitle: {
-    fontSize: 26,
-    fontWeight: "800",
-    color: "#2F855A",
-    marginBottom: 16,
-    textAlign: "center",
-  },
-  completionText: {
-    fontSize: 16,
-    color: "#2F855A",
-    textAlign: "center",
-    lineHeight: 24,
-    marginBottom: 24,
-  },
-  completionButton: {
-    backgroundColor: "#2F855A",
-    paddingHorizontal: 32,
-    paddingVertical: 16,
-    borderRadius: 12,
-    flexDirection: "row",
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  completionButtonText: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#fff",
-  },
-})
+  container: { flex: 1, backgroundColor: "#E3FFCE" },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16, backgroundColor: "#E3FFCE" },
+  headerTitle: { fontSize: 18, fontWeight: "700", color: "#4A6B3E", flex: 1, textAlign: "center", marginHorizontal: 16 },
+  backButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#4A6B3E", justifyContent: "center", alignItems: "center" },
+  languageToggle: { flexDirection: "row", backgroundColor: "#fff", borderRadius: 20, paddingVertical: 4, paddingHorizontal: 6, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 4, alignItems: "center", borderWidth: 1, borderColor: "#E5E7EB" },
+  languageButton: { flexDirection: "row", alignItems: "center", paddingHorizontal: 8, paddingVertical: 4, borderRadius: 16, minWidth: 45, justifyContent: "center" },
+  activeLanguageButton: { backgroundColor: "#4A6B3E" },
+  languageButtonText: { fontSize: 12, fontWeight: "600", color: "#6B7280" },
+  activeLanguageButtonText: { color: "#fff" },
+  scrollView: { flex: 1 },
+  progressContainer: { margin: 16, backgroundColor: "#fff", borderRadius: 12, padding: 16, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 2 },
+  progressHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 },
+  progressTitle: { fontSize: 18, fontWeight: "700", color: "#2F855A" },
+  progressBadge: { backgroundColor: "#F3F4F6", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
+  progressBadgeText: { fontSize: 12, color: "#6B7280", fontWeight: "600" },
+  progressBar: { height: 10, backgroundColor: "#E5E7EB", borderRadius: 5, overflow: "hidden" },
+  progressFill: { height: "100%", backgroundColor: "#2F855A", borderRadius: 5 },
+  stepNavigation: { paddingHorizontal: 16, marginBottom: 16 },
+  stepTab: { flexDirection: "row", alignItems: "center", paddingHorizontal: 16, paddingVertical: 12, marginRight: 12, borderRadius: 24, backgroundColor: "#fff", borderWidth: 2, borderColor: "#E5E7EB", minWidth: 140 },
+  activeStepTab: { backgroundColor: "#2F855A", borderColor: "#2F855A" },
+  completedStepTab: { backgroundColor: "#E6FFFA", borderColor: "#2F855A" },
+  stepTabText: { fontSize: 11, fontWeight: "600", color: "#6B7280", textAlign: "center" },
+  activeStepTabText: { color: "#fff" },
+  completedStepTabText: { color: "#2F855A" },
+  stepContainer: { margin: 16, backgroundColor: "#fff", borderRadius: 12, padding: 16, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 2 },
+  stepTitle: { fontSize: 24, fontWeight: "800", color: "#2F855A", marginBottom: 8 },
+  stepSubtitle: { fontSize: 18, fontWeight: "600", color: "#374151", marginBottom: 16 },
+  description: { fontSize: 16, color: "#6B7280", lineHeight: 24, marginBottom: 20 },
+  sectionTitle: { fontSize: 18, fontWeight: "700", color: "#374151", marginBottom: 12, marginTop: 8 },
+  benefitsCard: { backgroundColor: "#F0FDF4", padding: 20, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#DCFCE7" },
+  benefitItem: { flexDirection: "row", alignItems: "center", marginBottom: 12 },
+  benefitText: { fontSize: 15, color: "#2F855A", marginLeft: 12, fontWeight: "500", flex: 1 },
+  evidenceCard: { backgroundColor: "#EBF8FF", padding: 20, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#BEE3F8" },
+  evidenceTitle: { fontSize: 18, fontWeight: "700", color: "#2B6CB0", marginBottom: 12 },
+  evidenceText: { fontSize: 15, color: "#2B6CB0", marginBottom: 12, lineHeight: 22 },
+  sources: { fontSize: 13, color: "#6B7280", fontStyle: "italic", marginBottom: 12 },
+  compostIngredientsContainer: { marginBottom: 24 },
+  compostIngredientCard: { flexDirection: "row", alignItems: "center", padding: 20, borderRadius: 12, marginBottom: 16, borderWidth: 1, borderColor: "#E5E7EB" },
+  compostIngredientInfo: { flex: 1 },
+  compostIngredientName: { fontSize: 18, fontWeight: "700", color: "#374151", marginBottom: 8 },
+  compostIngredientBadge: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, alignSelf: "flex-start", marginBottom: 8 },
+  compostIngredientBadgeText: { fontSize: 12, color: "#fff", fontWeight: "600" },
+  compostIngredientExamples: { fontSize: 14, color: "#6B7280", lineHeight: 20 },
+  tipCard: { flexDirection: "row", alignItems: "flex-start", backgroundColor: "#FFFBEB", padding: 20, borderRadius: 12, borderWidth: 1, borderColor: "#FDE68A", marginBottom: 24 },
+  tipContent: { flex: 1, marginLeft: 12 },
+  tipTitle: { fontSize: 16, fontWeight: "700", color: "#B45309", marginBottom: 8 },
+  tipText: { fontSize: 15, color: "#B45309", lineHeight: 22, fontStyle: "italic", marginBottom: 8 },
+  mistakesContainer: { marginBottom: 24 },
+  mistakeItem: { flexDirection: "row", alignItems: "flex-start", marginBottom: 20, backgroundColor: "#F0FDF4", padding: 16, borderRadius: 12, borderWidth: 1, borderColor: "#DCFCE7" },
+  mistakeContent: { flex: 1, marginLeft: 12 },
+  mistakeTitle: { fontSize: 16, fontWeight: "700", color: "#2F855A", marginBottom: 4 },
+  mistakeDescription: { fontSize: 14, color: "#6B7280", lineHeight: 20 },
+  actionStepsContainer: { marginBottom: 24 },
+  actionStepCard: { flexDirection: "row", alignItems: "flex-start", borderWidth: 1, borderColor: "#E5E7EB", borderRadius: 12, padding: 20, marginBottom: 16, backgroundColor: "#fff" },
+  stepNumberBadge: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#2F855A", justifyContent: "center", alignItems: "center", marginRight: 16 },
+  stepNumber: { fontSize: 16, fontWeight: "700", color: "#fff" },
+  actionStepContent: { flex: 1 },
+  actionStepTitle: { fontSize: 17, fontWeight: "700", color: "#374151", marginBottom: 8 },
+  actionStepDescription: { fontSize: 15, color: "#6B7280", lineHeight: 22 },
+  completeButton: { backgroundColor: "#2F855A", flexDirection: "row", alignItems: "center", justifyContent: "center", paddingVertical: 16, paddingHorizontal: 24, borderRadius: 12, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
+  completeButtonText: { fontSize: 17, fontWeight: "700", color: "#fff", marginRight: 8 },
+  modalOverlay: { flex: 1, backgroundColor: "rgba(0, 0, 0, 0.6)", justifyContent: "center", alignItems: "center", padding: 20 },
+  modalContent: { backgroundColor: "#fff", borderRadius: 16, padding: 24, width: "100%", maxHeight: "80%", shadowColor: "#000", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 12, elevation: 8 },
+  modalHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 20 },
+  modalTitleContainer: { flexDirection: "row", alignItems: "center", flex: 1 },
+  modalTitle: { fontSize: 20, fontWeight: "700", color: "#2F855A" },
+  modalCloseButton: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#F3F4F6", justifyContent: "center", alignItems: "center" },
+  modalBadge: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: 12, alignSelf: "flex-start", marginBottom: 20 },
+  modalBadgeText: { fontSize: 14, color: "#fff", fontWeight: "700" },
+  modalDescription: { fontSize: 15, color: "#6B7280", lineHeight: 22, marginBottom: 20 },
+  modalSectionTitle: { fontSize: 17, fontWeight: "700", color: "#374151", marginBottom: 12, marginTop: 8 },
+  modalExamples: { fontSize: 15, color: "#6B7280", marginBottom: 20, lineHeight: 22 },
+  modalBenefitItem: { flexDirection: "row", alignItems: "center", marginBottom: 12 },
+  modalBenefitText: { fontSize: 15, color: "#374151", marginLeft: 12, flex: 1, lineHeight: 22 },
+  completionModal: { backgroundColor: "#fff", borderRadius: 16, padding: 32, alignItems: "center", width: "90%", shadowColor: "#000", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 12, elevation: 8 },
+  completionIconContainer: { width: 80, height: 80, borderRadius: 40, backgroundColor: "#E6FFFA", justifyContent: "center", alignItems: "center", marginBottom: 20 },
+  completionTitle: { fontSize: 26, fontWeight: "800", color: "#2F855A", marginBottom: 16, textAlign: "center" },
+  completionText: { fontSize: 16, color: "#2F855A", textAlign: "center", lineHeight: 24, marginBottom: 24 },
+  completionButton: { backgroundColor: "#2F855A", paddingHorizontal: 32, paddingVertical: 16, borderRadius: 12, flexDirection: "row", alignItems: "center", shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
+  completionButtonText: { fontSize: 17, fontWeight: "700", color: "#fff" }
+});
+
+
+

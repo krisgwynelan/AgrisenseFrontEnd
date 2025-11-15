@@ -14,12 +14,13 @@ import {
   Animated,
   Alert,
   ActivityIndicator,
+  TouchableWithoutFeedback,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const API_BASE = "http://192.168.125.51:8000/api"; // ✅ Your backend IP
+const API_BASE = "http://192.168.1.23:8000/api";
 
 export default function Login({ navigation }) {
   const [username, setUsername] = useState("");
@@ -46,31 +47,21 @@ export default function Login({ navigation }) {
       });
 
       const data = await response.json();
-      console.log("📡 Backend Login Response:", data);
 
       if (response.ok) {
-        const token =
-          data.access_token || data.token || data.access || null;
-
+        const token = data.access_token || data.token || data.access || null;
         if (!token) {
           Alert.alert("Login Error", "No token returned from server.");
           return;
         }
-
-        // ✅ Store token (same key used in Home.js)
         await AsyncStorage.setItem("userToken", token);
         await AsyncStorage.setItem("user", JSON.stringify(data));
-
-        console.log("✅ Token saved:", token);
-
-        // ✅ Navigate to Home
         navigation.replace("Home", { user: data, token });
       } else {
         const msg = data.detail || data.message || "Login failed.";
         Alert.alert("Login Failed", msg);
       }
     } catch (err) {
-      console.error("❌ Login error:", err);
       Alert.alert("Error", "Failed to connect to the server.");
     } finally {
       setLoading(false);
@@ -119,90 +110,95 @@ export default function Login({ navigation }) {
       <StatusBar barStyle="dark-content" backgroundColor="#E3FFCE" />
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-          <Animated.View style={[styles.header, { opacity: headerAnim }]}>
-            <TouchableOpacity style={styles.backButton} onPress={handleGoBack}>
-              <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
-            </TouchableOpacity>
-            <Text style={styles.headerText}>
-              Grow stronger roots, harvest brighter futures
-            </Text>
-            <Text style={styles.headerSubText}>
-              Connects past action to future benefit, highlights insights
-            </Text>
-          </Animated.View>
-
-          <Animated.View style={[styles.formContainer, { opacity: formAnim }]}>
-            <Text style={styles.title}>Welcome Back!</Text>
-            <Text style={styles.subtitle}>Sign in to AgriSense</Text>
-
-            {/* Username */}
-            <View style={styles.inputContainer}>
-              <Ionicons
-                name="person-outline"
-                size={20}
-                color="#8B8B8B"
-                style={styles.inputIcon}
-              />
-              <TextInput
-                style={[styles.input, styles.inputWithIcon]}
-                placeholder="Username"
-                placeholderTextColor="#8B8B8B"
-                value={username}
-                onChangeText={setUsername}
-              />
-            </View>
-
-            {/* Password */}
-            <View style={styles.inputContainer}>
-              <Ionicons
-                name="lock-closed-outline"
-                size={20}
-                color="#8B8B8B"
-                style={styles.inputIcon}
-              />
-              <TextInput
-                style={[styles.input, styles.inputWithIcon]}
-                placeholder="Password"
-                placeholderTextColor="#8B8B8B"
-                secureTextEntry={!showPassword}
-                value={password}
-                onChangeText={setPassword}
-              />
-              <TouchableOpacity
-                style={styles.passwordToggle}
-                onPress={() => setShowPassword(!showPassword)}
-              >
-                <Ionicons
-                  name={showPassword ? "eye-off-outline" : "eye-outline"}
-                  size={22}
-                  color="#8B8B8B"
-                />
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <ScrollView
+            contentContainerStyle={{ flexGrow: 1 }}
+            keyboardShouldPersistTaps="handled"
+          >
+            <Animated.View style={[styles.header, { opacity: headerAnim }]}>
+              <TouchableOpacity style={styles.backButton} onPress={handleGoBack}>
+                <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
               </TouchableOpacity>
-            </View>
+              <Text style={styles.headerText}>
+                Grow stronger roots, harvest brighter futures
+              </Text>
+              <Text style={styles.headerSubText}>
+                Connects past action to future benefit, highlights insights
+              </Text>
+            </Animated.View>
 
-            <TouchableOpacity
-              onPress={() => navigation.navigate("ForgotPassword")}
-              style={styles.forgotPasswordContainer}
-            >
-              <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
-            </TouchableOpacity>
+            <Animated.View style={[styles.formContainer, { opacity: formAnim }]}>
+              <Text style={styles.title}>Welcome Back!</Text>
+              <Text style={styles.subtitle}>Sign in to AgriSense</Text>
 
-            <TouchableOpacity
-              style={styles.loginButton}
-              onPress={handleLogin}
-              disabled={loading}
-            >
-              {loading ? (
-                <ActivityIndicator />
-              ) : (
-                <Text style={styles.loginButtonText}>Login</Text>
-              )}
-            </TouchableOpacity>
-          </Animated.View>
-        </ScrollView>
+              {/* Username */}
+              <View style={styles.inputContainer}>
+                <Ionicons
+                  name="person-outline"
+                  size={20}
+                  color="#8B8B8B"
+                  style={styles.inputIcon}
+                />
+                <TextInput
+                  style={[styles.input, styles.inputWithIcon]}
+                  placeholder="Username"
+                  placeholderTextColor="#8B8B8B"
+                  value={username}
+                  onChangeText={setUsername}
+                />
+              </View>
+
+              {/* Password */}
+              <View style={styles.inputContainer}>
+                <Ionicons
+                  name="lock-closed-outline"
+                  size={20}
+                  color="#8B8B8B"
+                  style={styles.inputIcon}
+                />
+                <TextInput
+                  style={[styles.input, styles.inputWithIcon]}
+                  placeholder="Password"
+                  placeholderTextColor="#8B8B8B"
+                  secureTextEntry={!showPassword}
+                  value={password}
+                  onChangeText={setPassword}
+                />
+                <TouchableOpacity
+                  style={styles.passwordToggle}
+                  onPress={() => setShowPassword(!showPassword)}
+                >
+                  <Ionicons
+                    name={showPassword ? "eye-off-outline" : "eye-outline"}
+                    size={22}
+                    color="#8B8B8B"
+                  />
+                </TouchableOpacity>
+              </View>
+
+              <TouchableOpacity
+                onPress={() => navigation.navigate("ForgotPassword")}
+                style={styles.forgotPasswordContainer}
+              >
+                <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.loginButton}
+                onPress={handleLogin}
+                disabled={loading}
+              >
+                {loading ? (
+                  <ActivityIndicator />
+                ) : (
+                  <Text style={styles.loginButtonText}>Login</Text>
+                )}
+              </TouchableOpacity>
+            </Animated.View>
+          </ScrollView>
+        </TouchableWithoutFeedback>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

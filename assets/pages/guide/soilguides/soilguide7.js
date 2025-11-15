@@ -1,5 +1,6 @@
 "use client"
 
+
 import { useState } from "react"
 import {
   View,
@@ -15,363 +16,327 @@ import {
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons"
 import { useNavigation } from "@react-navigation/native"
 
-// Translation data for Mulching Guide
+
+// Translation data for Crop Rotation Guide
 const TRANSLATIONS = {
   en: {
-    headerTitle: "Mulching Guide",
+    headerTitle: "Crop Rotation Guide",
     progressTitle: "Your Progress",
     complete: "Complete",
     nextUp: "Next Up:",
     tapToContinue: "Tap to continue",
     steps: [
-      { title: "What Is Mulching and Why It Matters", icon: "leaf-outline", iconLibrary: "Ionicons" },
-      { title: "Types of Mulch and Their Benefits", icon: "layers-outline", iconLibrary: "Ionicons" },
-      { title: "How Mulch Protects and Improves Soil", icon: "shield-outline", iconLibrary: "Ionicons" },
-      { title: "How to Apply Mulch Effectively", icon: "construct-outline", iconLibrary: "Ionicons" },
-      { title: "Mulching for Different Crops", icon: "flower-outline", iconLibrary: "Ionicons" },
-      { title: "Beginner's Action Steps", icon: "checkmark-circle-outline", iconLibrary: "Ionicons" },
+      { title: "Understand the Power of Rotation", icon: "refresh-outline", iconLibrary: "Ionicons" },
+      { title: "How Rotation Suppresses Pests and Diseases", icon: "bug-outline", iconLibrary: "Ionicons" },
+      { title: "Rebalancing Soil Nutrients Through Crop Grouping", icon: "leaf-outline", iconLibrary: "Ionicons" },
+      { title: "Sample 3- to 4-Year Rotation Plan", icon: "calendar-outline", iconLibrary: "Ionicons" },
+      { title: "Monitor and Adapt Each Season", icon: "eye-outline", iconLibrary: "Ionicons" },
+      { title: "Beginner’s Action Steps", icon: "checkmark-circle-outline", iconLibrary: "Ionicons" },
     ],
-    compostIngredients: {
-      organic: {
-        name: "Organic Mulch",
-        role: "Decomposes into humus, improves soil fertility",
-        examples: ["Rice straw", "Dry leaves", "Grass clippings", "Coco husk", "Compost"],
-        description:
-          "Organic mulches break down over time, adding nutrients and organic matter to improve soil structure and fertility.",
-        benefits: ["Adds organic matter", "Improves soil fertility", "Feeds soil microbes"],
+    cropGroups: {
+      legumes: {
+        name: "Legumes",
+        examples: ["Mungbean", "Peanuts"],
+        soilImpact: "Fix nitrogen in the soil",
+        description: "Legumes add nitrogen back into the soil through symbiotic bacteria.",
+        benefits: ["Replenishes nitrogen", "Improves soil fertility", "Reduces fertilizer need"],
       },
-      inorganic: {
-        name: "Inorganic Mulch",
-        role: "Long-lasting weed barrier, reduces water loss",
-        examples: ["Plastic sheets", "Gravel", "Landscape fabric"],
-        description: "Inorganic mulches don't decompose, providing long-term weed control and moisture retention.",
-        benefits: ["Long-lasting protection", "Excellent weed barrier", "Reduces water loss"],
+      leafy: {
+        name: "Leafy Crops",
+        examples: ["Kangkong", "Alugbati"],
+        soilImpact: "Consume large amounts of nitrogen",
+        description: "Leafy crops are heavy nitrogen feeders.",
+        benefits: ["Rapid growth", "High yields", "Uses available nitrogen"],
       },
-      living: {
-        name: "Living Mulch",
-        role: "Adds nitrogen, protects soil while growing",
-        examples: ["Cover crops", "Mungbean", "Clover"],
-        description: "Living mulches are cover crops that protect soil while actively growing and can fix nitrogen.",
-        benefits: ["Adds nitrogen naturally", "Protects soil while growing", "Improves soil biology"],
+      root: {
+        name: "Root Crops",
+        examples: ["Cassava", "Ube"],
+        soilImpact: "Moderate nutrient use",
+        description: "Root crops have moderate nutrient demands and help break soil compaction.",
+        benefits: ["Breaks soil crust", "Moderate nutrient draw", "Improves drainage"],
+      },
+      fruiting: {
+        name: "Fruiting Crops",
+        examples: ["Rambutan", "Mangoes"],
+        soilImpact: "Require more phosphorus/potassium",
+        description: "Fruiting crops need higher levels of P and K for flowering and fruit set.",
+        benefits: ["High-value produce", "Uses P & K", "Diversifies income"],
+      },
+      cereals: {
+        name: "Cereal Crops",
+        examples: ["Corn", "Rice"],
+        soilImpact: "Often follow legumes effectively",
+        description: "Cereals benefit from the nitrogen fixed by previous legume crops.",
+        benefits: ["Utilizes residual nitrogen", "Stable staple", "Good rotation follower"],
       },
     },
     stepContent: {
-      composting: {
-        title: "What Is Mulching and Why It Matters",
-        subtitle: "Protecting Soil with Natural Cover",
+      rotationPower: {
+        title: "Understand the Power of Rotation",
+        subtitle: "Breaking Pest Cycles and Restoring Soil Balance",
         description:
-          "Mulching is the practice of covering the soil surface with organic or inorganic materials to protect, insulate, and enrich the soil.",
+          "Crop rotation is the practice of cultivating different crops in a specific sequence on the same land over multiple seasons or years. This method prevents soil fatigue and disrupts pest and disease buildup.",
         benefits: [
-          "Prevents soil erosion and crusting",
-          "Reduces water evaporation by up to 70%",
-          "Suppresses weed growth effectively",
-          "Regulates soil temperature naturally",
-          "Adds organic matter (if biodegradable)",
+          "Breaks pest and disease life cycles",
+          "Reduces dependence on chemical pesticides",
+          "Balances soil nutrients naturally",
+          "Enhances soil microbial health and structure",
+          "Improves crop yield and farm resilience",
         ],
-        evidenceTitle: "Scientific Evidence",
-        evidenceText:
-          "Research shows mulched soils can have 30–50% more microbial activity and significantly higher carbon content than bare soils.",
-        sources: "Sources: fao.org | sciencedirect.com | frontiersin.org/articles/10.3389/fsufs.2020.601124/full",
-        button: "Got It! Learn About Mulch Types",
+        sources:
+          "Rani, M., & Megha Latha, K. (2024). Chapter 8: Crop rotation and polyculture strategies. In Integrated Pest Management: Sustainable Approaches (pp. 123-145). ResearchGate.\n\nAl-Musawi, Z. K. (2025). Utilizing different crop rotation systems for agricultural sustainability. MDPI Agronomy, 15(8), 1966.",
+        button: "Got It! Let's Rotate",
       },
-      ingredients: {
-        title: "Types of Mulch and Their Benefits",
-        subtitle: "Choose the Right Mulch for Your Needs",
-        description: "Different types of mulch offer unique benefits for soil protection and plant growth.",
-        tipTitle: "Farmer Tip:",
-        tipText:
-          "Organic mulch is ideal for small-scale farmers and home gardeners, while plastic mulch is commonly used in vegetable farming for moisture control.",
-        button: "Ready to Learn Protection Benefits!",
-      },
-      startComposting: {
-        title: "How Mulch Protects and Improves the Soil",
-        subtitle: "Multiple Ways Mulch Benefits Your Garden",
-        homeGarden: {
-          title: "Erosion Control & Moisture Retention",
-          steps: [
-            "Shields soil from rain impact and wind damage",
-            "Reduces surface runoff in sloped areas",
-            "Traps water below the mulch layer",
-            "Allows better water use efficiency in dry seasons",
-            "Reduces irrigation needs significantly",
-          ],
-        },
-        farm: {
-          title: "Temperature Regulation & Soil Enrichment",
-          steps: [
-            "Keeps roots cooler in hot weather and warmer in cold nights",
-            "Reduces plant stress and boosts growth",
-            "Organic mulches slowly decompose, feeding soil microbes",
-            "Improves soil structure and fertility over time",
-            "Increases soil carbon content naturally",
-          ],
-        },
-        source: "Source: nature.com/articles/s41598-020-77476-6",
-        button: "Learn Application Methods!",
-      },
-      benefits: {
-        title: "How to Apply Mulch Effectively",
-        subtitle: "Step-by-Step Application Guide",
-        description: "Proper mulch application ensures maximum benefits for your crops and soil.",
-        nutrientSupply: ["Clear the soil of weeds and debris completely", "Water the area before applying mulch"],
-        soilHealth: [
-          "Spread mulch evenly around plants (2–4 inches thick for organic types)",
-          "Keep mulch 1–2 inches away from plant stems or trunks to prevent rot",
+      pestSuppression: {
+        title: "How Rotation Suppresses Pests and Diseases",
+        subtitle: "Disrupts Pest Lifecycles",
+        description:
+          "Rotating crops removes the food source and breeding ground for pests and pathogens that depend on specific plants.",
+        examples: [
+          "Rotating away from tomato or pepper disrupts the life cycle of root-knot nematodes",
+          "Reduces fungal diseases such as wilt, blight, and rust that accumulate in continuous monocropping",
         ],
-        plantGrowth: [
-          "Reapply mulch every 2–3 months or as it decomposes",
-          "For weed control, use thicker layers (up to 6 inches)",
-        ],
-        evidenceTitle: "Best Practices",
-        evidenceText: "Apply at the start of the dry season or after transplanting crops for best results.",
-        source: "Tip: Avoid using diseased plant matter as mulch",
-        button: "See Crop-Specific Tips!",
+        weedPressure: "Different crops provide varying levels of shade and competition, which can suppress dominant weeds.",
+        research: "Three-year rotations can reduce pest pressure by 60–80% compared to continuous monocropping.",
+        source:
+          "Hausmann, J., Müller, A., & Schmidt, M. (2024). Effects of regional crop rotations on autumn insect pests in winter oilseed rape. Agricultural Systems, 200, 103–112.",
+        button: "Next: Nutrient Balance",
       },
-      mistakes: {
-        title: "Mulching for Different Crops",
-        subtitle: "Tailored Mulching for Each Crop Type",
-        mistakes: [
-          { title: "Vegetables", description: "Rice straw, plastic mulch - Keeps soil warm, boosts yield" },
-          { title: "Fruit Trees", description: "Dry leaves, coco husk - Retains moisture, protects roots" },
-          { title: "Root Crops", description: "Grass clippings, compost - Prevents soil hardening" },
-          { title: "Green Onions", description: "Rice straw or sawdust - Keeps roots cool, suppresses weeds" },
-          { title: "Calamansi", description: "Dry grass, compost mulch - Enriches topsoil, saves water" },
+      nutrientGrouping: {
+        title: "Rebalancing Soil Nutrients Through Crop Grouping",
+        subtitle: "Different crops utilize and replenish soil nutrients in varying ways",
+        description:
+          "Crop rotation prevents nutrient depletion and overuse.",
+        tipTitle: "Tip:",
+        tipText: "“Legumes → Leaves → Fruits → Roots → Legumes again”",
+        button: "See Sample Rotation Plan",
+      },
+      rotationPlan: {
+        title: "Sample 3- to 4-Year Rotation Plan",
+        subtitle: "4-Plot Rotation Example",
+        tableHeader: ["Year", "Plot A", "Plot B", "Plot C", "Plot D"],
+        tableData: [
+          ["1", "Legumes", "Leafy Crops", "Fruiting Crops", "Root Crops"],
+          ["2", "Leafy Crops", "Fruiting Crops", "Root Crops", "Legumes"],
+          ["3", "Fruiting", "Root Crops", "Legumes", "Leafy Crops"],
+          ["4", "Root Crops", "Legumes", "Leafy Crops", "Fruiting Crops"],
         ],
-        tipTitle: "Farmer Tip:",
-        tipText: "Match your mulch type to your crop needs - vegetables need warmth, trees need moisture retention.",
-        button: "Ready for Action Steps!",
+        benefits: [
+          "Prevents nutrient exhaustion",
+          "Breaks pest cycles",
+          "Stabilizes yields over time",
+        ],
+        support:
+          "Rusdiansyah, A., Malano, S. N., Isnaini, F., & Dewi, R. S. (2023). Optimization model of crop planning considering crop rotation with adjacency plots and nutrient cycling. Agriculture and Natural Resources, 57(4), 569–578.",
+        button: "Monitor & Adapt",
+      },
+      monitorAdapt: {
+        title: "Monitor and Adapt Each Season",
+        subtitle: "Track Soil and Crop Health",
+        observe: [
+          "Observe plant performance: yellowing, stunted growth, pest outbreaks",
+          "Test N-P-K levels annually",
+          "Adjust crop sequence if issues persist",
+        ],
+        adapt: [
+          "Include legume rotations in wet seasons",
+          "Avoid planting the same crop family on the same plot for 2–3 years",
+        ],
+        farmerTipTitle: "Farmer Tip:",
+        farmerTipText: '"No single crop should rule the land. Rotate to confuse pests and feed the soil."',
+        button: "Beginner Steps",
       },
       firstSteps: {
-        title: "Beginner's Action Steps",
-        subtitle: "Start Mulching Today",
+        title: "Beginner’s Action Steps",
+        subtitle: "Start Rotating Today",
         steps: [
-          {
-            title: "Gather mulch materials from your home or farm",
-            description: "Use rice straw, leaves, or grass clippings",
-          },
-          { title: "Apply 2–4 inches thick mulch around crops", description: "Ensure even coverage for best results" },
-          { title: "Monitor soil moisture and weed growth weekly", description: "Check effectiveness regularly" },
-          { title: "Replace decomposed mulch every few months", description: "Maintain consistent soil protection" },
-          { title: "Try living mulch in fallow areas", description: "Use cover crops for soil protection" },
-          { title: "Observe plant health and yield differences", description: "Compare mulched vs. non-mulched plots" },
+          { title: "Divide land into 3–5 plots", description: "Create manageable sections" },
+          { title: "Group crops based on nutrient requirements and pest patterns", description: "Use the crop group table" },
+          { title: "Design a 3- to 4-year rotation plan", description: "Follow the sample layout" },
+          { title: "Include fallow periods or cover crops where possible", description: "Restores soil health" },
+          { title: "Maintain a field journal to monitor results", description: "Track yields, pests, soil tests" },
+          { title: "Seek local advice on suitable pre-crops for your climate", description: "Consult agri-extension workers" },
         ],
-        tipTitle: "Farmer Tip:",
-        tipText: "Mulch is your soil's armor—it protects, feeds, and keeps the heat out.",
-        button: "I'm Ready to Mulch!",
+        supportTools: [
+          "Consult agri-extension workers for guidance",
+          "Use free apps to track planting schedules and crop groupings",
+        ],
+        button: "I'm Ready to Rotate!",
       },
     },
     modal: {
       examples: "Examples:",
       benefits: "Benefits:",
       completionTitle: "Guide Complete!",
-      completionText: "You've mastered the basics of mulching. Your soil will be protected and your crops will thrive!",
+      completionText: "You've mastered crop rotation. Your soil and yields will thank you!",
       completionButton: "Great Job!",
     },
   },
   tl: {
-    headerTitle: "Gabay sa Mulching",
+    headerTitle: "Gabay sa Crop Rotation",
     progressTitle: "Inyong Progreso",
     complete: "Tapos na",
     nextUp: "Susunod:",
     tapToContinue: "Pindutin para magpatuloy",
     steps: [
-      { title: "Ano ang Mulching at Bakit Mahalaga", icon: "leaf-outline", iconLibrary: "Ionicons" },
-      { title: "Mga Uri ng Mulch at Kanilang Benepisyo", icon: "layers-outline", iconLibrary: "Ionicons" },
-      { title: "Paano Pinoprotektahan ng Mulch ang Lupa", icon: "shield-outline", iconLibrary: "Ionicons" },
-      { title: "Paano Mag-apply ng Mulch nang Epektibo", icon: "construct-outline", iconLibrary: "Ionicons" },
-      { title: "Mulching para sa Iba't ibang Pananim", icon: "flower-outline", iconLibrary: "Ionicons" },
+      { title: "Unawain ang Lakas ng Rotation", icon: "refresh-outline", iconLibrary: "Ionicons" },
+      { title: "Paano Pinipigilan ng Rotation ang mga Peste at Sakit", icon: "bug-outline", iconLibrary: "Ionicons" },
+      { title: "Pagbabalanse ng Sustansya sa Lupa sa Pamamagitan ng Pag-uuri ng Pananim", icon: "leaf-outline", iconLibrary: "Ionicons" },
+      { title: "Halimbawa ng 3- hanggang 4-Taong Plano sa Rotation", icon: "calendar-outline", iconLibrary: "Ionicons" },
+      { title: "Subaybayan at I-adjust Bawat Panahon", icon: "eye-outline", iconLibrary: "Ionicons" },
       { title: "Mga Hakbang para sa Nagsisimula", icon: "checkmark-circle-outline", iconLibrary: "Ionicons" },
     ],
-    compostIngredients: {
-      organic: {
-        name: "Organic na Mulch",
-        role: "Nabubulok at nagiging humus, pinapabuti ang fertility ng lupa",
-        examples: ["Dayami ng palay", "Tuyong dahon", "Ginupit na damo", "Bunot ng niyog", "Kompost"],
-        description:
-          "Ang mga organic na mulch ay nabubulok sa paglipas ng panahon, nagdadagdag ng sustansya at organic matter para sa lupa.",
-        benefits: [
-          "Nagdadagdag ng organic matter",
-          "Pinapabuti ang fertility ng lupa",
-          "Pinapakain ang mga mikrobyo sa lupa",
-        ],
+    cropGroups: {
+      legumes: {
+        name: "Mga Legume",
+        examples: ["Munggo", "Mani"],
+        soilImpact: "Nagdaragdag ng nitrogen sa lupa",
+        description: "Ang mga legume ay nagdaragdag ng nitrogen sa lupa sa pamamagitan ng symbiotic bacteria.",
+        benefits: ["Nagdadagdag ng nitrogen", "Pinapabuti ang fertility ng lupa", "Binabawasan ang pangangailangan sa pataba"],
       },
-      inorganic: {
-        name: "Inorganic na Mulch",
-        role: "Matagal na hadlang sa damo, binabawasan ang pagkawala ng tubig",
-        examples: ["Plastic sheets", "Graba", "Landscape fabric"],
-        description:
-          "Ang mga inorganic na mulch ay hindi nabubulok, nagbibigay ng pangmatagalang kontrol sa damo at pagpapanatili ng moisture.",
-        benefits: ["Matagal na proteksyon", "Napakahusay na hadlang sa damo", "Binabawasan ang pagkawala ng tubig"],
+      leafy: {
+        name: "Mga Madahong Pananim",
+        examples: ["Kangkong", "Alugbati"],
+        soilImpact: "Malaking konsumo ng nitrogen",
+        description: "Ang mga madahong pananim ay malalakas na kumakain ng nitrogen.",
+        benefits: ["Mabilis na paglaki", "Mataas na ani", "Gumagamit ng available na nitrogen"],
       },
-      living: {
-        name: "Living Mulch",
-        role: "Nagdadagdag ng nitrogen, pinoprotektahan ang lupa habang lumalaki",
-        examples: ["Cover crops", "Munggo", "Clover"],
-        description:
-          "Ang living mulches ay mga cover crops na pinoprotektahan ang lupa habang aktibong lumalaki at maaaring mag-fix ng nitrogen.",
-        benefits: [
-          "Natural na nagdadagdag ng nitrogen",
-          "Pinoprotektahan ang lupa habang lumalaki",
-          "Pinapabuti ang biology ng lupa",
-        ],
+      root: {
+        name: "Mga Ugat na Pananim",
+        examples: ["Kamoteng kahoy", "Ube"],
+        soilImpact: "Katamtamang paggamit ng sustansya",
+        description: "Ang mga ugat na pananim ay may katamtamang pangangailangan sa sustansya at tumutulong sa paghiwa-hiwalay ng lupa.",
+        benefits: ["Pinaghihiwalay ang crust ng lupa", "Katamtamang paggamit ng sustansya", "Pinapabuti ang drainage"],
+      },
+      fruiting: {
+        name: "Mga Pananim na Namumunga",
+        examples: ["Rambutan", "Mangga"],
+        soilImpact: "Nangangailangan ng mas maraming posporus/potasyum",
+        description: "Ang mga namumungang pananim ay nangangailangan ng mas mataas na P at K para sa pamumukadkad at pagbubunga.",
+        benefits: ["Mataas na halaga ng ani", "Gumagamit ng P & K", "Nagbibigay ng iba't ibang kita"],
+      },
+      cereals: {
+        name: "Mga Pananim na Cereal",
+        examples: ["Mais", "Palay"],
+        soilImpact: "Madaling sumunod sa mga legume",
+        description: "Ang mga cereal ay nakikinabang sa nitrogen na naipon ng mga nakaraang legume.",
+        benefits: ["Gumagamit ng natirang nitrogen", "Matatag na staple", "Magandang sumunod sa rotation"],
       },
     },
     stepContent: {
-      composting: {
-        title: "Ano ang Mulching at Bakit Mahalaga",
-        subtitle: "Pagprotekta sa Lupa gamit ang Natural na Takip",
+      rotationPower: {
+        title: "Unawain ang Lakas ng Rotation",
+        subtitle: "Paghiwa-hiwalay ng Siklo ng Peste at Pagpapanumbalik ng Balanse ng Lupa",
         description:
-          "Ang mulching ay ang pagsasanay ng pagtakip sa ibabaw ng lupa gamit ang organic o inorganic na materyales upang protektahan, i-insulate, at payamanin ang lupa.",
+          "Ang crop rotation ay ang pagsasaka ng iba't ibang pananim sa isang partikular na sunud-sunod sa parehong lupa sa loob ng maraming panahon o taon. Pinipigilan nito ang pagkapagod ng lupa at pinuputol ang pagdami ng peste at sakit.",
         benefits: [
-          "Pinipigilan ang soil erosion at crusting",
-          "Binabawasan ang water evaporation ng hanggang 70%",
-          "Epektibong pinipigilan ang paglago ng damo",
-          "Natural na nire-regulate ang temperatura ng lupa",
-          "Nagdadagdag ng organic matter (kung biodegradable)",
+          "Pinuputol ang siklo ng buhay ng peste at sakit",
+          "Binabawasan ang pag-asa sa kemikal na pestisidyo",
+          "Natural na nagbabalanse ng sustansya sa lupa",
+          "Pinapahusay ang kalusugan ng mikrobyo at istraktura ng lupa",
+          "Pinapataas ang ani at katatagan ng bukid",
         ],
-        evidenceTitle: "Siyentipikong Katunayan",
-        evidenceText:
-          "Ipinapakita ng pananaliksik na ang mga lupang may mulch ay maaaring magkaroon ng 30–50% na mas maraming microbial activity at mas mataas na carbon content kaysa sa mga hubad na lupa.",
-        sources: "Pinagmulan: fao.org | sciencedirect.com | frontiersin.org/articles/10.3389/fsufs.2020.601124/full",
-        button: "Nakuha Ko! Alamin ang Mga Uri ng Mulch",
+        sources:
+          "Rani, M., & Megha Latha, K. (2024). Chapter 8: Crop rotation and polyculture strategies. In Integrated Pest Management: Sustainable Approaches (pp. 123-145). ResearchGate.\n\nAl-Musawi, Z. K. (2025). Utilizing different crop rotation systems for agricultural sustainability. MDPI Agronomy, 15(8), 1966.",
+        button: "Nakuha Ko! Simulan ang Rotation",
       },
-      ingredients: {
-        title: "Mga Uri ng Mulch at Kanilang Benepisyo",
-        subtitle: "Pumili ng Tamang Mulch para sa Inyong Pangangailangan",
+      pestSuppression: {
+        title: "Paano Pinipigilan ng Rotation ang mga Peste at Sakit",
+        subtitle: "Pinuputol ang Siklo ng Peste",
         description:
-          "Ang iba't ibang uri ng mulch ay nag-aalok ng natatanging benepisyo para sa proteksyon ng lupa at paglago ng halaman.",
-        tipTitle: "Tip ng Magsasaka:",
-        tipText:
-          "Ang organic mulch ay ideal para sa mga small-scale farmers at home gardeners, habang ang plastic mulch ay karaniwang ginagamit sa vegetable farming para sa moisture control.",
-        button: "Handa na sa Mga Benepisyo ng Proteksyon!",
+          "Ang pag-ikot ng pananim ay inaalis ang pinagkukunan ng pagkain at lugar ng pagpaparami ng mga peste at pathogen na umaasa sa partikular na halaman.",
+        examples: [
+          "Ang pag-ikot mula sa kamatis o sili ay pinuputol ang siklo ng buhay ng root-knot nematodes",
+          "Binabawasan ang mga sakit na fungal tulad ng wilt, blight, at rust na naipon sa patuloy na monocropping",
+        ],
+        weedPressure: "Iba't ibang pananim ay nagbibigay ng iba't ibang antas ng lilim at kompetisyon, na pumipigil sa mga nangingibabaw na damo.",
+        research: "Ang tatlong taong rotation ay maaaring magpababa ng presyon ng peste ng 60–80% kumpara sa patuloy na monocropping.",
+        source:
+          "Hausmann, J., Müller, A., & Schmidt, M. (2024). Effects of regional crop rotations on autumn insect pests in winter oilseed rape. Agricultural Systems, 200, 103–112.",
+        button: "Susunod: Balanse ng Sustansya",
       },
-      startComposting: {
-        title: "Paano Pinoprotektahan at Pinapabuti ng Mulch ang Lupa",
-        subtitle: "Maraming Paraan na Nakakatulong ang Mulch sa Inyong Hardin",
-        homeGarden: {
-          title: "Erosion Control at Moisture Retention",
-          steps: [
-            "Pinoprotektahan ang lupa mula sa impact ng ulan at pinsala ng hangin",
-            "Binabawasan ang surface runoff sa mga nakaahong lugar",
-            "Natatrap ang tubig sa ilalim ng mulch layer",
-            "Nagbibigay-daan sa mas magandang paggamit ng tubig sa dry seasons",
-            "Binabawasan nang malaki ang pangangailangan sa irrigation",
-          ],
-        },
-        farm: {
-          title: "Temperature Regulation at Soil Enrichment",
-          steps: [
-            "Pinapalamig ang mga ugat sa mainit na panahon at pinapainit sa malamig na gabi",
-            "Binabawasan ang stress ng halaman at pinapalakas ang paglago",
-            "Ang mga organic mulches ay dahan-dahang nabubulok, pinapakain ang mga soil microbes",
-            "Pinapabuti ang istruktura at fertility ng lupa sa paglipas ng panahon",
-            "Natural na pinapataas ang soil carbon content",
-          ],
-        },
-        source: "Pinagmulan: nature.com/articles/s41598-020-77476-6",
-        button: "Alamin ang Mga Paraan ng Pag-apply!",
-      },
-      benefits: {
-        title: "Paano Mag-apply ng Mulch nang Epektibo",
-        subtitle: "Hakbang-hakbang na Gabay sa Pag-apply",
+      nutrientGrouping: {
+        title: "Pagbabalanse ng Sustansya sa Lupa sa Pamamagitan ng Pag-uuri ng Pananim",
+        subtitle: "Iba't ibang pananim ay gumagamit at nagdadagdag ng sustansya sa iba't ibang paraan",
         description:
-          "Ang tamang pag-apply ng mulch ay nagsisiguro ng maximum na benepisyo para sa inyong mga pananim at lupa.",
-        nutrientSupply: [
-          "Linisin ang lupa mula sa mga damo at basura nang lubusan",
-          "Diligan ang lugar bago mag-apply ng mulch",
-        ],
-        soilHealth: [
-          "Ilatag ang mulch nang pantay sa paligid ng mga halaman (2–4 inches na kapal para sa organic types)",
-          "Panatilihin ang mulch na 1–2 inches ang layo mula sa mga tangkay o trunk ng halaman upang maiwasan ang pagkabulok",
-        ],
-        plantGrowth: [
-          "Muling mag-apply ng mulch tuwing 2–3 buwan o kapag nabubulok na",
-          "Para sa weed control, gumamit ng mas makapal na layers (hanggang 6 inches)",
-        ],
-        evidenceTitle: "Mga Best Practices",
-        evidenceText:
-          "Mag-apply sa simula ng dry season o pagkatapos mag-transplant ng mga pananim para sa pinakamahusay na resulta.",
-        source: "Tip: Iwasang gamitin ang may sakit na plant matter bilang mulch",
-        button: "Tingnan ang Mga Tip para sa Specific na Pananim!",
+          "Pinipigilan ng crop rotation ang pagkaubos at sobrang paggamit ng sustansya.",
+        tipTitle: "Tip:",
+        tipText: "“Mga Legume → Dahon → Prutas → Ugat → Mga Legume muli”",
+        button: "Tingnan ang Halimbawa ng Plano sa Rotation",
       },
-      mistakes: {
-        title: "Mulching para sa Iba't ibang Pananim",
-        subtitle: "Tailored na Mulching para sa Bawat Uri ng Pananim",
-        mistakes: [
-          {
-            title: "Mga Gulay",
-            description: "Dayami ng palay, plastic mulch - Pinapanatiling mainit ang lupa, pinapataas ang ani",
-          },
-          {
-            title: "Mga Punong Prutas",
-            description: "Tuyong dahon, bunot ng niyog - Pinapanatiling basa, pinoprotektahan ang mga ugat",
-          },
-          { title: "Mga Root Crops", description: "Ginupit na damo, kompost - Pinipigilan ang pagtigas ng lupa" },
-          {
-            title: "Green Onions",
-            description: "Dayami ng palay o sawdust - Pinapalamig ang mga ugat, pinipigilan ang damo",
-          },
-          {
-            title: "Calamansi",
-            description: "Tuyong damo, compost mulch - Pinapayaman ang topsoil, nagtitipid ng tubig",
-          },
+      rotationPlan: {
+        title: "Halimbawa ng 3- hanggang 4-Taong Plano sa Rotation",
+        subtitle: "Halimbawa ng 4-Plot Rotation",
+        tableHeader: ["Taon", "Plot A", "Plot B", "Plot C", "Plot D"],
+        tableData: [
+          ["1", "Mga Legume", "Mga Madahong Pananim", "Mga Namumungang Pananim", "Mga Ugat na Pananim"],
+          ["2", "Mga Madahong Pananim", "Mga Namumungang Pananim", "Mga Ugat na Pananim", "Mga Legume"],
+          ["3", "Mga Namumunga", "Mga Ugat na Pananim", "Mga Legume", "Mga Madahong Pananim"],
+          ["4", "Mga Ugat na Pananim", "Mga Legume", "Mga Madahong Pananim", "Mga Namumungang Pananim"],
         ],
-        tipTitle: "Tip ng Magsasaka:",
-        tipText:
-          "Itugma ang uri ng mulch sa pangangailangan ng inyong pananim - ang mga gulay ay nangangailangan ng init, ang mga puno ay nangangailangan ng moisture retention.",
-        button: "Handa para sa Mga Hakbang!",
+        benefits: [
+          "Pinipigilan ang pagkaubos ng sustansya",
+          "Pinuputol ang siklo ng peste",
+          "Pinapatatag ang ani sa paglipas ng panahon",
+        ],
+        support:
+          "Rusdiansyah, A., Malano, S. N., Isnaini, F., & Dewi, R. S. (2023). Optimization model of crop planning considering crop rotation with adjacency plots and nutrient cycling. Agriculture and Natural Resources, 57(4), 569–578.",
+        button: "Subaybayan at I-adjust",
+      },
+      monitorAdapt: {
+        title: "Subaybayan at I-adjust Bawat Panahon",
+        subtitle: "Subaybayan ang Kalusugan ng Lupa at Pananim",
+        observe: [
+          "Obserbahan ang performance ng halaman: pagdilaw, stunted growth, pagsabog ng peste",
+          "I-test ang antas ng N-P-K taun-taon",
+          "I-adjust ang sunud-sunod ng pananim kung may patuloy na isyu",
+        ],
+        adapt: [
+          "Isama ang mga legume sa mga basa na panahon",
+          "Iwasan ang pagtatanim ng parehong pamilya ng pananim sa parehong plot sa loob ng 2–3 taon",
+        ],
+        farmerTipTitle: "Tip ng Magsasaka:",
+        farmerTipText: '"Walang iisang pananim ang dapat mamuno sa lupa. I-rotate upang malito ang mga peste at pakainin ang lupa."',
+        button: "Mga Hakbang para sa Nagsisimula",
       },
       firstSteps: {
         title: "Mga Hakbang para sa Nagsisimula",
-        subtitle: "Simulan ang Mulching Ngayon",
+        subtitle: "Simulan ang Rotation Ngayon",
         steps: [
-          {
-            title: "Magtipon ng mulch materials mula sa inyong bahay o bukid",
-            description: "Gamitin ang dayami ng palay, dahon, o ginupit na damo",
-          },
-          {
-            title: "Mag-apply ng 2–4 inches na kapal na mulch sa paligid ng mga pananim",
-            description: "Siguraduhing pantay ang takip para sa pinakamahusay na resulta",
-          },
-          {
-            title: "Subaybayan ang soil moisture at paglago ng damo lingguhan",
-            description: "Regular na suriin ang effectiveness",
-          },
-          {
-            title: "Palitan ang nabubulok na mulch tuwing ilang buwan",
-            description: "Panatilihin ang tuloy-tuloy na proteksyon ng lupa",
-          },
-          {
-            title: "Subukan ang living mulch sa mga fallow areas",
-            description: "Gamitin ang cover crops para sa proteksyon ng lupa",
-          },
-          {
-            title: "Obserbahan ang kalusugan ng halaman at pagkakaiba sa ani",
-            description: "Ikumpara ang may mulch vs. walang mulch na mga plot",
-          },
+          { title: "Hatiin ang lupa sa 3–5 na plot", description: "Gumawa ng madaling pamahalaan na mga seksyon" },
+          { title: "I-grupo ang mga pananim batay sa pangangailangan sa sustansya at pattern ng peste", description: "Gamitin ang talahanayan ng grupo ng pananim" },
+          { title: "Gumawa ng 3- hanggang 4-taong plano sa rotation", description: "Sundin ang halimbawa ng layout" },
+          { title: "Isama ang mga panahon ng fallow o cover crops kung posible", description: "Nagpapapanumbalik ng kalusugan ng lupa" },
+          { title: "Panatilihin ang field journal para subaybayan ang resulta", description: "Itala ang ani, peste, pagsusuri ng lupa" },
+          { title: "Humiling ng payo sa lokal tungkol sa angkop na pre-crop para sa iyong klima", description: "Kumonsulta sa agri-extension workers" },
         ],
-        tipTitle: "Tip ng Magsasaka:",
-        tipText: "Ang mulch ay armor ng inyong lupa—pinoprotektahan, pinapakain, at pinapalamig ito.",
-        button: "Handa na Akong Mag-mulch!",
+        supportTools: [
+          "Kumonsulta sa agri-extension workers para sa gabay",
+          "Gumamit ng libreng apps para subaybayan ang iskedyul ng pagtatanim at pag-uuri ng pananim",
+        ],
+        button: "Handa na Akong Mag-Rotate!",
       },
     },
     modal: {
       examples: "Mga Halimbawa:",
       benefits: "Mga Benepisyo:",
       completionTitle: "Tapos na ang Gabay!",
-      completionText:
-        "Natutunan ninyo na ang mga pangunahing kaalaman sa mulching. Mapoprotektahan ang inyong lupa at magpapalago ang inyong mga pananim!",
+      completionText: "Natutunan ninyo na ang crop rotation. Magpapasalamat ang inyong lupa at ani!",
       completionButton: "Magaling!",
     },
   },
 }
 
-// Mulch Types for visual styling (renamed from COMPOST_INGREDIENTS)
-const COMPOST_INGREDIENTS = {
-  organic: { color: "#2F855A", bgColor: "#E6FFFA", icon: "grass", iconLibrary: "MaterialCommunityIcons" },
-  inorganic: { color: "#6B46C1", bgColor: "#F5F3FF", icon: "layers-outline", iconLibrary: "Ionicons" },
-  living: { color: "#059669", bgColor: "#ECFDF5", icon: "flower-outline", iconLibrary: "MaterialCommunityIcons" },
+
+// Crop Group visual styling (replaces compost ingredients)
+const CROP_GROUPS = {
+  legumes: { color: "#2F855A", bgColor: "#E6FFFA", icon: "leaf-outline", iconLibrary: "Ionicons" },
+  leafy: { color: "#16A34A", bgColor: "#F0FDF4", icon: "leaf-outline", iconLibrary: "Ionicons" },
+  root: { color: "#CA8A04", bgColor: "#FFFBEB", icon: "carrot", iconLibrary: "MaterialCommunityIcons" },
+  fruiting: { color: "#DC2626", bgColor: "#FEF2F2", icon: "fruit-cherries", iconLibrary: "MaterialCommunityIcons" },
+  cereals: { color: "#7C2D12", bgColor: "#FFF7ED", icon: "barley", iconLibrary: "MaterialCommunityIcons" },
 }
+
 
 // Language Toggle Component
 const LanguageToggle = ({ currentLanguage, onLanguageChange }) => (
@@ -391,6 +356,7 @@ const LanguageToggle = ({ currentLanguage, onLanguageChange }) => (
   </View>
 )
 
+
 // Reusable Components
 const ProgressBar = ({ progress, completedSteps, totalSteps, t }) => (
   <View style={styles.progressContainer}>
@@ -407,6 +373,7 @@ const ProgressBar = ({ progress, completedSteps, totalSteps, t }) => (
     </View>
   </View>
 )
+
 
 const StepNavigation = ({ steps, currentStep, completedSteps, onStepPress }) => (
   <View style={styles.stepNavigation}>
@@ -439,30 +406,34 @@ const StepNavigation = ({ steps, currentStep, completedSteps, onStepPress }) => 
   </View>
 )
 
-// Interactive Mulch Type Card (renamed from CompostIngredientCard)
-const CompostIngredientCard = ({ ingredientKey, ingredient, onPress, t, interactive = false }) => {
-  const IconComponent = ingredient.iconLibrary === "MaterialCommunityIcons" ? MaterialCommunityIcons : Ionicons
+
+// Interactive Crop Group Card
+const CropGroupCard = ({ groupKey, group, onPress, t, interactive = false }) => {
+  const IconComponent = group.iconLibrary === "MaterialCommunityIcons" ? MaterialCommunityIcons : Ionicons;
+
+
   return (
     <TouchableOpacity
-      style={[styles.compostIngredientCard, { backgroundColor: ingredient.bgColor }]}
-      onPress={interactive ? () => onPress(ingredientKey) : undefined}
+      style={[styles.compostIngredientCard, { backgroundColor: group.bgColor }]}
+      onPress={interactive ? () => onPress(groupKey) : undefined}
       activeOpacity={interactive ? 0.7 : 1}
       disabled={!interactive}
     >
-      <IconComponent name={ingredient.icon} size={36} color="#1A3C34" style={{ marginRight: 16 }} />
+      <IconComponent name={group.icon} size={36} color="#1A3C34" style={{ marginRight: 16 }} />
       <View style={styles.compostIngredientInfo}>
-        <Text style={styles.compostIngredientName}>{t.compostIngredients[ingredientKey].name}</Text>
-        <View style={[styles.compostIngredientBadge, { backgroundColor: ingredient.color }]}>
-          <Text style={styles.compostIngredientBadgeText}>{t.compostIngredients[ingredientKey].role}</Text>
+        <Text style={styles.compostIngredientName}>{t.cropGroups[groupKey].name}</Text>
+        <View style={[styles.compostIngredientBadge, { backgroundColor: group.color }]}>
+          <Text style={styles.compostIngredientBadgeText}>{t.cropGroups[groupKey].soilImpact}</Text>
         </View>
         <Text style={styles.compostIngredientExamples}>
-          {t.modal.examples} {t.compostIngredients[ingredientKey].examples.join(", ")}
+          {t.modal.examples} {t.cropGroups[groupKey].examples.join(", ")}
         </Text>
       </View>
-      {interactive && <Ionicons name="chevron-forward" size={20} color={ingredient.color} />}
+      {interactive && <Ionicons name="chevron-forward" size={20} color={group.color} />}
     </TouchableOpacity>
-  )
-}
+  );
+};
+
 
 const CompleteButton = ({ onPress, children, isLoading = false }) => (
   <TouchableOpacity style={styles.completeButton} onPress={onPress} disabled={isLoading} activeOpacity={0.8}>
@@ -471,30 +442,33 @@ const CompleteButton = ({ onPress, children, isLoading = false }) => (
   </TouchableOpacity>
 )
 
+
 // Main Component
-export default function MulchingGuide() {
+export default function CropRotationGuide() {
   const navigation = useNavigation()
   const [currentStep, setCurrentStep] = useState(0)
   const [completedSteps, setCompletedSteps] = useState([])
-  const [selectedIngredient, setSelectedIngredient] = useState(null)
-  const [showIngredientModal, setShowIngredientModal] = useState(false)
+  const [selectedGroup, setSelectedGroup] = useState(null)
+  const [showGroupModal, setShowGroupModal] = useState(false)
   const [showCompletionModal, setShowCompletionModal] = useState(false)
   const [progressAnim] = useState(new Animated.Value(0))
   const [isNavigating, setIsNavigating] = useState(false)
   const [language, setLanguage] = useState("en")
-
   const t = TRANSLATIONS[language]
+
 
   const handleStepComplete = (stepIndex) => {
     if (!completedSteps.includes(stepIndex)) {
       const newCompletedSteps = [...completedSteps, stepIndex]
       setCompletedSteps(newCompletedSteps)
 
+
       Animated.timing(progressAnim, {
         toValue: (newCompletedSteps.length / t.steps.length) * 100,
         duration: 600,
         useNativeDriver: false,
       }).start()
+
 
       setIsNavigating(true)
       setTimeout(() => {
@@ -508,23 +482,26 @@ export default function MulchingGuide() {
     }
   }
 
-  const handleIngredientPress = (ingredientKey) => {
-    setSelectedIngredient({
-      ...COMPOST_INGREDIENTS[ingredientKey],
-      ...t.compostIngredients[ingredientKey],
-      key: ingredientKey,
+
+  const handleGroupPress = (groupKey) => {
+    setSelectedGroup({
+      ...CROP_GROUPS[groupKey],
+      ...t.cropGroups[groupKey],
+      key: groupKey,
     })
-    setShowIngredientModal(true)
+    setShowGroupModal(true)
   }
 
-  const renderCompostingStep = () => (
+
+  const renderRotationPowerStep = () => (
     <View style={styles.stepContainer}>
-      <Text style={styles.stepTitle}>{t.stepContent.composting.title}</Text>
-      <Text style={styles.stepSubtitle}>{t.stepContent.composting.subtitle}</Text>
-      <Text style={styles.description}>{t.stepContent.composting.description}</Text>
+      <Text style={styles.stepTitle}>{t.stepContent.rotationPower.title}</Text>
+      <Text style={styles.stepSubtitle}>{t.stepContent.rotationPower.subtitle}</Text>
+      <Text style={styles.description}>{t.stepContent.rotationPower.description}</Text>
+
 
       <View style={styles.benefitsCard}>
-        {t.stepContent.composting.benefits.map((benefit, index) => (
+        {t.stepContent.rotationPower.benefits.map((benefit, index) => (
           <View key={index} style={styles.benefitItem}>
             <Ionicons name="checkmark-circle" size={18} color="#2F855A" />
             <Text style={styles.benefitText}>{benefit}</Text>
@@ -532,167 +509,176 @@ export default function MulchingGuide() {
         ))}
       </View>
 
+
       <View style={styles.evidenceCard}>
-        <Text style={styles.evidenceTitle}>{t.stepContent.composting.evidenceTitle}</Text>
-        <Text style={styles.evidenceText}>{t.stepContent.composting.evidenceText}</Text>
-        <Text style={styles.sources}>{t.stepContent.composting.sources}</Text>
+        <Text style={styles.sources}>{t.stepContent.rotationPower.sources}</Text>
       </View>
 
+
       <CompleteButton onPress={() => handleStepComplete(0)} isLoading={isNavigating}>
-        {t.stepContent.composting.button}
+        {t.stepContent.rotationPower.button}
       </CompleteButton>
     </View>
   )
 
-  const renderIngredientsStep = () => (
+
+  const renderPestSuppressionStep = () => (
     <View style={styles.stepContainer}>
-      <Text style={styles.stepTitle}>{t.stepContent.ingredients.title}</Text>
-      <Text style={styles.stepSubtitle}>{t.stepContent.ingredients.subtitle}</Text>
-      <Text style={styles.description}>{t.stepContent.ingredients.description}</Text>
+      <Text style={styles.stepTitle}>{t.stepContent.pestSuppression.title}</Text>
+      <Text style={styles.stepSubtitle}>{t.stepContent.pestSuppression.subtitle}</Text>
+      <Text style={styles.description}>{t.stepContent.pestSuppression.description}</Text>
+
+
+      <View style={styles.benefitsCard}>
+        {t.stepContent.pestSuppression.examples.map((ex, index) => (
+          <View key={index} style={styles.benefitItem}>
+            <Ionicons name="alert-circle-outline" size={18} color="#DC2626" />
+            <Text style={styles.benefitText}>{ex}</Text>
+          </View>
+        ))}
+      </View>
+
+
+      <Text style={styles.description}>{t.stepContent.pestSuppression.weedPressure}</Text>
+      <Text style={styles.description}>{t.stepContent.pestSuppression.research}</Text>
+
+
+      <Text style={styles.sources}>{t.stepContent.pestSuppression.source}</Text>
+
+
+      <CompleteButton onPress={() => handleStepComplete(1)} isLoading={isNavigating}>
+        {t.stepContent.pestSuppression.button}
+      </CompleteButton>
+    </View>
+  )
+
+
+  const renderNutrientGroupingStep = () => (
+    <View style={styles.stepContainer}>
+      <Text style={styles.stepTitle}>{t.stepContent.nutrientGrouping.title}</Text>
+      <Text style={styles.stepSubtitle}>{t.stepContent.nutrientGrouping.subtitle}</Text>
+      <Text style={styles.description}>{t.stepContent.nutrientGrouping.description}</Text>
+
 
       <View style={styles.compostIngredientsContainer}>
-        {Object.entries(COMPOST_INGREDIENTS).map(([key, ingredient]) => (
-          <CompostIngredientCard
+        {Object.entries(CROP_GROUPS).map(([key, group]) => (
+          <CropGroupCard
             key={key}
-            ingredientKey={key}
-            ingredient={ingredient}
-            onPress={handleIngredientPress}
+            groupKey={key}
+            group={group}
+            onPress={handleGroupPress}
             t={t}
             interactive={true}
           />
         ))}
       </View>
 
+
       <View style={styles.tipCard}>
         <Ionicons name="bulb-outline" size={24} color="#B45309" />
         <View style={styles.tipContent}>
-          <Text style={styles.tipTitle}>{t.stepContent.ingredients.tipTitle}</Text>
-          <Text style={styles.tipText}>{t.stepContent.ingredients.tipText}</Text>
+          <Text style={styles.tipTitle}>{t.stepContent.nutrientGrouping.tipTitle}</Text>
+          <Text style={styles.tipText}>{t.stepContent.nutrientGrouping.tipText}</Text>
         </View>
       </View>
 
-      <CompleteButton onPress={() => handleStepComplete(1)} isLoading={isNavigating}>
-        {t.stepContent.ingredients.button}
-      </CompleteButton>
-    </View>
-  )
-
-  const renderStartCompostingStep = () => (
-    <View style={styles.stepContainer}>
-      <Text style={styles.stepTitle}>{t.stepContent.startComposting.title}</Text>
-      <Text style={styles.stepSubtitle}>{t.stepContent.startComposting.subtitle}</Text>
-
-      <Text style={styles.sectionTitle}>{t.stepContent.startComposting.homeGarden.title}</Text>
-      <View style={styles.benefitsCard}>
-        {t.stepContent.startComposting.homeGarden.steps.map((step, index) => (
-          <View key={index} style={styles.benefitItem}>
-            <Ionicons name="checkmark-circle" size={18} color="#2F855A" />
-            <Text style={styles.benefitText}>{step}</Text>
-          </View>
-        ))}
-      </View>
-
-      <Text style={styles.sectionTitle}>{t.stepContent.startComposting.farm.title}</Text>
-      <View style={styles.benefitsCard}>
-        {t.stepContent.startComposting.farm.steps.map((step, index) => (
-          <View key={index} style={styles.benefitItem}>
-            <Ionicons name="checkmark-circle" size={18} color="#2F855A" />
-            <Text style={styles.benefitText}>{step}</Text>
-          </View>
-        ))}
-      </View>
-
-      <Text style={styles.sources}>{t.stepContent.startComposting.source}</Text>
 
       <CompleteButton onPress={() => handleStepComplete(2)} isLoading={isNavigating}>
-        {t.stepContent.startComposting.button}
+        {t.stepContent.nutrientGrouping.button}
       </CompleteButton>
     </View>
   )
 
-  const renderBenefitsStep = () => (
+
+  const renderRotationPlanStep = () => (
     <View style={styles.stepContainer}>
-      <Text style={styles.stepTitle}>{t.stepContent.benefits.title}</Text>
-      <Text style={styles.stepSubtitle}>{t.stepContent.benefits.subtitle}</Text>
-      <Text style={styles.description}>{t.stepContent.benefits.description}</Text>
+      <Text style={styles.stepTitle}>{t.stepContent.rotationPlan.title}</Text>
+      <Text style={styles.stepSubtitle}>{t.stepContent.rotationPlan.subtitle}</Text>
 
-      <Text style={styles.sectionTitle}>Preparation Steps</Text>
-      <View style={styles.benefitsCard}>
-        {t.stepContent.benefits.nutrientSupply.map((item, index) => (
-          <View key={index} style={styles.benefitItem}>
-            <Ionicons name="checkmark-circle" size={18} color="#2F855A" />
-            <Text style={styles.benefitText}>{item}</Text>
+
+      <View style={styles.tableContainer}>
+        <View style={styles.tableRow}>
+          {t.stepContent.rotationPlan.tableHeader.map((header, i) => (
+            <Text key={i} style={styles.tableHeaderCell}>{header}</Text>
+          ))}
+        </View>
+        {t.stepContent.rotationPlan.tableData.map((row, i) => (
+          <View key={i} style={styles.tableRow}>
+            {row.map((cell, j) => (
+              <Text key={j} style={styles.tableCell}>{cell}</Text>
+            ))}
           </View>
         ))}
       </View>
 
-      <Text style={styles.sectionTitle}>Application Method</Text>
+
       <View style={styles.benefitsCard}>
-        {t.stepContent.benefits.soilHealth.map((item, index) => (
-          <View key={index} style={styles.benefitItem}>
+        {t.stepContent.rotationPlan.benefits.map((b, i) => (
+          <View key={i} style={styles.benefitItem}>
             <Ionicons name="checkmark-circle" size={18} color="#2F855A" />
-            <Text style={styles.benefitText}>{item}</Text>
+            <Text style={styles.benefitText}>{b}</Text>
           </View>
         ))}
       </View>
 
-      <Text style={styles.sectionTitle}>Maintenance Tips</Text>
-      <View style={styles.benefitsCard}>
-        {t.stepContent.benefits.plantGrowth.map((item, index) => (
-          <View key={index} style={styles.benefitItem}>
-            <Ionicons name="checkmark-circle" size={18} color="#2F855A" />
-            <Text style={styles.benefitText}>{item}</Text>
-          </View>
-        ))}
-      </View>
 
-      <View style={styles.evidenceCard}>
-        <Text style={styles.evidenceTitle}>{t.stepContent.benefits.evidenceTitle}</Text>
-        <Text style={styles.evidenceText}>{t.stepContent.benefits.evidenceText}</Text>
-        <Text style={styles.sources}>{t.stepContent.benefits.source}</Text>
-      </View>
+      <Text style={styles.sources}>{t.stepContent.rotationPlan.support}</Text>
+
 
       <CompleteButton onPress={() => handleStepComplete(3)} isLoading={isNavigating}>
-        {t.stepContent.benefits.button}
+        {t.stepContent.rotationPlan.button}
       </CompleteButton>
     </View>
   )
 
-  const renderMistakesStep = () => (
-    <View style={styles.stepContainer}>
-      <Text style={styles.stepTitle}>{t.stepContent.mistakes.title}</Text>
-      <Text style={styles.stepSubtitle}>{t.stepContent.mistakes.subtitle}</Text>
 
-      <View style={styles.mistakesContainer}>
-        {t.stepContent.mistakes.mistakes.map((mistake, index) => (
-          <View key={index} style={styles.mistakeItem}>
-            <Ionicons name="leaf-outline" size={20} color="#2F855A" />
-            <View style={styles.mistakeContent}>
-              <Text style={styles.mistakeTitle}>{mistake.title}</Text>
-              <Text style={styles.mistakeDescription}>{mistake.description}</Text>
-            </View>
+  const renderMonitorAdaptStep = () => (
+    <View style={styles.stepContainer}>
+      <Text style={styles.stepTitle}>{t.stepContent.monitorAdapt.title}</Text>
+      <Text style={styles.stepSubtitle}>{t.stepContent.monitorAdapt.subtitle}</Text>
+
+
+      <View style={styles.benefitsCard}>
+        {t.stepContent.monitorAdapt.observe.map((o, i) => (
+          <View key={i} style={styles.benefitItem}>
+            <Ionicons name="eye-outline" size={18} color="#2F855A" />
+            <Text style={styles.benefitText}>{o}</Text>
           </View>
         ))}
       </View>
+
+
+      <View style={styles.benefitsCard}>
+        {t.stepContent.monitorAdapt.adapt.map((a, i) => (
+          <View key={i} style={styles.benefitItem}>
+            <Ionicons name="sync-outline" size={18} color="#2F855A" />
+            <Text style={styles.benefitText}>{a}</Text>
+          </View>
+        ))}
+      </View>
+
 
       <View style={styles.tipCard}>
         <Ionicons name="bulb-outline" size={24} color="#B45309" />
         <View style={styles.tipContent}>
-          <Text style={styles.tipTitle}>{t.stepContent.mistakes.tipTitle}</Text>
-          <Text style={styles.tipText}>{t.stepContent.mistakes.tipText}</Text>
+          <Text style={styles.tipTitle}>{t.stepContent.monitorAdapt.farmerTipTitle}</Text>
+          <Text style={styles.tipText}>{t.stepContent.monitorAdapt.farmerTipText}</Text>
         </View>
       </View>
 
+
       <CompleteButton onPress={() => handleStepComplete(4)} isLoading={isNavigating}>
-        {t.stepContent.mistakes.button}
+        {t.stepContent.monitorAdapt.button}
       </CompleteButton>
     </View>
   )
+
 
   const renderFirstStepsStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.firstSteps.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.firstSteps.subtitle}</Text>
+
 
       <View style={styles.actionStepsContainer}>
         {t.stepContent.firstSteps.steps.map((step, index) => (
@@ -708,13 +694,16 @@ export default function MulchingGuide() {
         ))}
       </View>
 
-      <View style={styles.tipCard}>
-        <Ionicons name="bulb-outline" size={24} color="#B45309" />
-        <View style={styles.tipContent}>
-          <Text style={styles.tipTitle}>{t.stepContent.firstSteps.tipTitle}</Text>
-          <Text style={styles.tipText}>{t.stepContent.firstSteps.tipText}</Text>
-        </View>
+
+      <View style={styles.benefitsCard}>
+        {t.stepContent.firstSteps.supportTools.map((tool, i) => (
+          <View key={i} style={styles.benefitItem}>
+            <Ionicons name="construct-outline" size={18} color="#2F855A" />
+            <Text style={styles.benefitText}>{tool}</Text>
+          </View>
+        ))}
       </View>
+
 
       <CompleteButton onPress={() => handleStepComplete(5)} isLoading={isNavigating}>
         {t.stepContent.firstSteps.button}
@@ -722,23 +711,27 @@ export default function MulchingGuide() {
     </View>
   )
 
+
   const renderStepContent = () => {
     const steps = [
-      renderCompostingStep,
-      renderIngredientsStep,
-      renderStartCompostingStep,
-      renderBenefitsStep,
-      renderMistakesStep,
+      renderRotationPowerStep,
+      renderPestSuppressionStep,
+      renderNutrientGroupingStep,
+      renderRotationPlanStep,
+      renderMonitorAdaptStep,
       renderFirstStepsStep,
     ]
     return steps[currentStep]?.() || null
   }
 
+
   const progress = (completedSteps.length / t.steps.length) * 100
+
 
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#F7FAF7" />
+
 
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
@@ -747,6 +740,7 @@ export default function MulchingGuide() {
         <Text style={styles.headerTitle}>{t.headerTitle}</Text>
         <LanguageToggle currentLanguage={language} onLanguageChange={setLanguage} />
       </View>
+
 
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <ProgressBar progress={progress} completedSteps={completedSteps.length} totalSteps={t.steps.length} t={t} />
@@ -759,47 +753,39 @@ export default function MulchingGuide() {
         {renderStepContent()}
       </ScrollView>
 
-      {/* Ingredient Modal */}
+
+      {/* Crop Group Modal */}
       <Modal
-        visible={showIngredientModal}
+        visible={showGroupModal}
         animationType="slide"
         transparent={true}
-        onRequestClose={() => setShowIngredientModal(false)}
+        onRequestClose={() => setShowGroupModal(false)}
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
-            {selectedIngredient && (
+            {selectedGroup && (
               <>
                 <View style={styles.modalHeader}>
                   <View style={styles.modalTitleContainer}>
-                    {selectedIngredient.iconLibrary === "MaterialCommunityIcons" ? (
-                      <MaterialCommunityIcons
-                        name={selectedIngredient.icon}
-                        size={28}
-                        color="#2F855A"
-                        style={{ marginRight: 12 }}
-                      />
+                    {selectedGroup.iconLibrary === "MaterialCommunityIcons" ? (
+                      <MaterialCommunityIcons name={selectedGroup.icon} size={28} color="#2F855A" style={{ marginRight: 12 }} />
                     ) : (
-                      <Ionicons name={selectedIngredient.icon} size={28} color="#2F855A" style={{ marginRight: 12 }} />
+                      <Ionicons name={selectedGroup.icon} size={28} color="#2F855A" style={{ marginRight: 12 }} />
                     )}
-                    <Text style={styles.modalTitle}>{selectedIngredient.name}</Text>
+                    <Text style={styles.modalTitle}>{selectedGroup.name}</Text>
                   </View>
-                  <TouchableOpacity onPress={() => setShowIngredientModal(false)} style={styles.modalCloseButton}>
+                  <TouchableOpacity onPress={() => setShowGroupModal(false)} style={styles.modalCloseButton}>
                     <Ionicons name="close" size={24} color="#6B7280" />
                   </TouchableOpacity>
                 </View>
-
-                <View style={[styles.modalBadge, { backgroundColor: selectedIngredient.color }]}>
-                  <Text style={styles.modalBadgeText}>{selectedIngredient.role}</Text>
+                <View style={[styles.modalBadge, { backgroundColor: selectedGroup.color }]}>
+                  <Text style={styles.modalBadgeText}>{selectedGroup.soilImpact}</Text>
                 </View>
-
-                <Text style={styles.modalDescription}>{selectedIngredient.description}</Text>
-
+                <Text style={styles.modalDescription}>{selectedGroup.description}</Text>
                 <Text style={styles.modalSectionTitle}>{t.modal.examples}</Text>
-                <Text style={styles.modalExamples}>{selectedIngredient.examples.join(", ")}</Text>
-
+                <Text style={styles.modalExamples}>{selectedGroup.examples.join(", ")}</Text>
                 <Text style={styles.modalSectionTitle}>{t.modal.benefits}</Text>
-                {selectedIngredient.benefits.map((benefit, index) => (
+                {selectedGroup.benefits.map((benefit, index) => (
                   <View key={index} style={styles.modalBenefitItem}>
                     <Ionicons name="checkmark-circle" size={16} color="#2F855A" />
                     <Text style={styles.modalBenefitText}>{benefit}</Text>
@@ -811,6 +797,7 @@ export default function MulchingGuide() {
         </View>
       </Modal>
 
+
       {/* Completion Modal */}
       <Modal
         visible={showCompletionModal}
@@ -821,7 +808,7 @@ export default function MulchingGuide() {
         <View style={styles.modalOverlay}>
           <View style={styles.completionModal}>
             <View style={styles.completionIconContainer}>
-              <Ionicons name="layers-outline" size={48} color="#2F855A" />
+              <Ionicons name="refresh-outline" size={48} color="#2F855A" />
             </View>
             <Text style={styles.completionTitle}>{t.modal.completionTitle}</Text>
             <Text style={styles.completionText}>{t.modal.completionText}</Text>
@@ -840,527 +827,88 @@ export default function MulchingGuide() {
   )
 }
 
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#E3FFCE",
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
-    paddingTop: 20,
-    paddingBottom: 16,
-    backgroundColor: "#E3FFCE",
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#4A6B3E",
-    flex: 1,
-    textAlign: "center",
-    marginHorizontal: 16,
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#4A6B3E",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  languageToggle: {
-    flexDirection: "row",
-    backgroundColor: "#fff",
-    borderRadius: 20,
-    paddingVertical: 4,
-    paddingHorizontal: 6,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 4,
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  languageButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 16,
-    minWidth: 45,
-    justifyContent: "center",
-  },
-  activeLanguageButton: {
-    backgroundColor: "#4A6B3E",
-  },
-  languageButtonText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "#6B7280",
-  },
-  activeLanguageButtonText: {
-    color: "#fff",
-  },
-  scrollView: {
-    flex: 1,
-  },
-  progressContainer: {
-    margin: 16,
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  progressHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 16,
-  },
-  progressTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#2F855A",
-  },
-  progressBadge: {
-    backgroundColor: "#F3F4F6",
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 12,
-  },
-  progressBadgeText: {
-    fontSize: 12,
-    color: "#6B7280",
-    fontWeight: "600",
-  },
-  progressBar: {
-    height: 10,
-    backgroundColor: "#E5E7EB",
-    borderRadius: 5,
-    overflow: "hidden",
-  },
-  progressFill: {
-    height: "100%",
-    backgroundColor: "#2F855A",
-    borderRadius: 5,
-  },
-  stepNavigation: {
-    paddingHorizontal: 16,
-    marginBottom: 16,
-  },
-  stepTab: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    marginRight: 12,
-    borderRadius: 24,
-    backgroundColor: "#fff",
-    borderWidth: 2,
-    borderColor: "#E5E7EB",
-    minWidth: 140,
-  },
-  activeStepTab: {
-    backgroundColor: "#2F855A",
-    borderColor: "#2F855A",
-  },
-  completedStepTab: {
-    backgroundColor: "#E6FFFA",
-    borderColor: "#2F855A",
-  },
-  stepTabText: {
-    fontSize: 11,
-    fontWeight: "600",
-    color: "#6B7280",
-    textAlign: "center",
-  },
-  activeStepTabText: {
-    color: "#fff",
-  },
-  completedStepTabText: {
-    color: "#2F855A",
-  },
-  stepContainer: {
-    margin: 16,
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  stepTitle: {
-    fontSize: 24,
-    fontWeight: "800",
-    color: "#2F855A",
-    marginBottom: 8,
-  },
-  stepSubtitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: "#374151",
-    marginBottom: 16,
-  },
-  description: {
-    fontSize: 16,
-    color: "#6B7280",
-    lineHeight: 24,
-    marginBottom: 20,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 12,
-    marginTop: 8,
-  },
-  benefitsCard: {
-    backgroundColor: "#F0FDF4",
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: "#DCFCE7",
-  },
-  benefitItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  benefitText: {
-    fontSize: 15,
-    color: "#2F855A",
-    marginLeft: 12,
-    fontWeight: "500",
-    flex: 1,
-  },
-  evidenceCard: {
-    backgroundColor: "#EBF8FF",
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: "#BEE3F8",
-  },
-  evidenceTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#2B6CB0",
-    marginBottom: 12,
-  },
-  evidenceText: {
-    fontSize: 15,
-    color: "#2B6CB0",
-    marginBottom: 12,
-    lineHeight: 22,
-  },
-  sources: {
-    fontSize: 13,
-    color: "#6B7280",
-    fontStyle: "italic",
-    marginBottom: 12,
-  },
-  compostIngredientsContainer: {
-    marginBottom: 24,
-  },
-  compostIngredientCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  compostIngredientInfo: {
-    flex: 1,
-  },
-  compostIngredientName: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 8,
-  },
-  compostIngredientBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
-    alignSelf: "flex-start",
-    marginBottom: 8,
-  },
-  compostIngredientBadgeText: {
-    fontSize: 12,
-    color: "#fff",
-    fontWeight: "600",
-  },
-  compostIngredientExamples: {
-    fontSize: 14,
-    color: "#6B7280",
-    lineHeight: 20,
-  },
-  tipCard: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    backgroundColor: "#FFFBEB",
-    padding: 20,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#FDE68A",
-    marginBottom: 24,
-  },
-  tipContent: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  tipTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#B45309",
-    marginBottom: 8,
-  },
-  tipText: {
-    fontSize: 15,
-    color: "#B45309",
-    lineHeight: 22,
-    fontStyle: "italic",
-    marginBottom: 8,
-  },
-  mistakesContainer: {
-    marginBottom: 24,
-  },
-  mistakeItem: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    marginBottom: 20,
-    backgroundColor: "#F0FDF4",
-    padding: 16,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#DCFCE7",
-  },
-  mistakeContent: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  mistakeTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#2F855A",
-    marginBottom: 4,
-  },
-  mistakeDescription: {
-    fontSize: 14,
-    color: "#6B7280",
-    lineHeight: 20,
-  },
-  actionStepsContainer: {
-    marginBottom: 24,
-  },
-  actionStepCard: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-    borderRadius: 12,
-    padding: 20,
-    marginBottom: 16,
-    backgroundColor: "#fff",
-  },
-  stepNumberBadge: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#2F855A",
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 16,
-  },
-  stepNumber: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#fff",
-  },
-  actionStepContent: {
-    flex: 1,
-  },
-  actionStepTitle: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 8,
-  },
-  actionStepDescription: {
-    fontSize: 15,
-    color: "#6B7280",
-    lineHeight: 22,
-  },
-  completeButton: {
-    backgroundColor: "#2F855A",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    borderRadius: 12,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  completeButtonText: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#fff",
-    marginRight: 8,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.6)",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 20,
-  },
-  modalContent: {
-    backgroundColor: "#fff",
-    borderRadius: 16,
-    padding: 24,
-    width: "100%",
-    maxHeight: "80%",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 8,
-  },
-  modalHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  modalTitleContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    flex: 1,
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: "700",
-    color: "#2F855A",
-  },
-  modalCloseButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#F3F4F6",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  modalBadge: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 12,
-    alignSelf: "flex-start",
-    marginBottom: 20,
-  },
-  modalBadgeText: {
-    fontSize: 14,
-    color: "#fff",
-    fontWeight: "700",
-  },
-  modalDescription: {
-    fontSize: 15,
-    color: "#6B7280",
-    lineHeight: 22,
-    marginBottom: 20,
-  },
-  modalSectionTitle: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 12,
-    marginTop: 8,
-  },
-  modalExamples: {
-    fontSize: 15,
-    color: "#6B7280",
-    marginBottom: 20,
-    lineHeight: 22,
-  },
-  modalBenefitItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  modalBenefitText: {
-    fontSize: 15,
-    color: "#374151",
-    marginLeft: 12,
-    flex: 1,
-    lineHeight: 22,
-  },
-  completionModal: {
-    backgroundColor: "#fff",
-    borderRadius: 16,
-    padding: 32,
-    alignItems: "center",
-    width: "90%",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 8,
-  },
-  completionIconContainer: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: "#E6FFFA",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  completionTitle: {
-    fontSize: 26,
-    fontWeight: "800",
-    color: "#2F855A",
-    marginBottom: 16,
-    textAlign: "center",
-  },
-  completionText: {
-    fontSize: 16,
-    color: "#2F855A",
-    textAlign: "center",
-    lineHeight: 24,
-    marginBottom: 24,
-  },
-  completionButton: {
-    backgroundColor: "#2F855A",
-    paddingHorizontal: 32,
-    paddingVertical: 16,
-    borderRadius: 12,
-    flexDirection: "row",
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  completionButtonText: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#fff",
-  },
-})
+  container: { flex: 1, backgroundColor: "#E3FFCE" },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16, backgroundColor: "#E3FFCE" },
+  headerTitle: { fontSize: 18, fontWeight: "700", color: "#4A6B3E", flex: 1, textAlign: "center", marginHorizontal: 16 },
+  backButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#4A6B3E", justifyContent: "center", alignItems: "center" },
+  languageToggle: { flexDirection: "row", backgroundColor: "#fff", borderRadius: 20, paddingVertical: 4, paddingHorizontal: 6, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 4, alignItems: "center", borderWidth: 1, borderColor: "#E5E7EB" },
+  languageButton: { flexDirection: "row", alignItems: "center", paddingHorizontal: 8, paddingVertical: 4, borderRadius: 16, minWidth: 45, justifyContent: "center" },
+  activeLanguageButton: { backgroundColor: "#4A6B3E" },
+  languageButtonText: { fontSize: 12, fontWeight: "600", color: "#6B7280" },
+  activeLanguageButtonText: { color: "#fff" },
+  scrollView: { flex: 1 },
+  progressContainer: { margin: 16, backgroundColor: "#fff", borderRadius: 12, padding: 16, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 2 },
+  progressHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 },
+  progressTitle: { fontSize: 18, fontWeight: "700", color: "#2F855A" },
+  progressBadge: { backgroundColor: "#F3F4F6", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
+  progressBadgeText: { fontSize: 12, color: "#6B7280", fontWeight: "600" },
+  progressBar: { height: 10, backgroundColor: "#E5E7EB", borderRadius: 5, overflow: "hidden" },
+  progressFill: { height: "100%", backgroundColor: "#2F855A", borderRadius: 5 },
+  stepNavigation: { paddingHorizontal: 16, marginBottom: 16 },
+  stepTab: { flexDirection: "row", alignItems: "center", paddingHorizontal: 16, paddingVertical: 12, marginRight: 12, borderRadius: 24, backgroundColor: "#fff", borderWidth: 2, borderColor: "#E5E7EB", minWidth: 140 },
+  activeStepTab: { backgroundColor: "#2F855A", borderColor: "#2F855A" },
+  completedStepTab: { backgroundColor: "#E6FFFA", borderColor: "#2F855A" },
+  stepTabText: { fontSize: 11, fontWeight: "600", color: "#6B7280", textAlign: "center" },
+  activeStepTabText: { color: "#fff" },
+  completedStepTabText: { color: "#2F855A" },
+  stepContainer: { margin: 16, backgroundColor: "#fff", borderRadius: 12, padding: 16, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 2 },
+  stepTitle: { fontSize: 24, fontWeight: "800", color: "#2F855A", marginBottom: 8 },
+  stepSubtitle: { fontSize: 18, fontWeight: "600", color: "#374151", marginBottom: 16 },
+  description: { fontSize: 16, color: "#6B7280", lineHeight: 24, marginBottom: 20 },
+  sectionTitle: { fontSize: 18, fontWeight: "700", color: "#374151", marginBottom: 12, marginTop: 8 },
+  benefitsCard: { backgroundColor: "#F0FDF4", padding: 20, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#DCFCE7" },
+  benefitItem: { flexDirection: "row", alignItems: "center", marginBottom: 12 },
+  benefitText: { fontSize: 15, color: "#2F855A", marginLeft: 12, fontWeight: "500", flex: 1 },
+  evidenceCard: { backgroundColor: "#EBF8FF", padding: 20, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#BEE3F8" },
+  evidenceTitle: { fontSize: 18, fontWeight: "700", color: "#2B6CB0", marginBottom: 12 },
+  evidenceText: { fontSize: 15, color: "#2B6CB0", marginBottom: 12, lineHeight: 22 },
+  sources: { fontSize: 13, color: "#6B7280", fontStyle: "italic", marginBottom: 12 },
+  compostIngredientsContainer: { marginBottom: 24 },
+  compostIngredientCard: { flexDirection: "row", alignItems: "center", padding: 20, borderRadius: 12, marginBottom: 16, borderWidth: 1, borderColor: "#E5E7EB" },
+  compostIngredientInfo: { flex: 1 },
+  compostIngredientName: { fontSize: 18, fontWeight: "700", color: "#374151", marginBottom: 8 },
+  compostIngredientBadge: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, alignSelf: "flex-start", marginBottom: 8 },
+  compostIngredientBadgeText: { fontSize: 12, color: "#fff", fontWeight: "600" },
+  compostIngredientExamples: { fontSize: 14, color: "#6B7280", lineHeight: 20 },
+  tipCard: { flexDirection: "row", alignItems: "flex-start", backgroundColor: "#FFFBEB", padding: 20, borderRadius: 12, borderWidth: 1, borderColor: "#FDE68A", marginBottom: 24 },
+  tipContent: { flex: 1, marginLeft: 12 },
+  tipTitle: { fontSize: 16, fontWeight: "700", color: "#B45309", marginBottom: 8 },
+  tipText: { fontSize: 15, color: "#B45309", lineHeight: 22, fontStyle: "italic", marginBottom: 8 },
+  tableContainer: { marginBottom: 24, borderWidth: 1, borderColor: "#E5E7EB", borderRadius: 12, overflow: "hidden" },
+  tableRow: { flexDirection: "row", backgroundColor: "#fff" },
+  tableHeaderCell: { flex: 1, padding: 12, fontWeight: "700", color: "#374151", textAlign: "center", backgroundColor: "#F3F4F6" },
+  tableCell: { flex: 1, padding: 12, color: "#6B7280", textAlign: "center", borderTopWidth: 1, borderTopColor: "#E5E7EB" },
+  actionStepsContainer: { marginBottom: 24 },
+  actionStepCard: { flexDirection: "row", alignItems: "flex-start", borderWidth: 1, borderColor: "#E5E7EB", borderRadius: 12, padding: 20, marginBottom: 16, backgroundColor: "#fff" },
+  stepNumberBadge: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#2F855A", justifyContent: "center", alignItems: "center", marginRight: 16 },
+  stepNumber: { fontSize: 16, fontWeight: "700", color: "#fff" },
+  actionStepContent: { flex: 1 },
+  actionStepTitle: { fontSize: 17, fontWeight: "700", color: "#374151", marginBottom: 8 },
+  actionStepDescription: { fontSize: 15, color: "#6B7280", lineHeight: 22 },
+  completeButton: { backgroundColor: "#2F855A", flexDirection: "row", alignItems: "center", justifyContent: "center", paddingVertical: 16, paddingHorizontal: 24, borderRadius: 12, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
+  completeButtonText: { fontSize: 17, fontWeight: "700", color: "#fff", marginRight: 8 },
+  modalOverlay: { flex: 1, backgroundColor: "rgba(0, 0, 0, 0.6)", justifyContent: "center", alignItems: "center", padding: 20 },
+  modalContent: { backgroundColor: "#fff", borderRadius: 16, padding: 24, width: "100%", maxHeight: "80%", shadowColor: "#000", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 12, elevation: 8 },
+  modalHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 20 },
+  modalTitleContainer: { flexDirection: "row", alignItems: "center", flex: 1 },
+  modalTitle: { fontSize: 20, fontWeight: "700", color: "#2F855A" },
+  modalCloseButton: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#F3F4F6", justifyContent: "center", alignItems: "center" },
+  modalBadge: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: 12, alignSelf: "flex-start", marginBottom: 20 },
+  modalBadgeText: { fontSize: 14, color: "#fff", fontWeight: "700" },
+  modalDescription: { fontSize: 15, color: "#6B7280", lineHeight: 22, marginBottom: 20 },
+  modalSectionTitle: { fontSize: 17, fontWeight: "700", color: "#374151", marginBottom: 12, marginTop: 8 },
+  modalExamples: { fontSize: 15, color: "#6B7280", marginBottom: 20, lineHeight: 22 },
+  modalBenefitItem: { flexDirection: "row", alignItems: "center", marginBottom: 12 },
+  modalBenefitText: { fontSize: 15, color: "#374151", marginLeft: 12, flex: 1, lineHeight: 22 },
+  completionModal: { backgroundColor: "#fff", borderRadius: 16, padding: 32, alignItems: "center", width: "90%", shadowColor: "#000", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 12, elevation: 8 },
+  completionIconContainer: { width: 80, height: 80, borderRadius: 40, backgroundColor: "#E6FFFA", justifyContent: "center", alignItems: "center", marginBottom: 20 },
+  completionTitle: { fontSize: 26, fontWeight: "800", color: "#2F855A", marginBottom: 16, textAlign: "center" },
+  completionText: { fontSize: 16, color: "#2F855A", textAlign: "center", lineHeight: 24, marginBottom: 24 },
+  completionButton: { backgroundColor: "#2F855A", paddingHorizontal: 32, paddingVertical: 16, borderRadius: 12, flexDirection: "row", alignItems: "center", shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
+  completionButtonText: { fontSize: 17, fontWeight: "700", color: "#fff" }
+});
+
+
+

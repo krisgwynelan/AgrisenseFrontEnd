@@ -20,20 +20,23 @@ import { LineChart } from "react-native-chart-kit";
 
 const screenWidth = Dimensions.get("window").width;
 
+// ✅ Thresholds based on Department of Agriculture chart
 const thresholds = {
-  temperature: { good: [18, 30], warning: [15, 35], unit: "°C", icon: "thermometer-outline" },
-  ph: { good: [6, 7.5], warning: [5.5, 8], unit: "", icon: "beaker-outline" },
-  nitrogen: { good: [20, 50], warning: [10, 60], unit: " mg/kg", icon: "leaf-outline" },
-  phosphorus: { good: [15, 30], warning: [10, 40], unit: " mg/kg", icon: "color-filter-outline" },
-  potassium: { good: [100, 250], warning: [80, 300], unit: " mg/kg", icon: "flask-outline" },
+  temperature: { good: [18, 25], warning: [10, 30], unit: "°C", icon: "thermometer-outline" },
+  ph: { good: [6.0, 7.5], warning: [5.5, 8.0], unit: "", icon: "beaker-outline" },
+  nitrogen: { good: [40, 90], warning: [30, 100], unit: "mg/kg", icon: "leaf-outline" },
+  phosphorus: { good: [40, 80], warning: [30, 90], unit: "mg/kg", icon: "color-filter-outline" },
+  potassium: { good: [60, 120], warning: [40, 150], unit: "mg/kg", icon: "flask-outline" },
 };
 
+// ✅ Determine color based on value
 const getConditionColor = (value, type) => {
   const range = thresholds[type];
-  if (!range || value == null) return "#DADADA";
-  if (value >= range.good[0] && value <= range.good[1]) return "#C8E6C9";
-  if (value >= range.warning[0] && value <= range.warning[1]) return "#FFF59D";
-  return "#FFCDD2";
+  if (!range || value == null) return "#E0E0E0"; // grey - no data
+
+  if (value >= range.good[0] && value <= range.good[1]) return "#A5D6A7"; // green (good)
+  if (value >= range.warning[0] && value <= range.warning[1]) return "#FFF59D"; // yellow (warning)
+  return "#EF9A9A"; // red (critical)
 };
 
 export default function Home({ navigation }) {
@@ -60,7 +63,7 @@ export default function Home({ navigation }) {
     return () => backHandler.remove();
   }, []);
 
-  // Load notification count from AsyncStorage when page loads or focuses
+  // Load notification count
   useEffect(() => {
     const loadNotif = async () => {
       const storedCount = await AsyncStorage.getItem("notifCount");
@@ -68,15 +71,11 @@ export default function Home({ navigation }) {
     };
 
     loadNotif();
-
-    const unsubscribe = navigation.addListener("focus", () => {
-      loadNotif();
-    });
-
+    const unsubscribe = navigation.addListener("focus", loadNotif);
     return unsubscribe;
   }, [navigation]);
 
-  // ✅ WebSocket connection
+  // WebSocket connection
   const connectWebSocket = async () => {
     const token = await AsyncStorage.getItem("userToken");
     if (!token) return;
@@ -84,7 +83,7 @@ export default function Home({ navigation }) {
     if (ws.current && ws.current.readyState === WebSocket.OPEN) return;
 
     clearTimeout(reconnectTimer.current);
-    const socket = new WebSocket(`ws://192.168.125.51:8000/ws/soil/?token=${token}`);
+    const socket = new WebSocket(`ws://192.168.1.23:8000/ws/soil/?token=${token}`);
     ws.current = socket;
 
     socket.onopen = () => console.log("✅ Connected to Soil WebSocket");
@@ -101,11 +100,7 @@ export default function Home({ navigation }) {
           setSoilData(parsed);
 
           const now = new Date();
-          setLatestTime(now.toLocaleTimeString([], {
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-          }));
+          setLatestTime(now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
 
           setChartData((prev) => {
             const limit = 10;
@@ -144,12 +139,7 @@ export default function Home({ navigation }) {
   useEffect(() => {
     connectWebSocket();
     Animated.loop(
-      Animated.timing(spinAnim, {
-        toValue: 1,
-        duration: 1500,
-        easing: Easing.linear,
-        useNativeDriver: true,
-      })
+      Animated.timing(spinAnim, { toValue: 1, duration: 1500, easing: Easing.linear, useNativeDriver: true })
     ).start();
 
     return () => {
@@ -159,9 +149,10 @@ export default function Home({ navigation }) {
     };
   }, []);
 
+  // ✅ Colored data boxes
   const renderDataBox = (label, value, unit, type) => (
     <View style={[styles.dataBox, { backgroundColor: getConditionColor(value, type) }]}>
-      <Ionicons name={thresholds[type].icon} size={24} color="#3C4D29" style={{ marginBottom: 4 }} />
+      <Ionicons name={thresholds[type].icon} size={24} color="#2E4723" style={{ marginBottom: 4 }} />
       <Text style={styles.dataLabel}>{label}</Text>
       <Text style={styles.dataValue}>{value != null ? `${value}${unit}` : "N/A"}</Text>
     </View>
@@ -169,7 +160,6 @@ export default function Home({ navigation }) {
 
   const renderChart = () => (
     <View style={styles.chartContainer}>
-      
       {chartData.temperature.length === 0 ? (
         <Text style={styles.waitingText}>Waiting for live data...</Text>
       ) : (
@@ -249,7 +239,7 @@ export default function Home({ navigation }) {
         </TouchableOpacity>
       </ScrollView>
 
-      {/* FOOTER NAV */}
+      {/* FOOTER */}
       <View style={styles.footer}>
         {[
           { name: "home-outline", label: "Home" },
@@ -258,11 +248,7 @@ export default function Home({ navigation }) {
           { name: "book-outline", label: "Guide", route: "Guide" },
           { name: "document-text-outline", label: "Soil Log", route: "SoilLog" },
         ].map((item, i) => (
-          <TouchableOpacity
-            key={i}
-            style={styles.footerBtn}
-            onPress={() => item.route && navigation.navigate(item.route)}
-          >
+          <TouchableOpacity key={i} style={styles.footerBtn} onPress={() => item.route && navigation.navigate(item.route)}>
             <Ionicons name={item.name} size={22} color="#4A6B3E" />
             <Text style={styles.footerText}>{item.label}</Text>
           </TouchableOpacity>
@@ -279,10 +265,7 @@ export default function Home({ navigation }) {
                 const info = thresholds[type];
                 const value = soilData?.[type];
                 return (
-                  <View
-                    key={type}
-                    style={[styles.statusCard, { backgroundColor: getConditionColor(value, type) }]}
-                  >
+                  <View key={type} style={[styles.statusCard, { backgroundColor: getConditionColor(value, type) }]}>
                     <View style={{ flexDirection: "row", alignItems: "center" }}>
                       <Ionicons name={info.icon} size={22} color="#2F4F2F" />
                       <Text style={styles.statusTitle}>{type.toUpperCase()}</Text>

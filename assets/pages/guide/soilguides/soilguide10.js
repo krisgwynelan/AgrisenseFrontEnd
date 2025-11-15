@@ -1,5 +1,6 @@
 "use client"
 
+
 import { useState } from "react"
 import {
   View,
@@ -14,6 +15,7 @@ import {
 } from "react-native"
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons"
 import { useNavigation } from "@react-navigation/native"
+
 
 // Translation data for Dry Season Cropping Tips
 const TRANSLATIONS = {
@@ -347,6 +349,7 @@ const TRANSLATIONS = {
   },
 }
 
+
 // Crop Groups for visual styling
 const CROP_GROUPS = {
   root: { color: "#7B341E", bgColor: "#FFF7ED", icon: "carrot", iconLibrary: "MaterialCommunityIcons" },
@@ -355,6 +358,7 @@ const CROP_GROUPS = {
   cereals: { color: "#B45309", bgColor: "#FEF7E0", icon: "grain", iconLibrary: "MaterialCommunityIcons" },
   leafy: { color: "#4A5568", bgColor: "#F7FAFC", icon: "leaf-maple", iconLibrary: "MaterialCommunityIcons" },
 }
+
 
 // Language Toggle Component
 const LanguageToggle = ({ currentLanguage, onLanguageChange }) => (
@@ -374,6 +378,7 @@ const LanguageToggle = ({ currentLanguage, onLanguageChange }) => (
   </View>
 )
 
+
 // Reusable Components
 const ProgressBar = ({ progress, completedSteps, totalSteps, t }) => (
   <View style={styles.progressContainer}>
@@ -390,6 +395,7 @@ const ProgressBar = ({ progress, completedSteps, totalSteps, t }) => (
     </View>
   </View>
 )
+
 
 const StepNavigation = ({ steps, currentStep, completedSteps, onStepPress }) => (
   <View style={styles.stepNavigation}>
@@ -422,9 +428,11 @@ const StepNavigation = ({ steps, currentStep, completedSteps, onStepPress }) => 
   </View>
 )
 
+
 // Interactive Crop Group Card
 const CropGroupCard = ({ groupKey, group, onPress, t, interactive = false }) => {
   const IconComponent = group.iconLibrary === "MaterialCommunityIcons" ? MaterialCommunityIcons : Ionicons;
+
 
   return (
     <TouchableOpacity
@@ -448,12 +456,14 @@ const CropGroupCard = ({ groupKey, group, onPress, t, interactive = false }) => 
   );
 };
 
+
 const CompleteButton = ({ onPress, children, isLoading = false }) => (
   <TouchableOpacity style={styles.completeButton} onPress={onPress} disabled={isLoading} activeOpacity={0.8}>
     <Text style={styles.completeButtonText}>{children}</Text>
     <Ionicons name="chevron-forward" size={20} color="#fff" />
   </TouchableOpacity>
 )
+
 
 // Main Component
 export default function DrySeasonCroppingGuide() {
@@ -468,16 +478,19 @@ export default function DrySeasonCroppingGuide() {
   const [language, setLanguage] = useState("en")
   const t = TRANSLATIONS[language]
 
+
   const handleStepComplete = (stepIndex) => {
     if (!completedSteps.includes(stepIndex)) {
       const newCompletedSteps = [...completedSteps, stepIndex]
       setCompletedSteps(newCompletedSteps)
+
 
       Animated.timing(progressAnim, {
         toValue: (newCompletedSteps.length / t.steps.length) * 100,
         duration: 600,
         useNativeDriver: false,
       }).start()
+
 
       setIsNavigating(true)
       setTimeout(() => {
@@ -491,6 +504,7 @@ export default function DrySeasonCroppingGuide() {
     }
   }
 
+
   const handleGroupPress = (groupKey) => {
     setSelectedGroup({
       ...CROP_GROUPS[groupKey],
@@ -500,11 +514,13 @@ export default function DrySeasonCroppingGuide() {
     setShowGroupModal(true)
   }
 
+
   const renderChallengesStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.challenges.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.challenges.subtitle}</Text>
       <Text style={styles.description}>{t.stepContent.challenges.description}</Text>
+
 
       <View style={styles.benefitsCard}>
         {t.stepContent.challenges.challenges.map((challenge, index) => (
@@ -515,13 +531,16 @@ export default function DrySeasonCroppingGuide() {
         ))}
       </View>
 
+
       <View style={styles.evidenceCard}>
         <Text style={styles.evidenceTitle}>{t.stepContent.challenges.evidenceTitle}</Text>
         <Text style={styles.evidenceText}>{t.stepContent.challenges.evidenceText}</Text>
         <Text style={styles.sources}>{t.stepContent.challenges.sources}</Text>
       </View>
 
+
       <Text style={styles.description}>{t.stepContent.challenges.opportunity}</Text>
+
 
       <CompleteButton onPress={() => handleStepComplete(0)} isLoading={isNavigating}>
         {t.stepContent.challenges.button}
@@ -529,11 +548,13 @@ export default function DrySeasonCroppingGuide() {
     </View>
   )
 
+
   const renderCropsStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.crops.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.crops.subtitle}</Text>
       <Text style={styles.description}>{t.stepContent.crops.description}</Text>
+
 
       <View style={styles.cropGroupsContainer}>
         {Object.entries(CROP_GROUPS).map(([key, group]) => (
@@ -548,11 +569,13 @@ export default function DrySeasonCroppingGuide() {
         ))}
       </View>
 
+
       <View style={styles.evidenceCard}>
         <Text style={styles.evidenceTitle}>{t.stepContent.crops.evidenceTitle}</Text>
         <Text style={styles.evidenceText}>{t.stepContent.crops.evidenceText}</Text>
         <Text style={styles.sources}>{t.stepContent.crops.sources}</Text>
       </View>
+
 
       <CompleteButton onPress={() => handleStepComplete(1)} isLoading={isNavigating}>
         {t.stepContent.crops.button}
@@ -560,11 +583,13 @@ export default function DrySeasonCroppingGuide() {
     </View>
   )
 
+
   const renderWaterStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.water.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.water.subtitle}</Text>
       <Text style={styles.description}>{t.stepContent.water.description}</Text>
+
 
       <View style={styles.benefitsCard}>
         {t.stepContent.water.tips.map((tip, index) => (
@@ -575,6 +600,7 @@ export default function DrySeasonCroppingGuide() {
         ))}
       </View>
 
+
       <View style={styles.tipCard}>
         <Ionicons name="bulb-outline" size={24} color="#B45309" />
         <View style={styles.tipContent}>
@@ -583,7 +609,9 @@ export default function DrySeasonCroppingGuide() {
         </View>
       </View>
 
+
       <Text style={styles.sources}>{t.stepContent.water.sources}</Text>
+
 
       <CompleteButton onPress={() => handleStepComplete(2)} isLoading={isNavigating}>
         {t.stepContent.water.button}
@@ -591,11 +619,13 @@ export default function DrySeasonCroppingGuide() {
     </View>
   )
 
+
   const renderSoilStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.soil.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.soil.subtitle}</Text>
       <Text style={styles.description}>{t.stepContent.soil.description}</Text>
+
 
       <View style={styles.tableContainer}>
         <View style={styles.tableHeader}>
@@ -610,6 +640,7 @@ export default function DrySeasonCroppingGuide() {
         ))}
       </View>
 
+
       <View style={styles.tipCard}>
         <Ionicons name="bulb-outline" size={24} color="#B45309" />
         <View style={styles.tipContent}>
@@ -618,17 +649,20 @@ export default function DrySeasonCroppingGuide() {
         </View>
       </View>
 
+
       <CompleteButton onPress={() => handleStepComplete(3)} isLoading={isNavigating}>
         {t.stepContent.soil.button}
       </CompleteButton>
     </View>
   )
 
+
   const renderPestsStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.pests.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.pests.subtitle}</Text>
       <Text style={styles.description}>{t.stepContent.pests.description}</Text>
+
 
       <View style={styles.tableContainer}>
         <View style={styles.tableHeader}>
@@ -643,6 +677,7 @@ export default function DrySeasonCroppingGuide() {
         ))}
       </View>
 
+
       <View style={styles.tipCard}>
         <Ionicons name="bulb-outline" size={24} color="#B45309" />
         <View style={styles.tipContent}>
@@ -651,17 +686,20 @@ export default function DrySeasonCroppingGuide() {
         </View>
       </View>
 
+
       <CompleteButton onPress={() => handleStepComplete(4)} isLoading={isNavigating}>
         {t.stepContent.pests.button}
       </CompleteButton>
     </View>
   )
 
+
   const renderCalendarStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.calendar.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.calendar.subtitle}</Text>
       <Text style={styles.description}>{t.stepContent.calendar.description}</Text>
+
 
       <View style={styles.tableContainer}>
         <View style={styles.tableHeader}>
@@ -676,6 +714,7 @@ export default function DrySeasonCroppingGuide() {
         ))}
       </View>
 
+
       <View style={styles.tipCard}>
         <Ionicons name="bulb-outline" size={24} color="#B45309" />
         <View style={styles.tipContent}>
@@ -684,16 +723,19 @@ export default function DrySeasonCroppingGuide() {
         </View>
       </View>
 
+
       <CompleteButton onPress={() => handleStepComplete(5)} isLoading={isNavigating}>
         {t.stepContent.calendar.button}
       </CompleteButton>
     </View>
   )
 
+
   const renderActionPlanStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>{t.stepContent.actionPlan.title}</Text>
       <Text style={styles.stepSubtitle}>{t.stepContent.actionPlan.subtitle}</Text>
+
 
       <View style={styles.actionStepsContainer}>
         {t.stepContent.actionPlan.steps.map((step, index) => (
@@ -709,6 +751,7 @@ export default function DrySeasonCroppingGuide() {
         ))}
       </View>
 
+
       <View style={styles.tipCard}>
         <Ionicons name="bulb-outline" size={24} color="#B45309" />
         <View style={styles.tipContent}>
@@ -717,11 +760,13 @@ export default function DrySeasonCroppingGuide() {
         </View>
       </View>
 
+
       <CompleteButton onPress={() => handleStepComplete(6)} isLoading={isNavigating}>
         {t.stepContent.actionPlan.button}
       </CompleteButton>
     </View>
   )
+
 
   const renderStepContent = () => {
     const steps = [
@@ -736,11 +781,14 @@ export default function DrySeasonCroppingGuide() {
     return steps[currentStep]?.() || null
   }
 
+
   const progress = (completedSteps.length / t.steps.length) * 100
+
 
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#FFF7ED" />
+
 
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
@@ -749,6 +797,7 @@ export default function DrySeasonCroppingGuide() {
         <Text style={styles.headerTitle}>{t.headerTitle}</Text>
         <LanguageToggle currentLanguage={language} onLanguageChange={setLanguage} />
       </View>
+
 
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <ProgressBar progress={progress} completedSteps={completedSteps.length} totalSteps={t.steps.length} t={t} />
@@ -760,6 +809,7 @@ export default function DrySeasonCroppingGuide() {
         />
         {renderStepContent()}
       </ScrollView>
+
 
       {/* Crop Group Modal */}
       <Modal
@@ -804,6 +854,7 @@ export default function DrySeasonCroppingGuide() {
         </View>
       </Modal>
 
+
       {/* Completion Modal */}
       <Modal
         visible={showCompletionModal}
@@ -833,530 +884,89 @@ export default function DrySeasonCroppingGuide() {
   )
 }
 
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#E3FFCE",
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
-    paddingTop: 20,
-    paddingBottom: 16,
-    backgroundColor: "#E3FFCE",
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#4A6B3E",
-    flex: 1,
-    textAlign: "center",
-    marginHorizontal: 16,
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#4A6B3E",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  languageToggle: {
-    flexDirection: "row",
-    backgroundColor: "#fff",
-    borderRadius: 20,
-    paddingVertical: 4,
-    paddingHorizontal: 6,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 4,
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  languageButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 16,
-    minWidth: 45,
-    justifyContent: "center",
-  },
-  activeLanguageButton: {
-    backgroundColor: "#4A6B3E",
-  },
-  languageButtonText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "#6B7280",
-  },
-  activeLanguageButtonText: {
-    color: "#fff",
-  },
-  scrollView: {
-    flex: 1,
-  },
-  progressContainer: {
-    margin: 16,
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  progressHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 16,
-  },
-  progressTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#276749",
-  },
-  progressBadge: {
-    backgroundColor: "#F3F4F6",
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 172,
-  },
-  progressBadgeText: {
-    fontSize: 12,
-    color: "#6B7280",
-    fontWeight: "600",
-  },
-  progressBar: {
-    height: 10,
-    backgroundColor: "#E5E7EB",
-    borderRadius: 5,
-    overflow: "hidden",
-  },
-  progressFill: {
-    height: "100%",
-    backgroundColor: "#276749",
-    borderRadius: 5,
-  },
-  stepNavigation: {
-    paddingHorizontal: 16,
-    marginBottom: 16,
-  },
-  stepTab: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    marginRight: 12,
-    borderRadius: 24,
-    backgroundColor: "#fff",
-    borderWidth: 2,
-    borderColor: "#E5E7EB",
-    minWidth: 140,
-  },
-  activeStepTab: {
-    backgroundColor: "#276749",
-    borderColor: "#276749",
-  },
-  completedStepTab: {
-    backgroundColor: "#E6FFFA",
-    borderColor: "#276749",
-  },
-  stepTabText: {
-    fontSize: 11,
-    fontWeight: "600",
-    color: "#6B7280",
-    textAlign: "center",
-  },
-  activeStepTabText: {
-    color: "#fff",
-  },
-  completedStepTabText: {
-    color: "#276749",
-  },
-  stepContainer: {
-    margin: 16,
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  stepTitle: {
-    fontSize: 24,
-    fontWeight: "800",
-    color: "#276749",
-    marginBottom: 8,
-  },
-  stepSubtitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: "#374151",
-    marginBottom: 16,
-  },
-  description: {
-    fontSize: 16,
-    color: "#6B7280",
-    lineHeight: 24,
-    marginBottom: 20,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 12,
-    marginTop: 8,
-  },
-  benefitsCard: {
-    backgroundColor: "#F0FDF4",
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: "#DCFCE7",
-  },
-  benefitItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  benefitText: {
-    fontSize: 15,
-    color: "#276749",
-    marginLeft: 12,
-    fontWeight: "500",
-    flex: 1,
-  },
-  evidenceCard: {
-    backgroundColor: "#EBF8FF",
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: "#BEE3F8",
-  },
-  evidenceTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#2B6CB0",
-    marginBottom: 12,
-  },
-  evidenceText: {
-    fontSize: 15,
-    color: "#2B6CB0",
-    marginBottom: 12,
-    lineHeight: 22,
-  },
-  sources: {
-    fontSize: 13,
-    color: "#6B7280",
-    fontStyle: "italic",
-    marginBottom: 12,
-  },
-  cropGroupsContainer: {
-    marginBottom: 24,
-  },
-  cropGroupCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-  cropGroupInfo: {
-    flex: 1,
-  },
-  cropGroupName: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 8,
-  },
-  cropGroupBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
-    alignSelf: "flex-start",
-    marginBottom: 8,
-  },
-  cropGroupBadgeText: {
-    fontSize: 12,
-    color: "#fff",
-    fontWeight: "600",
-  },
-  cropGroupExamples: {
-    fontSize: 14,
-    color: "#6B7280",
-    lineHeight: 20,
-  },
-  tipCard: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    backgroundColor: "#FFFBEB",
-    padding: 20,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#FDE68A",
-    marginBottom: 24,
-  },
-  tipContent: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  tipTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#B45309",
-    marginBottom: 8,
-  },
-  tipText: {
-    fontSize: 15,
-    color: "#B45309",
-    lineHeight: 22,
-    fontStyle: "italic",
-    marginBottom: 8,
-  },
-  tableContainer: {
-    backgroundColor: "#F0FDF4",
-    padding: 16,
-    borderRadius: 12,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: "#DCFCE7",
-  },
-  tableHeader: {
-    flexDirection: "row",
-    backgroundColor: "#276749",
-    padding: 12,
-    borderRadius: 8,
-    marginBottom: 8,
-  },
-  tableHeaderCell: {
-    fontWeight: "700",
-    color: "#fff",
-  },
-  tableRow: {
-    flexDirection: "row",
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: "#E5E7EB",
-  },
-  tableCell: {
-    flex: 1,
-    fontSize: 14,
-    color: "#374151",
-    textAlign: "center",
-  },
-  actionStepsContainer: {
-    marginBottom: 24,
-  },
-  actionStepCard: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
-    borderRadius: 12,
-    padding: 20,
-    marginBottom: 16,
-    backgroundColor: "#fff",
-  },
-  stepNumberBadge: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#276749",
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 16,
-  },
-  stepNumber: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#fff",
-  },
-  actionStepContent: {
-    flex: 1,
-  },
-  actionStepTitle: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 8,
-  },
-  actionStepDescription: {
-    fontSize: 15,
-    color: "#6B7280",
-    lineHeight: 22,
-  },
-  completeButton: {
-    backgroundColor: "#276749",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    borderRadius: 12,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  completeButtonText: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#fff",
-    marginRight: 8,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.6)",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 20,
-  },
-  modalContent: {
-    backgroundColor: "#fff",
-    borderRadius: 16,
-    padding: 24,
-    width: "100%",
-    maxHeight: "80%",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 8,
-  },
-  modalHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  modalTitleContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    flex: 1,
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: "700",
-    color: "#276749",
-  },
-  modalCloseButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#F3F4F6",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  modalBadge: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 12,
-    alignSelf: "flex-start",
-    marginBottom: 20,
-  },
-  modalBadgeText: {
-    fontSize: 14,
-    color: "#fff",
-    fontWeight: "700",
-  },
-  modalDescription: {
-    fontSize: 15,
-    color: "#6B7280",
-    lineHeight: 22,
-    marginBottom: 20,
-  },
-  modalSectionTitle: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#374151",
-    marginBottom: 12,
-    marginTop: 8,
-  },
-  modalExamples: {
-    fontSize: 15,
-    color: "#6B7280",
-    marginBottom: 20,
-    lineHeight: 22,
-  },
-  modalBenefitItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  modalBenefitText: {
-    fontSize: 15,
-    color: "#374151",
-    marginLeft: 12,
-    flex: 1,
-    lineHeight: 22,
-  },
-  completionModal: {
-    backgroundColor: "#fff",
-    borderRadius: 16,
-    padding: 32,
-    alignItems: "center",
-    width: "90%",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 8,
-  },
-  completionIconContainer: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: "#E6FFFA",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  completionTitle: {
-    fontSize: 26,
-    fontWeight: "800",
-    color: "#276749",
-    marginBottom: 16,
-    textAlign: "center",
-  },
-  completionText: {
-    fontSize: 16,
-    color: "#276749",
-    textAlign: "center",
-    lineHeight: 24,
-    marginBottom: 24,
-  },
-  completionButton: {
-    backgroundColor: "#276749",
-    paddingHorizontal: 32,
-    paddingVertical: 16,
-    borderRadius: 12,
-    flexDirection: "row",
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  completionButtonText: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#fff",
-  },
-})
+  container: { flex: 1, backgroundColor: "#E3FFCE" },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16, backgroundColor: "#E3FFCE" },
+  headerTitle: { fontSize: 18, fontWeight: "700", color: "#4A6B3E", flex: 1, textAlign: "center", marginHorizontal: 16 },
+  backButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#4A6B3E", justifyContent: "center", alignItems: "center" },
+  languageToggle: { flexDirection: "row", backgroundColor: "#fff", borderRadius: 20, paddingVertical: 4, paddingHorizontal: 6, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 4, alignItems: "center", borderWidth: 1, borderColor: "#E5E7EB" },
+  languageButton: { flexDirection: "row", alignItems: "center", paddingHorizontal: 8, paddingVertical: 4, borderRadius: 16, minWidth: 45, justifyContent: "center" },
+  activeLanguageButton: { backgroundColor: "#4A6B3E" },
+  languageButtonText: { fontSize: 12, fontWeight: "600", color: "#6B7280" },
+  activeLanguageButtonText: { color: "#fff" },
+  scrollView: { flex: 1 },
+  progressContainer: { margin: 16, backgroundColor: "#fff", borderRadius: 12, padding: 16, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 2 },
+  progressHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 },
+  progressTitle: { fontSize: 18, fontWeight: "700", color: "#276749" },
+  progressBadge: { backgroundColor: "#F3F4F6", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 172 },
+  progressBadgeText: { fontSize: 12, color: "#6B7280", fontWeight: "600" },
+  progressBar: { height: 10, backgroundColor: "#E5E7EB", borderRadius: 5, overflow: "hidden" },
+  progressFill: { height: "100%", backgroundColor: "#276749", borderRadius: 5 },
+  stepNavigation: { paddingHorizontal: 16, marginBottom: 16 },
+  stepTab: { flexDirection: "row", alignItems: "center", paddingHorizontal: 16, paddingVertical: 12, marginRight: 12, borderRadius: 24, backgroundColor: "#fff", borderWidth: 2, borderColor: "#E5E7EB", minWidth: 140 },
+  activeStepTab: { backgroundColor: "#276749", borderColor: "#276749" },
+  completedStepTab: { backgroundColor: "#E6FFFA", borderColor: "#276749" },
+  stepTabText: { fontSize: 11, fontWeight: "600", color: "#6B7280", textAlign: "center" },
+  activeStepTabText: { color: "#fff" },
+  completedStepTabText: { color: "#276749" },
+  stepContainer: { margin: 16, backgroundColor: "#fff", borderRadius: 12, padding: 16, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 2 },
+  stepTitle: { fontSize: 24, fontWeight: "800", color: "#276749", marginBottom: 8 },
+  stepSubtitle: { fontSize: 18, fontWeight: "600", color: "#374151", marginBottom: 16 },
+  description: { fontSize: 16, color: "#6B7280", lineHeight: 24, marginBottom: 20 },
+  sectionTitle: { fontSize: 18, fontWeight: "700", color: "#374151", marginBottom: 12, marginTop: 8 },
+  benefitsCard: { backgroundColor: "#F0FDF4", padding: 20, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#DCFCE7" },
+  benefitItem: { flexDirection: "row", alignItems: "center", marginBottom: 12 },
+  benefitText: { fontSize: 15, color: "#276749", marginLeft: 12, fontWeight: "500", flex: 1 },
+  evidenceCard: { backgroundColor: "#EBF8FF", padding: 20, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#BEE3F8" },
+  evidenceTitle: { fontSize: 18, fontWeight: "700", color: "#2B6CB0", marginBottom: 12 },
+  evidenceText: { fontSize: 15, color: "#2B6CB0", marginBottom: 12, lineHeight: 22 },
+  sources: { fontSize: 13, color: "#6B7280", fontStyle: "italic", marginBottom: 12 },
+  cropGroupsContainer: { marginBottom: 24 },
+  cropGroupCard: { flexDirection: "row", alignItems: "center", padding: 20, borderRadius: 12, marginBottom: 16, borderWidth: 1, borderColor: "#E5E7EB" },
+  cropGroupInfo: { flex: 1 },
+  cropGroupName: { fontSize: 18, fontWeight: "700", color: "#374151", marginBottom: 8 },
+  cropGroupBadge: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, alignSelf: "flex-start", marginBottom: 8 },
+  cropGroupBadgeText: { fontSize: 12, color: "#fff", fontWeight: "600" },
+  cropGroupExamples: { fontSize: 14, color: "#6B7280", lineHeight: 20 },
+  tipCard: { flexDirection: "row", alignItems: "flex-start", backgroundColor: "#FFFBEB", padding: 20, borderRadius: 12, borderWidth: 1, borderColor: "#FDE68A", marginBottom: 24 },
+  tipContent: { flex: 1, marginLeft: 12 },
+  tipTitle: { fontSize: 16, fontWeight: "700", color: "#B45309", marginBottom: 8 },
+  tipText: { fontSize: 15, color: "#B45309", lineHeight: 22, fontStyle: "italic", marginBottom: 8 },
+  tableContainer: { backgroundColor: "#F0FDF4", padding: 16, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#DCFCE7" },
+  tableHeader: { flexDirection: "row", backgroundColor: "#276749", padding: 12, borderRadius: 8, marginBottom: 8 },
+  tableHeaderCell: { fontWeight: "700", color: "#fff" },
+  tableRow: { flexDirection: "row", paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: "#E5E7EB" },
+  tableCell: { flex: 1, fontSize: 14, color: "#374151", textAlign: "center" },
+  actionStepsContainer: { marginBottom: 24 },
+  actionStepCard: { flexDirection: "row", alignItems: "flex-start", borderWidth: 1, borderColor: "#E5E7EB", borderRadius: 12, padding: 20, marginBottom: 16, backgroundColor: "#fff" },
+  stepNumberBadge: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#276749", justifyContent: "center", alignItems: "center", marginRight: 16 },
+  stepNumber: { fontSize: 16, fontWeight: "700", color: "#fff" },
+  actionStepContent: { flex: 1 },
+  actionStepTitle: { fontSize: 17, fontWeight: "700", color: "#374151", marginBottom: 8 },
+  actionStepDescription: { fontSize: 15, color: "#6B7280", lineHeight: 22 },
+  completeButton: { backgroundColor: "#276749", flexDirection: "row", alignItems: "center", justifyContent: "center", paddingVertical: 16, paddingHorizontal: 24, borderRadius: 12, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
+  completeButtonText: { fontSize: 17, fontWeight: "700", color: "#fff", marginRight: 8 },
+  modalOverlay: { flex: 1, backgroundColor: "rgba(0, 0, 0, 0.6)", justifyContent: "center", alignItems: "center", padding: 20 },
+  modalContent: { backgroundColor: "#fff", borderRadius: 16, padding: 24, width: "100%", maxHeight: "80%", shadowColor: "#000", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 12, elevation: 8 },
+  modalHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 20 },
+  modalTitleContainer: { flexDirection: "row", alignItems: "center", flex: 1 },
+  modalTitle: { fontSize: 20, fontWeight: "700", color: "#276749" },
+  modalCloseButton: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#F3F4F6", justifyContent: "center", alignItems: "center" },
+  modalBadge: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: 12, alignSelf: "flex-start", marginBottom: 20 },
+  modalBadgeText: { fontSize: 14, color: "#fff", fontWeight: "700" },
+  modalDescription: { fontSize: 15, color: "#6B7280", lineHeight: 22, marginBottom: 20 },
+  modalSectionTitle: { fontSize: 17, fontWeight: "700", color: "#374151", marginBottom: 12, marginTop: 8 },
+  modalExamples: { fontSize: 15, color: "#6B7280", marginBottom: 20, lineHeight: 22 },
+  modalBenefitItem: { flexDirection: "row", alignItems: "center", marginBottom: 12 },
+  modalBenefitText: { fontSize: 15, color: "#374151", marginLeft: 12, flex: 1, lineHeight: 22 },
+  completionModal: { backgroundColor: "#fff", borderRadius: 16, padding: 32, alignItems: "center", width: "90%", shadowColor: "#000", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 12, elevation: 8 },
+  completionIconContainer: { width: 80, height: 80, borderRadius: 40, backgroundColor: "#E6FFFA", justifyContent: "center", alignItems: "center", marginBottom: 20 },
+  completionTitle: { fontSize: 26, fontWeight: "800", color: "#276749", marginBottom: 16, textAlign: "center" },
+  completionText: { fontSize: 16, color: "#276749", textAlign: "center", lineHeight: 24, marginBottom: 24 },
+  completionButton: { backgroundColor: "#276749", paddingHorizontal: 32, paddingVertical: 16, borderRadius: 12, flexDirection: "row", alignItems: "center", shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
+  completionButtonText: { fontSize: 17, fontWeight: "700", color: "#fff" }
+});
+
+
+
