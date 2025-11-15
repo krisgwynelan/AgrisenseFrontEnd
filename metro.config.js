@@ -1,18 +1,12 @@
 /**
- * Metro configuration for React Native
- * https://github.com/facebook/react-native
+ * Metro configuration for Expo React Native
+ * https://docs.expo.dev/guides/customizing-metro/
  *
  * @format
  */
 
-const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
+const { getDefaultConfig } = require("expo/metro-config");
 
-const defaultConfig = getDefaultConfig(__dirname);
+const config = getDefaultConfig(__dirname);
 
-const customConfig = {
-  resolver: {
-    assetExts: [...defaultConfig.resolver.assetExts],
-  },
-};
-
-module.exports = mergeConfig(defaultConfig, customConfig);
+module.exports = config;
