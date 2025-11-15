@@ -25,43 +25,52 @@ export default function SoilLog() {
   const socketRef = useRef(null);
   const today = new Date().toISOString().split("T")[0];
 
-  // ✅ Load Celery-generated summaries
+  // 🔁 Auto-refresh summaries every 30 seconds
   useEffect(() => {
-    const loadSummaries = async () => {
-      try {
-        const token = await AsyncStorage.getItem("userToken");
-        if (!token) return;
-
-        const res = await fetch("http://192.168.1.23:8000/api/soil-summary/", {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        const result = await res.json();
-        const marked = {};
-        if (result.data && result.data.length > 0) {
-          result.data.forEach((s) => {
-            marked[s.date] = { marked: true, dotColor: "#4A6B3E" };
-          });
-        }
-        setAvailableDates(marked);
-      } catch (error) {
-        console.error("⚠️ Error loading summaries:", error);
-      }
-    };
     loadSummaries();
   }, []);
 
-  // ✅ WebSocket (display only)
+  useEffect(() => {
+    const refresh = setInterval(() => loadSummaries(), 30000);
+    return () => clearInterval(refresh);
+  }, []);
+
+  // 📌 Load Celery summaries
+  const loadSummaries = async () => {
+    try {
+      const token = await AsyncStorage.getItem("userToken");
+      if (!token) return;
+
+      const res = await fetch("http://192.168.229.51:8000/api/soil-summary/", {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const result = await res.json();
+      const marked = {};
+
+      if (result.data && result.data.length > 0) {
+        result.data.forEach((s) => {
+          marked[s.date] = { marked: true, dotColor: "#4A6B3E" };
+        });
+      }
+
+      setAvailableDates(marked);
+    } catch (error) {
+      console.error("⚠️ Error loading summaries:", error);
+    }
+  };
+
+  // 🔌 WebSocket (real-time soil data)
   useEffect(() => {
     const connectWebSocket = async () => {
       try {
         const token = await AsyncStorage.getItem("userToken");
         if (!token) return;
 
-        const wsUrl = `ws://192.168.1.23:8000/ws/soil/?token=${token}`;
+        const wsUrl = `ws://192.168.229.51:8000/ws/soil/?token=${token}`;
         socketRef.current = new WebSocket(wsUrl);
 
         socketRef.current.onopen = () =>
@@ -102,11 +111,22 @@ export default function SoilLog() {
     setModalVisible(true);
   };
 
-  // ✅ When user taps a date → POST Celery data to store-daily-summary
+  // 📌 When user taps a date
   const handleDayPress = async (day) => {
     const selected = day.dateString;
+
+    // ⛔ Cannot tap future
     if (selected > today) {
       showModal("Invalid Date", "You can only select past or current dates.");
+      return;
+    }
+
+    // ⛔ Cannot tap today UNTIL Celery generated summary
+    if (selected === today && !availableDates[today]) {
+      showModal(
+        "Unavailable",
+        "Today's summary will be available after 12:00 AM."
+      );
       return;
     }
 
@@ -118,9 +138,9 @@ export default function SoilLog() {
         return;
       }
 
-      // 🔹 Step 1: Fetch Celery-generated summary for this date
+      // Fetch summary for the selected date
       const res = await fetch(
-        `http://192.168.1.23:8000/api/soil-summary/?date=${selected}`,
+        `http://192.168.229.51:8000/api/soil-summary/?date=${selected}`,
         {
           headers: {
             "Content-Type": "application/json",
@@ -134,9 +154,8 @@ export default function SoilLog() {
       if (result.data && result.data.length > 0) {
         const summary = result.data[result.data.length - 1];
 
-        // 🔹 Step 2: POST Celery summary data to store-daily-summary
-        console.log(`📤 Posting Celery data for ${selected}`);
-        await fetch("http://192.168.1.23:8000/api/store-daily-summary/", {
+        // Store summary
+        await fetch("http://192.168.229.51:8000/api/store-daily-summary/", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -152,7 +171,6 @@ export default function SoilLog() {
           }),
         });
 
-        // 🔹 Step 3: Navigate to DailySummary page
         navigation.navigate("DailySummary", {
           selectedDate: selected,
           summary: summary,
@@ -168,7 +186,7 @@ export default function SoilLog() {
     }
   };
 
-  // ✅ UI
+  // UI
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
@@ -252,7 +270,7 @@ export default function SoilLog() {
   );
 }
 
-// ✅ Styles
+// STYLES
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#E6F9D5" },
   header: {

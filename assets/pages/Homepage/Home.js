@@ -83,7 +83,7 @@ export default function Home({ navigation }) {
     if (ws.current && ws.current.readyState === WebSocket.OPEN) return;
 
     clearTimeout(reconnectTimer.current);
-    const socket = new WebSocket(`ws://192.168.1.23:8000/ws/soil/?token=${token}`);
+    const socket = new WebSocket(`ws://192.168.229.51:8000/ws/soil/?token=${token}`);
     ws.current = socket;
 
     socket.onopen = () => console.log("✅ Connected to Soil WebSocket");

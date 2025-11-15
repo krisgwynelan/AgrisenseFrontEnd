@@ -18,7 +18,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-const API_BASE = 'http://192.168.1.23:8000/api'; // <-- change this if your server IP/port differs
+const API_BASE = 'http://192.168.229.51:8000/api'; // <-- change this if your server IP/port differs
 
 export default function SignupScreen({ navigation }) {
   const [firstName, setFirstName] = useState('');

@@ -17,350 +17,373 @@ import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons"
 import { useNavigation } from "@react-navigation/native"
 
 
-// Translation data for Dry Season Cropping Tips
+// Updated Translation Data with Your Latest 2025 Research
 const TRANSLATIONS = {
   en: {
-    headerTitle: "Dry Season Cropping Tips",
+    headerTitle: "Organic Pest & Disease Management",
     progressTitle: "Your Progress",
     complete: "Complete",
     nextUp: "Next Up:",
     tapToContinue: "Tap to continue",
     steps: [
-      { title: "Challenges of Dry Season", icon: "sunny-outline", iconLibrary: "Ionicons" },
-      { title: "Drought-Tolerant Crops", icon: "sprout-outline", iconLibrary: "Ionicons" },
-      { title: "Improve Water Efficiency", icon: "water-outline", iconLibrary: "Ionicons" },
-      { title: "Soil Preparation and Protection Tips", icon: "earth-outline", iconLibrary: "Ionicons" },
-      { title: "Pest and Disease Management", icon: "bug-outline", iconLibrary: "Ionicons" },
-      { title: "Plan Your Crops for the Dry Season", icon: "calendar-outline", iconLibrary: "Ionicons" },
-      { title: "Beginner’s Action Plan", icon: "checkmark-circle-outline", iconLibrary: "Ionicons" },
+      { title: "Understanding Natural and Integrated Methods", icon: "stats-chart-outline" },
+      { title: "Key Components & Techniques", icon: "shield-checkmark-outline" },
+      { title: "Implementation & Monitoring", icon: "document-text-outline" },
+      { title: "Beginner's Action Steps", icon: "rocket-outline" },
     ],
-    cropGroups: {
-      root: {
-        name: "Root Crops",
-        role: "Water Storers",
-        examples: ["Sweet Potato", "Cassava", "Ube"],
-        description: "Root crops store water in their roots, making them resilient to dry soil conditions.",
-        benefits: ["Tolerate drought", "Store water efficiently", "Improve soil structure"],
+    strategies: {
+      biological: {
+        name: "Biological Control",
+        examples: ["Ladybugs", "Trichogramma wasps", "Metarhizium anisopliae"],
+        effect: "Reduces pest populations by 50–70%",
+        description:
+          "Introduces natural predators and entomopathogens to suppress pest populations sustainably.",
+        benefits: ["Long-term control", "Safe for ecosystem", "Self-regulating"],
       },
-      legumes: {
-        name: "Legumes",
-        role: "Nitrogen Fixers",
-        examples: ["Mungbean", "Cowpea", "Peanut"],
-        description: "Legumes fix nitrogen in the soil and have short maturity periods, ideal for dry seasons.",
-        benefits: ["Enrich soil nitrogen", "Quick growth cycle", "Reduce fertilizer needs"],
+      cultural: {
+        name: "Cultural Practices",
+        examples: ["Crop rotation", "Intercropping", "Timely planting", "Field sanitation"],
+        effect: "Disrupts disease cycles by 30–60%",
+        description:
+          "Alters farming practices to disrupt pest and pathogen life cycles while enhancing soil health.",
+        benefits: ["Prevents buildup", "Improves soil fertility", "Reduces disease pressure"],
       },
-      fruiting: {
-        name: "Fruiting Vegetables",
-        role: "Sunlight Lovers",
-        examples: ["Tomato", "Eggplant", "Chili Pepper"],
-        description: "Fruiting vegetables thrive in sunlight with proper irrigation support.",
-        benefits: ["High market value", "Adaptable with irrigation", "Enhance crop diversity"],
+      mechanical: {
+        name: "Mechanical Methods",
+        examples: ["Mulching", "Handpicking", "Soil solarization", "Light traps"],
+        effect: "Complements biological and organic methods",
+        description:
+          "Uses physical barriers and manual removal to protect crops without chemical inputs.",
+        benefits: ["Immediate effect", "No residues", "Targeted action"],
       },
-      cereals: {
-        name: "Cereals (Short Duration)",
-        role: "Early Harvesters",
-        examples: ["Corn", "Upland Rice"],
-        description: "Early-maturing cereal varieties are suited for limited water availability.",
-        benefits: ["Fast maturity", "Tolerate dry conditions", "Stable yields"],
+      biopesticides: {
+        name: "Biopesticides",
+        examples: ["Neem", "Pyrethrum", "Madre de Cacao", "Makabuhay (Tinospora rumphii)", "Citronella oil"],
+        effect: "Provides eco-friendly pest suppression",
+        description:
+          "Plant-derived or microbial agents that control pests with minimal environmental impact.",
+        benefits: ["Biodegradable", "Low toxicity", "Selective targeting"],
       },
-      leafy: {
-        name: "Leafy Greens",
-        role: "Fast Growers",
-        examples: ["Kangkong", "Saluyot"],
-        description: "Leafy greens grow quickly with shade or irrigation, suitable for dry seasons.",
-        benefits: ["Rapid growth", "Low water needs", "Nutrient-rich produce"],
+      trapPush: {
+        name: "Push–Pull & Trap Crops",
+        examples: ["Desmodium in maize", "Napier grass along field borders"],
+        effect: "Repels stemborers, suppresses weeds",
+        description:
+          "Uses repellent (push) and attractant (pull) plants to divert pests from main crops.",
+        benefits: ["Natural control", "Enhances biodiversity", "Weed suppression"],
+      },
+      nonPesticidal: {
+        name: "Non-Pesticidal Management",
+        examples: ["Garlic/onion sprays", "Pheromone traps", "Fermented plant juice (FPJ)"],
+        effect: "Promotes sustainable pest control",
+        description:
+          "Uses homemade botanical repellents and monitoring tools for chemical-free management.",
+        benefits: ["Zero chemicals", "Farmer-friendly", "Cost-effective"],
       },
     },
     stepContent: {
-      challenges: {
-        title: "Understand the Challenges of Dry Season Farming",
-        subtitle: "Thriving Under the Sun",
+      understanding: {
+        title: "Understanding Natural and Integrated Methods",
+        subtitle: "Benefits of Organic Farming in the Philippines",
         description:
-          "The dry season in the Philippines, from November to April, brings high temperatures, low rainfall, and intense sunlight. Without preparation, farmers face crop wilting, low germination, increased pests, and soil moisture loss.",
-        challenges: [
-          "Crop wilting and low germination rates",
-          "Increased pest pressure",
-          "Lower yields and income",
-          "Soil moisture loss and erosion",
+          "Organic pest and disease management reduces chemical dependency and improves farm resilience through natural and integrated strategies.",
+        benefits: [
+          "20–50% decrease in pest-related problems (PMC)",
+          "30–60% reduction in disease occurrences (INNSpub)",
+          "50–80% decreased synthetic pesticide use (HHRA)",
+          "Up to 17% higher yields in organic rice (IJASEIT)",
         ],
-        opportunity: "With smart strategies, the dry season offers opportunities for fast-growing, high-value crops with proper irrigation.",
-        evidenceTitle: "Scientific Evidence",
-        evidenceText: "Effective dry season strategies can boost yields by up to 30–50% with proper crop selection and irrigation (DA-BSWM, 2023).",
-        sources: "Sources: DA-BSWM, 2023 | IRRI.org | PhilRice.gov.ph",
-        button: "Learn Crop Selection!",
-      },
-      crops: {
-        title: "Choose Drought-Tolerant Crops",
-        subtitle: "Top Crops for the Dry Season",
-        description:
-          "Selecting crops suited for dry conditions ensures better yields. Mungbean, promoted by DA-PhilRice, is a profitable intercrop after rice.",
-        evidenceTitle: "Scientific Evidence",
-        evidenceText: "Mungbean intercropping can increase farm income by 20–40% in dry seasons (PhilRice, 2024).",
-        sources: "Sources: philrice.gov.ph | irri.org | agriculture.da.gov.ph",
-        button: "Explore Water Efficiency!",
-      },
-      water: {
-        title: "Improve Water Efficiency",
-        subtitle: "Smart Irrigation Practices",
-        description:
-          "Efficient water use is critical during the dry season to sustain crops and maximize yields.",
-        tips: [
-          "Use drip or furrow irrigation to minimize waste",
-          "Water early morning or late afternoon to reduce evaporation",
-          "Mulch around plants to retain moisture",
-          "Reuse safe, filtered graywater",
-          "Install rainwater catchment systems",
+        sources: [
+          "References:",
+          "PMC. Organic pest control efficacy in diversified systems.",
+          "INNSpub. Crop rotation and pathogen suppression studies.",
+          "HHRA. Pesticide reduction in organic transitions.",
+          "IJASEIT. Organic vs. conventional rice yield comparison in the Philippines.",
         ],
-        tipTitle: "Pro Tip:",
-        tipText: "Maintain soil moisture at 50–70% of field capacity using a soil moisture meter or bamboo stick method.",
-        sources: "Source: DA-AMIA, 2024",
-        button: "Protect Your Soil!",
+        button: "Explore Key Techniques",
       },
-      soil: {
-        title: "Prepare and Protect the Soil",
-        subtitle: "Soil-Saving Techniques",
-        description: "Soil is vulnerable during the dry season due to intense sun and low rainfall. Use these methods to maintain soil health.",
-        table: [
-          { technique: "Mulching", purpose: "Prevents water loss and regulates temperature" },
-          { technique: "Organic Compost", purpose: "Increases water-holding capacity" },
-          { technique: "Minimum Tillage", purpose: "Reduces soil disruption and moisture loss" },
-          { technique: "Cover Cropping", purpose: "Shields soil surface and adds nutrients" },
+      strategies: {
+        title: "Key Components and Techniques",
+        subtitle: "Core Strategies for Effective Management",
+        description: "Integrated Pest Management (IPM) emphasizes prevention, observation, and targeted suppression of pests and diseases.",
+        source: [
+          "Reference:",
+          "Raupp, M. J. (2022). Organic insect management in arboriculture: Theory, practices and pesticides. TCI Magazine.",
         ],
-        tipTitle: "Farmer Tip:",
-        tipText: "Use rice straw, dried leaves, or banana leaves as mulch for vegetables and legumes.",
-        button: "Manage Pests!",
+        button: "Ready to Implement",
       },
-      pests: {
-        title: "Manage Pests and Diseases",
-        subtitle: "Natural Controls for Dry-Season Pests",
-        description:
-          "Warm, dry weather increases pest populations like aphids, spider mites, fruit borers, and flea beetles. Monitor weekly and use natural controls.",
-        controls: [
-          { method: "Neem Spray", effectiveness: "Repels soft-bodied insects" },
-          { method: "Intercropping", effectiveness: "Disrupts pest cycles" },
-          { method: "Marigolds or Basil", effectiveness: "Trap and confuse insect pests" },
-          { method: "Row Covers", effectiveness: "Physically block pests" },
-        ],
-        tipTitle: "Farmer Tip:",
-        tipText: "Check crops weekly for early pest signs to prevent outbreaks.",
-        button: "Plan Your Crop Calendar!",
-      },
-      calendar: {
-        title: "Create a Dry-Season Crop Calendar",
-        subtitle: "Plan for Success",
-        description: "Plan planting to match water availability, crop maturity, and market demand.",
-        table: [
-          { month: "November", activity: "Soil testing, composting, rain collection" },
-          { month: "December–January", activity: "Plant mungbean, eggplant, tomato" },
-          { month: "February", activity: "Rotate to corn, cassava, chili" },
-          { month: "March–April", activity: "Harvest and prepare land for wet season" },
-        ],
-        tipTitle: "Farmer Tip:",
-        tipText: "Rotate crops to avoid soil exhaustion and pest buildup.",
-        button: "Start Your Action Plan!",
-      },
-      actionPlan: {
-        title: "Beginner’s Action Plan",
-        subtitle: "Start Farming Smart",
+      implementation: {
+        title: "Implementation and Monitoring",
+        subtitle: "Steps to Begin + Modern Innovations",
         steps: [
-          { title: "Choose 2–3 dry-season crops", description: "E.g., mungbean, chili, tomato" },
-          { title: "Prepare land with compost and mulch", description: "Enhance soil health" },
-          { title: "Build simple irrigation", description: "Use drip or furrow systems" },
-          { title: "Set a watering schedule", description: "Every 2–3 days, early morning" },
-          { title: "Track yields and pests", description: "Keep a notebook for observations" },
-          { title: "Save seeds", description: "Store successful crop seeds for next season" },
+          {
+            title: "Understand Local Pests",
+            description: "Learn the life cycles of common pests and select resistant crop varieties.",
+            icon: "book-outline",
+          },
+          {
+            title: "Set Up Monitoring Tools",
+            description: "Utilize traps, crop scouts, or IoT devices for early detection.",
+            icon: "eye-outline",
+          },
+          {
+            title: "Implement Crop Strategies",
+            description: "Rotate or intercrop repellent or trap plants (e.g., marigolds, Desmodium).",
+            icon: "leaf-outline",
+          },
+          {
+            title: "Use Biopesticides Judiciously",
+            description: "Apply natural pest control agents only when necessary.",
+            icon: "water-outline",
+          },
+          {
+            title: "Track Results",
+            description: "Monitor pest levels, crop yields, and soil health annually.",
+            icon: "analytics-outline",
+          },
         ],
-        tipTitle: "Farmer Tip:",
-        tipText: "Use apps to track planting schedules and crop performance.",
-        button: "I'm Ready to Farm!",
+        innovation: "IoT-enabled devices such as light traps and ozone sterilizers facilitate real-time monitoring of pest and disease activity.",
+        source: [
+          "References:",
+          "Rai, G. (2025). Organic pest and disease management strategies. In Principles of organic horticulture for sustainable farming (pp. 157–188). Golden Leaf Publisher.",
+          "Wang, C., et al. (2024). IoT-based system of prevention and control for crop diseases and insect pests. Frontiers in Plant Science, 15.",
+          "Push–pull agricultural pest management. (n.d.). Wikipedia.",
+        ],
+        button: "Show Beginner Plan",
+      },
+      beginnerPlan: {
+        title: "Action Plan for Beginners",
+        subtitle: "Practical Steps to Start Today",
+        steps: [
+          {
+            title: "Identify common pests and diseases in your area",
+            description: "Learn local threats and their symptoms",
+          },
+          {
+            title: "Select 2–3 natural predators or biopesticides",
+            description: "Choose proven, accessible options",
+          },
+          {
+            title: "Include trap or repellent plants in your crop layout",
+            description: "Use marigolds, Desmodium, or Napier grass",
+          },
+          {
+            title: "Monitor crops weekly for signs of pests or disease",
+            description: "Early detection prevents outbreaks",
+          },
+          {
+            title: "Rotate or intercrop annually to maintain soil and crop health",
+            description: "Break pest cycles through diversity",
+          },
+          {
+            title: "Consider low-tech IoT tools for real-time monitoring if resources allow",
+            description: "Use affordable sensors or smart traps",
+          },
+        ],
+        principle: "Guiding Principle: “Prevention is better than cure — work with nature, not against it.”",
+        button: "I'm Ready to Start!",
       },
     },
     modal: {
       examples: "Examples:",
       benefits: "Benefits:",
+      effect: "Effectiveness:",
       completionTitle: "Guide Complete!",
-      completionText: "You've learned the essentials of dry season cropping. Your farm is ready to thrive!",
-      completionButton: "Great Job!",
+      completionText:
+        "You've mastered organic pest and disease management. Your farm is now more resilient, sustainable, and productive!",
+      completionButton: "Excellent!",
     },
   },
   tl: {
-    headerTitle: "Mga Tip sa Pagtatanim sa Tag-init",
+    headerTitle: "Pamamahala ng Organikong Peste at Sakit",
     progressTitle: "Inyong Progreso",
     complete: "Tapos na",
     nextUp: "Susunod:",
     tapToContinue: "Pindutin para magpatuloy",
     steps: [
-      { title: "Mga Hamon ng Tag-init", icon: "sunny-outline", iconLibrary: "Ionicons" },
-      { title: "Mga Pananim na Matibay sa Tagtuyot", icon: "sprout-outline", iconLibrary: "Ionicons" },
-      { title: "Pagbutihin ang Paggamit ng Tubig", icon: "water-outline", iconLibrary: "Ionicons" },
-      { title: "Protektahan ang Lupa", icon: "earth-outline", iconLibrary: "Ionicons" },
-      { title: "Kontrolin ang mga Peste", icon: "bug-outline", iconLibrary: "Ionicons" },
-      { title: "Kalendaryo ng Pananim", icon: "calendar-outline", iconLibrary: "Ionicons" },
-      { title: "Plano para sa Nagsisimula", icon: "checkmark-circle-outline", iconLibrary: "Ionicons" },
+      { title: "Pag-unawa sa Likas at Pinagsamang Paraan", icon: "stats-chart-outline" },
+      { title: "Mga Pangunahing Komponente at Teknik", icon: "shield-checkmark-outline" },
+      { title: "Pagpapatupad at Pagsubaybay", icon: "document-text-outline" },
+      { title: "Plano ng Aksyon para sa Nagsisimula", icon: "rocket-outline" },
     ],
-    cropGroups: {
-      root: {
-        name: "Mga Ugat na Pananim",
-        role: "Nagtatago ng Tubig",
-        examples: ["Kamote", "Kamoteng Kahoy", "Ube"],
-        description: "Ang mga ugat na pananim ay nagtatago ng tubig sa kanilang ugat, na matibay sa tuyong lupa.",
-        benefits: ["Matibay sa tagtuyot", "Mabisang nagtatago ng tubig", "Pinapabuti ang istruktura ng lupa"],
+    strategies: {
+      biological: {
+        name: "Biological Control",
+        examples: ["Ladybugs", "Trichogramma wasps", "Metarhizium anisopliae"],
+        effect: "Binabawasan ang peste ng 50–70%",
+        description:
+          "Gumagamit ng natural na mandaragit at entomopathogen para kontrolin ang peste nang matagal.",
+        benefits: ["Pangmatagalan", "Ligtas sa kalikasan", "Self-regulating"],
       },
-      legumes: {
-        name: "Mga Legumbre",
-        role: "Nag-aayos ng Nitrogen",
-        examples: ["Munggo", "Kawpe", "Mani"],
-        description: "Ang mga legumbre ay nag-aayos ng nitrogen sa lupa at mabilis ang pagkahinog, mainam sa tag-init.",
-        benefits: ["Nagpapayaman ng nitrogen", "Mabilis na siklo ng paglago", "Binabawasan ang pangangailangan ng pataba"],
+      cultural: {
+        name: "Cultural Practices",
+        examples: ["Pag-ikot ng pananim", "Intercropping", "Tamang oras ng pagtatanim", "Kaligtasan sa bukid"],
+        effect: "Pinuputol ang cycle ng sakit ng 30–60%",
+        description:
+          "Binabago ang gawi sa pagsasaka para hadlangan ang peste at sakit habang pinapabuti ang lupa.",
+        benefits: ["Pumipigil sa pagdami", "Pinapabuti ang lupa", "Binabawasan ang sakit"],
       },
-      fruiting: {
-        name: "Mga Namumungang Gulay",
-        role: "Gustong-gusto ang Araw",
-        examples: ["Kamatis", "Talong", "Sili"],
-        description: "Ang mga namumungang gulay ay umuunlad sa araw kapag may tamang irigasyon.",
-        benefits: ["Mataas ang halaga sa merkado", "Naaayon sa irigasyon", "Nagdadagdag ng pagkakaiba-iba"],
+      mechanical: {
+        name: "Mechanical Methods",
+        examples: ["Mulching", "Handpicking", "Soil solarization", "Light traps"],
+        effect: "Tumutulong sa biological at organic na paraan",
+        description:
+          "Gumagamit ng pisikal na paraan para protektahan ang pananim nang walang kemikal.",
+        benefits: ["Agaran", "Walang residue", "Tumpak"],
       },
-      cereals: {
-        name: "Mga Sereal (Mabilis na Hinog)",
-        role: "Maagang Ani",
-        examples: ["Mais", "Palay sa Mataas na Lupa"],
-        description: "Ang mga sereal na mabilis mahinog ay angkop sa limitadong tubig.",
-        benefits: ["Mabilis na hinog", "Matibay sa tuyong kondisyon", "Matatag na ani"],
+      biopesticides: {
+        name: "Biopesticides",
+        examples: ["Neem", "Pyrethrum", "Madre de Cacao", "Makabuhay (Tinospora rumphii)", "Citronella oil"],
+        effect: "Ligtas sa kapaligiran na pagsupil sa peste",
+        description:
+          "Mga ahente mula sa halaman o mikrobyo na may kaunting epekto sa kapaligiran.",
+        benefits: ["Nabubulok", "Mababang toxicity", "Piling target"],
       },
-      leafy: {
-        name: "Mga Madahong Gulay",
-        role: "Mabilis na Lumago",
-        examples: ["Kangkong", "Saluyot"],
-        description: "Ang mga madahong gulay ay mabilis lumago kapag may lilim o irigasyon, angkop sa tag-init.",
-        benefits: ["Mabilis na paglago", "Mababang pangangailangan ng tubig", "Masustansyang ani"],
+      trapPush: {
+        name: "Push–Pull at Trap Crops",
+        examples: ["Desmodium sa mais", "Napier grass sa gilid ng bukid"],
+        effect: "Tumatakot sa stemborers, pinipigilan ang damo",
+        description:
+          "Gumagamit ng panlaban (push) at pang-akit (pull) na halaman para ilayo ang peste.",
+        benefits: ["Natural na kontrol", "Pinapabuti ang biodiversity", "Pinipigilan ang damo"],
+      },
+      nonPesticidal: {
+        name: "Non-Pesticidal Management",
+        examples: ["Garlic/onion sprays", "Pheromone traps", "Fermented plant juice (FPJ)"],
+        effect: "Nagpo-promote ng sustainable na kontrol",
+        description:
+          "Gumagamit ng homemade repellents at monitoring tools nang walang pestisidyo.",
+        benefits: ["Walang kemikal", "Madali sa magsasaka", "Matipid"],
       },
     },
     stepContent: {
-      challenges: {
-        title: "Unawain ang mga Hamon ng Pagtatanim sa Tag-init",
-        subtitle: "Umunlad sa Ilalim ng Araw",
+      understanding: {
+        title: "Pag-unawa sa Likas at Pinagsamang Paraan",
+        subtitle: "Mga Benepisyo ng Organic Farming sa Pilipinas",
         description:
-          "Ang tag-init sa Pilipinas, mula Nobyembre hanggang Abril, ay nagdudulot ng mataas na temperatura, kaunting ulan, at matinding sikat ng araw. Kung hindi handa, ang mga magsasaka ay nahaharap sa pagkalanta ng pananim, mababang germination, tumitinding peste, at pagkawala ng moisture sa lupa.",
-        challenges: [
-          "Pagkalanta ng pananim at mababang germination",
-          "Tumitinding presyon ng peste",
-          "Mababang ani at kita",
-          "Pagkawala ng moisture at pagguho ng lupa",
+          "Ang pamamahala ng peste at sakit sa organikong paraan ay binabawasan ang kemikal at pinapataas ang katatagan ng bukid.",
+        benefits: [
+          "20–50% na pagbaba sa problema sa peste (PMC)",
+          "30–60% na pagbawas sa sakit (INNSpub)",
+          "50–80% na nabawas na synthetic pesticide (HHRA)",
+          "Hanggang 17% na mas mataas na ani sa organikong palay (IJASEIT)",
         ],
-        opportunity: "Sa tamang estratehiya, ang tag-init ay nagbibigay ng pagkakataon para sa mabilis na lumalagong, mataas ang halagang pananim na may tamang irigasyon.",
-        evidenceTitle: "Siyentipikong Katunayan",
-        evidenceText: "Ang epektibong estratehiya sa tag-init ay maaaring magpataas ng ani ng hanggang 30–50% sa tamang pagpili ng pananim at irigasyon (DA-BSWM, 2023).",
-        sources: "Pinagmulan: DA-BSWM, 2023 | IRRI.org | PhilRice.gov.ph",
-        button: "Alamin ang Pagpili ng Pananim!",
-      },
-      crops: {
-        title: "Pumili ng mga Pananim na Matibay sa Tagtuyot",
-        subtitle: "Nangungunang Pananim para sa Tag-init",
-        description:
-          "Ang pagpili ng mga pananim na angkop sa tuyong kondisyon ay nagsisiguro ng mas magandang ani. Ang munggo, na itinaguyod ng DA-PhilRice, ay isang kapaki-pakinabang na intercrop pagkatapos ng palay.",
-        evidenceTitle: "Siyentipikong Katunayan",
-        evidenceText: "Ang intercropping ng munggo ay maaaring magpataas ng kita ng bukid ng 20–40% sa tag-init (PhilRice, 2024).",
-        sources: "Pinagmulan: philrice.gov.ph | irri.org | agriculture.da.gov.ph",
-        button: "Tuklasin ang Paggamit ng Tubig!",
-      },
-      water: {
-        title: "Pagbutihin ang Paggamit ng Tubig",
-        subtitle: "Matalinong Pamamaraan ng Irigasyon",
-        description:
-          "Ang mahusay na paggamit ng tubig ay mahalaga sa tag-init upang mapanatili ang mga pananim at mapalaki ang ani.",
-        tips: [
-          "Gumamit ng drip o furrow irrigation upang mabawasan ang pag-aaksaya",
-          "Magdilig sa umaga o hapon upang mabawasan ang evaporation",
-          "Mag-mulch sa paligid ng mga pananim upang mapanatili ang moisture",
-          "Gumamit ng ligtas at sinala na graywater",
-          "Mag-install ng rainwater catchment system",
+        sources: [
+          "Mga Sanggunian:",
+          "PMC. Epektibong organikong pest control.",
+          "INNSpub. Pag-aaral sa crop rotation at sakit.",
+          "HHRA. Pagbawas ng pestisidyo sa organikong pagsasaka.",
+          "IJASEIT. Paghahambing ng ani ng organiko at conventional na palay sa Pilipinas.",
         ],
-        tipTitle: "Payo ng Eksperto:",
-        tipText: "Panatilihin ang moisture ng lupa sa 50–70% ng field capacity gamit ang soil moisture meter o bamboo stick method.",
-        sources: "Pinagmulan: DA-AMIA, 2024",
-        button: "Protektahan ang Iyong Lupa!",
+        button: "Tuklasin ang Mga Teknik",
       },
-      soil: {
-        title: "Ihanda at Protektahan ang Lupa",
-        subtitle: "Mga Pamamaraan sa Pag-iingat ng Lupa",
-        description: "Ang lupa ay mas mahina sa tag-init dahil sa matinding araw at kaunting ulan. Gamitin ang mga pamamaraang ito upang mapanatili ang kalusugan ng lupa.",
-        table: [
-          { technique: "Pag-mulch", purpose: "Pinipigilan ang pagkawala ng tubig at nireregula ang temperatura" },
-          { technique: "Organikong Kompost", purpose: "Pinapataas ang kapasidad na maghawak ng tubig" },
-          { technique: "Minimal na Pagtatanim", purpose: "Binabawasan ang pagkagambala sa lupa at pagkawala ng moisture" },
-          { technique: "Cover Cropping", purpose: "Pinoprotektahan ang ibabaw ng lupa at nagdadagdag ng sustansya" },
+      strategies: {
+        title: "Mga Pangunahing Komponente at Teknik",
+        subtitle: "Mga Core na Estratihiya",
+        description: "Binibigyang-diin ng IPM ang pag-iwas, pagsubaybay, at targeted suppression.",
+        source: [
+          "Sanggunian:",
+          "Raupp, M. J. (2022). Organic insect management in arboriculture: Theory, practices and pesticides. TCI Magazine.",
         ],
-        tipTitle: "Tip ng Magsasaka:",
-        tipText: "Gumamit ng dayami, tuyong dahon, o dahon ng saging bilang mulch para sa mga gulay at legumbre.",
-        button: "Kontrolin ang mga Peste!",
+        button: "Handa na Magpatupad",
       },
-      pests: {
-        title: "Kontrolin ang mga Peste at Sakit",
-        subtitle: "Natural na Pamamaraan ng Pagkontrol",
-        description:
-          "Ang mainit at tuyong panahon ay nagpapataas ng populasyon ng mga peste tulad ng aphids, spider mites, fruit borers, at flea beetles. Subaybayan linggu-linggo at gumamit ng natural na pamamaraan.",
-        controls: [
-          { method: "Neem Spray", effectiveness: "Itinataboy ang mga soft-bodied na insekto" },
-          { method: "Intercropping", effectiveness: "Sinisisra ang siklo ng peste" },
-          { method: "Marigolds o Basil", effectiveness: "Nagtatangkap at nalilito ang mga peste" },
-          { method: "Row Covers", effectiveness: "Pisikal na humaharang sa mga peste" },
-        ],
-        tipTitle: "Tip ng Magsasaka:",
-        tipText: "Suriin ang mga pananim linggu-linggo para sa maagang palatandaan ng peste upang maiwasan ang pagsabog.",
-        button: "Planuhin ang Iyong Kalendaryo!",
-      },
-      calendar: {
-        title: "Gumawa ng Kalendaryo ng Pananim sa Tag-init",
-        subtitle: "Magplano para sa Tagumpay",
-        description: "Planuhin ang pagtatanim upang tumugma sa kakayahang magbigay ng tubig, pagkahinog ng pananim, at pangangailangan sa merkado.",
-        table: [
-          { month: "Nobyembre", activity: "Pagsusuri sa lupa, pag-compost, pagkolekta ng tubig-ulan" },
-          { month: "Disyembre–Enero", activity: "Magtanim ng munggo, talong, kamatis" },
-          { month: "Pebrero", activity: "Magpalit sa mais, kamoteng kahoy, sili" },
-          { month: "Marso–Abril", activity: "Mag-ani at ihanda ang lupa para sa tag-ulan" },
-        ],
-        tipTitle: "Tip ng Magsasaka:",
-        tipText: "Magpalit-palit ng pananim upang maiwasan ang pagkaubos ng lupa at pagdami ng peste.",
-        button: "Simulan ang Iyong Plano!",
-      },
-      actionPlan: {
-        title: "Plano para sa Nagsisimula",
-        subtitle: "Magsimulang Magtanim nang Matalino",
+      implementation: {
+        title: "Pagpapatupad at Pagsubaybay",
+        subtitle: "Mga Hakbang + Makabagong Teknolohiya",
         steps: [
-          { title: "Pumili ng 2–3 pananim para sa tag-init", description: "Hal., munggo, sili, kamatis" },
-          { title: "Ihanda ang lupa gamit ang compost at mulch", description: "Pahusayin ang kalusugan ng lupa" },
-          { title: "Gumawa ng simpleng irigasyon", description: "Gumamit ng drip o furrow system" },
-          { title: "Magtakda ng iskedyul ng pagdidilig", description: "Bawat 2–3 araw, maaga sa umaga" },
-          { title: "Subaybayan ang ani at peste", description: "Panatilihin ang tala sa notebook" },
-          { title: "Mag-imbak ng binhi", description: "Itago ang mga binhi mula sa matagumpay na pananim" },
+          {
+            title: "Unawain ang Lokal na Peste",
+            description: "Alamin ang life cycle ng peste at pumili ng resistant varieties.",
+            icon: "book-outline",
+          },
+          {
+            title: "Maglagay ng Monitoring Tools",
+            description: "Gumamit ng traps, scouts, o IoT devices para sa maagang pagtukoy.",
+            icon: "eye-outline",
+          },
+          {
+            title: "Magpatupad ng Crop Strategies",
+            description: "Mag-rotate o mag-intercrop ng repellent o trap plants (hal. marigolds, Desmodium).",
+            icon: "leaf-outline",
+          },
+          {
+            title: "Gamitin ang Biopesticides nang Maingat",
+            description: "Ilapat lamang kapag kinakailangan.",
+            icon: "water-outline",
+          },
+          {
+            title: "Subaybayan ang Resulta",
+            description: "Itala ang antas ng peste, ani, at kalusugan ng lupa taun-taon.",
+            icon: "analytics-outline",
+          },
         ],
-        tipTitle: "Tip ng Magsasaka:",
-        tipText: "Gumamit ng mga app upang subaybayan ang iskedyul ng pagtatanim at pagganap ng pananim.",
-        button: "Handa na Akong Magtanim!",
+        innovation: "Ang mga IoT device tulad ng light traps at ozone sterilizers ay nagbibigay-daan sa real-time monitoring ng aktibidad ng peste at sakit.",
+        source: [
+          "Mga Sanggunian:",
+          "Rai, G. (2025). Organic pest and disease management strategies. In Principles of organic horticulture for sustainable farming (pp. 157–188). Golden Leaf Publisher.",
+          "Wang, C., et al. (2024). IoT-based system of prevention and control for crop diseases and insect pests. Frontiers in Plant Science, 15.",
+          "Push–pull agricultural pest management. (n.d.). Wikipedia.",
+        ],
+        button: "Ipakita ang Plano para sa Nagsisimula",
+      },
+      beginnerPlan: {
+        title: "Plano ng Aksyon para sa Nagsisimula",
+        subtitle: "Praktikal na Hakbang Simula Ngayon",
+        steps: [
+          {
+            title: "Kilalanin ang karaniwang peste at sakit sa lugar",
+            description: "Alamin ang lokal na banta at kanilang sintomas",
+          },
+          {
+            title: "Pumili ng 2–3 natural predators o biopesticides",
+            description: "Pumili ng napatunayan at madaling makuha",
+          },
+          {
+            title: "Isama ang trap o repellent plants sa layout ng pananim",
+            description: "Gumamit ng marigolds, Desmodium, o Napier grass",
+          },
+          {
+            title: "Subaybayan ang pananim lingguhan",
+            description: "Maagang pagtukoy ay pumipigil sa outbreak",
+          },
+          {
+            title: "Mag-rotate o intercrop taun-taon",
+            description: "Putulin ang cycle ng peste sa pamamagitan ng diversity",
+          },
+          {
+            title: "Gumamit ng low-tech IoT tools kung kaya",
+            description: "Gumamit ng abot-kayang sensors o smart traps",
+          },
+        ],
+        principle: "Patnubay: “Mas mabuti ang pag-iwas kaysa gamot — makipagtulungan sa kalikasan, hindi laban dito.”",
+        button: "Handa na Akong Magsimula!",
       },
     },
     modal: {
       examples: "Mga Halimbawa:",
       benefits: "Mga Benepisyo:",
+      effect: "Epektibidad:",
       completionTitle: "Tapos na ang Gabay!",
-      completionText: "Natutunan ninyo na ang mga pangunahing kaalaman sa pagtatanim sa tag-init. Handa na ang inyong bukid na umunlad!",
-      completionButton: "Magaling!",
+      completionText:
+        "Natutunan ninyo ang pamamahala ng organikong peste at sakit. Mas matibay, sustainable, at produktibo na ang inyong bukid!",
+      completionButton: "Napakahusay!",
     },
   },
 }
 
 
-// Crop Groups for visual styling
-const CROP_GROUPS = {
-  root: { color: "#7B341E", bgColor: "#FFF7ED", icon: "carrot", iconLibrary: "MaterialCommunityIcons" },
-  legumes: { color: "#276749", bgColor: "#E6FFFA", icon: "leaf-outline", iconLibrary: "Ionicons" },
-  fruiting: { color: "#2B6CB0", bgColor: "#EBF8FF", icon: "fruit-cherries", iconLibrary: "MaterialCommunityIcons" },
-  cereals: { color: "#B45309", bgColor: "#FEF7E0", icon: "grain", iconLibrary: "MaterialCommunityIcons" },
-  leafy: { color: "#4A5568", bgColor: "#F7FAFC", icon: "leaf-maple", iconLibrary: "MaterialCommunityIcons" },
+// Strategy Colors (unchanged)
+const STRATEGY_GROUPS = {
+  biological: { color: "#16A34A", bgColor: "#DCFCE7", icon: "ladybug" },
+  cultural: { color: "#059669", bgColor: "#A7F3D0", icon: "recycle" },
+  mechanical: { color: "#DC2626", bgColor: "#FEE2E2", icon: "wrench" },
+  biopesticides: { color: "#7C3AED", bgColor: "#EDE9FE", icon: "flower-pollen" },
+  trapPush: { color: "#EA580C", bgColor: "#FED7AA", icon: "bee-flower" },
+  nonPesticidal: { color: "#0891B2", bgColor: "#CFFAFE", icon: "target" },
 }
 
 
-// Language Toggle Component
+// Language Toggle
 const LanguageToggle = ({ currentLanguage, onLanguageChange }) => (
   <View style={styles.languageToggle}>
     <TouchableOpacity
@@ -379,7 +402,7 @@ const LanguageToggle = ({ currentLanguage, onLanguageChange }) => (
 )
 
 
-// Reusable Components
+// Progress Bar
 const ProgressBar = ({ progress, completedSteps, totalSteps, t }) => (
   <View style={styles.progressContainer}>
     <View style={styles.progressHeader}>
@@ -397,6 +420,7 @@ const ProgressBar = ({ progress, completedSteps, totalSteps, t }) => (
 )
 
 
+// Step Navigation
 const StepNavigation = ({ steps, currentStep, completedSteps, onStepPress }) => (
   <View style={styles.stepNavigation}>
     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
@@ -411,7 +435,7 @@ const StepNavigation = ({ steps, currentStep, completedSteps, onStepPress }) => 
           onPress={() => onStepPress(index)}
         >
           {completedSteps.includes(index) && (
-            <Ionicons name="checkmark-circle" size={16} color="#276749" style={{ marginRight: 4 }} />
+            <Ionicons name="checkmark-circle" size={16} color="#16A34A" style={{ marginRight: 4 }} />
           )}
           <Text
             style={[
@@ -429,34 +453,30 @@ const StepNavigation = ({ steps, currentStep, completedSteps, onStepPress }) => 
 )
 
 
-// Interactive Crop Group Card
-const CropGroupCard = ({ groupKey, group, onPress, t, interactive = false }) => {
-  const IconComponent = group.iconLibrary === "MaterialCommunityIcons" ? MaterialCommunityIcons : Ionicons;
-
-
-  return (
-    <TouchableOpacity
-      style={[styles.cropGroupCard, { backgroundColor: group.bgColor }]}
-      onPress={interactive ? () => onPress(groupKey) : undefined}
-      activeOpacity={interactive ? 0.7 : 1}
-      disabled={!interactive}
-    >
-      <IconComponent name={group.icon} size={36} color="#1A3C34" style={{ marginRight: 16 }} />
-      <View style={styles.cropGroupInfo}>
-        <Text style={styles.cropGroupName}>{t.cropGroups[groupKey].name}</Text>
-        <View style={[styles.cropGroupBadge, { backgroundColor: group.color }]}>
-          <Text style={styles.cropGroupBadgeText}>{t.cropGroups[groupKey].role}</Text>
-        </View>
-        <Text style={styles.cropGroupExamples}>
-          {t.modal.examples} {t.cropGroups[groupKey].examples.join(", ")}
-        </Text>
+// Strategy Card
+const StrategyCard = ({ strategyKey, strategy, onPress, t, interactive = false }) => (
+  <TouchableOpacity
+    style={[styles.strategyCard, { backgroundColor: strategy.bgColor }]}
+    onPress={interactive ? () => onPress(strategyKey) : undefined}
+    activeOpacity={interactive ? 0.7 : 1}
+    disabled={!interactive}
+  >
+    <MaterialCommunityIcons name={strategy.icon} size={36} color="#374151" style={{ marginRight: 16 }} />
+    <View style={styles.strategyInfo}>
+      <Text style={styles.strategyName}>{t.strategies[strategyKey].name}</Text>
+      <View style={[styles.strategyBadge, { backgroundColor: strategy.color }]}>
+        <Text style={styles.strategyBadgeText}>{t.strategies[strategyKey].effect}</Text>
       </View>
-      {interactive && <Ionicons name="chevron-forward" size={20} color={group.color} />}
-    </TouchableOpacity>
-  );
-};
+      <Text style={styles.strategyExamples}>
+        {t.modal.examples} {t.strategies[strategyKey].examples.join(", ")}
+      </Text>
+    </View>
+    {interactive && <Ionicons name="chevron-forward" size={20} color={strategy.color} />}
+  </TouchableOpacity>
+)
 
 
+// Complete Button
 const CompleteButton = ({ onPress, children, isLoading = false }) => (
   <TouchableOpacity style={styles.completeButton} onPress={onPress} disabled={isLoading} activeOpacity={0.8}>
     <Text style={styles.completeButtonText}>{children}</Text>
@@ -466,12 +486,12 @@ const CompleteButton = ({ onPress, children, isLoading = false }) => (
 
 
 // Main Component
-export default function DrySeasonCroppingGuide() {
+export default function PestManagementGuide() {
   const navigation = useNavigation()
   const [currentStep, setCurrentStep] = useState(0)
   const [completedSteps, setCompletedSteps] = useState([])
-  const [selectedGroup, setSelectedGroup] = useState(null)
-  const [showGroupModal, setShowGroupModal] = useState(false)
+  const [selectedStrategy, setSelectedStrategy] = useState(null)
+  const [showStrategyModal, setShowStrategyModal] = useState(false)
   const [showCompletionModal, setShowCompletionModal] = useState(false)
   const [progressAnim] = useState(new Animated.Value(0))
   const [isNavigating, setIsNavigating] = useState(false)
@@ -505,64 +525,63 @@ export default function DrySeasonCroppingGuide() {
   }
 
 
-  const handleGroupPress = (groupKey) => {
-    setSelectedGroup({
-      ...CROP_GROUPS[groupKey],
-      ...t.cropGroups[groupKey],
-      key: groupKey,
+  const handleStrategyPress = (strategyKey) => {
+    setSelectedStrategy({
+      ...STRATEGY_GROUPS[strategyKey],
+      ...t.strategies[strategyKey],
+      key: strategyKey,
     })
-    setShowGroupModal(true)
+    setShowStrategyModal(true)
   }
 
 
-  const renderChallengesStep = () => (
+  const renderUnderstandingStep = () => (
     <View style={styles.stepContainer}>
-      <Text style={styles.stepTitle}>{t.stepContent.challenges.title}</Text>
-      <Text style={styles.stepSubtitle}>{t.stepContent.challenges.subtitle}</Text>
-      <Text style={styles.description}>{t.stepContent.challenges.description}</Text>
+      <Text style={styles.stepTitle}>{t.stepContent.understanding.title}</Text>
+      <Text style={styles.stepSubtitle}>{t.stepContent.understanding.subtitle}</Text>
+      <Text style={styles.description}>{t.stepContent.understanding.description}</Text>
 
 
       <View style={styles.benefitsCard}>
-        {t.stepContent.challenges.challenges.map((challenge, index) => (
+        {t.stepContent.understanding.benefits.map((benefit, index) => (
           <View key={index} style={styles.benefitItem}>
-            <Ionicons name="close-circle" size= {18} color="#7B341E" />
-            <Text style={styles.benefitText}>{challenge}</Text>
+            <Ionicons name="checkmark-circle" size={18} color="#16A34A" />
+            <Text style={styles.benefitText}>{benefit}</Text>
           </View>
         ))}
       </View>
 
 
-      <View style={styles.evidenceCard}>
-        <Text style={styles.evidenceTitle}>{t.stepContent.challenges.evidenceTitle}</Text>
-        <Text style={styles.evidenceText}>{t.stepContent.challenges.evidenceText}</Text>
-        <Text style={styles.sources}>{t.stepContent.challenges.sources}</Text>
+      <View style={styles.sourcesCard}>
+        {t.stepContent.understanding.sources.map((line, i) => (
+          <Text key={i} style={styles.sourceLine}>
+            {line}
+          </Text>
+        ))}
       </View>
 
 
-      <Text style={styles.description}>{t.stepContent.challenges.opportunity}</Text>
-
-
       <CompleteButton onPress={() => handleStepComplete(0)} isLoading={isNavigating}>
-        {t.stepContent.challenges.button}
+        {t.stepContent.understanding.button}
       </CompleteButton>
     </View>
   )
 
 
-  const renderCropsStep = () => (
+  const renderStrategiesStep = () => (
     <View style={styles.stepContainer}>
-      <Text style={styles.stepTitle}>{t.stepContent.crops.title}</Text>
-      <Text style={styles.stepSubtitle}>{t.stepContent.crops.subtitle}</Text>
-      <Text style={styles.description}>{t.stepContent.crops.description}</Text>
+      <Text style={styles.stepTitle}>{t.stepContent.strategies.title}</Text>
+      <Text style={styles.stepSubtitle}>{t.stepContent.strategies.subtitle}</Text>
+      <Text style={styles.description}>{t.stepContent.strategies.description}</Text>
 
 
-      <View style={styles.cropGroupsContainer}>
-        {Object.entries(CROP_GROUPS).map(([key, group]) => (
-          <CropGroupCard
+      <View style={styles.strategiesContainer}>
+        {Object.entries(STRATEGY_GROUPS).map(([key, strategy]) => (
+          <StrategyCard
             key={key}
-            groupKey={key}
-            group={group}
-            onPress={handleGroupPress}
+            strategyKey={key}
+            strategy={strategy}
+            onPress={handleStrategyPress}
             t={t}
             interactive={true}
           />
@@ -570,175 +589,70 @@ export default function DrySeasonCroppingGuide() {
       </View>
 
 
-      <View style={styles.evidenceCard}>
-        <Text style={styles.evidenceTitle}>{t.stepContent.crops.evidenceTitle}</Text>
-        <Text style={styles.evidenceText}>{t.stepContent.crops.evidenceText}</Text>
-        <Text style={styles.sources}>{t.stepContent.crops.sources}</Text>
+      <View style={styles.sourcesCard}>
+        {t.stepContent.strategies.source.map((line, i) => (
+          <Text key={i} style={styles.sourceLine}>
+            {line}
+          </Text>
+        ))}
       </View>
 
 
       <CompleteButton onPress={() => handleStepComplete(1)} isLoading={isNavigating}>
-        {t.stepContent.crops.button}
+        {t.stepContent.strategies.button}
       </CompleteButton>
     </View>
   )
 
 
-  const renderWaterStep = () => (
+  const renderImplementationStep = () => (
     <View style={styles.stepContainer}>
-      <Text style={styles.stepTitle}>{t.stepContent.water.title}</Text>
-      <Text style={styles.stepSubtitle}>{t.stepContent.water.subtitle}</Text>
-      <Text style={styles.description}>{t.stepContent.water.description}</Text>
+      <Text style={styles.stepTitle}>{t.stepContent.implementation.title}</Text>
+      <Text style={styles.stepSubtitle}>{t.stepContent.implementation.subtitle}</Text>
 
 
-      <View style={styles.benefitsCard}>
-        {t.stepContent.water.tips.map((tip, index) => (
-          <View key={index} style={styles.benefitItem}>
-            <Ionicons name="checkmark-circle" size={18} color="#276749" />
-            <Text style={styles.benefitText}>{tip}</Text>
+      <View style={styles.implementationSteps}>
+        {t.stepContent.implementation.steps.map((step, index) => (
+          <View key={index} style={styles.implementationItem}>
+            <View style={styles.implementationIconContainer}>
+              <Ionicons name={step.icon} size={24} color="#16A34A" />
+            </View>
+            <View style={styles.implementationContent}>
+              <Text style={styles.implementationTitle}>{step.title}</Text>
+              <Text style={styles.implementationDescription}>{step.description}</Text>
+            </View>
           </View>
         ))}
       </View>
 
 
-      <View style={styles.tipCard}>
-        <Ionicons name="bulb-outline" size={24} color="#B45309" />
-        <View style={styles.tipContent}>
-          <Text style={styles.tipTitle}>{t.stepContent.water.tipTitle}</Text>
-          <Text style={styles.tipText}>{t.stepContent.water.tipText}</Text>
-        </View>
+      <Text style={styles.innovationText}>{t.stepContent.implementation.innovation}</Text>
+
+
+      <View style={styles.sourcesCard}>
+        {t.stepContent.implementation.source.map((line, i) => (
+          <Text key={i} style={styles.sourceLine}>
+            {line}
+          </Text>
+        ))}
       </View>
-
-
-      <Text style={styles.sources}>{t.stepContent.water.sources}</Text>
 
 
       <CompleteButton onPress={() => handleStepComplete(2)} isLoading={isNavigating}>
-        {t.stepContent.water.button}
+        {t.stepContent.implementation.button}
       </CompleteButton>
     </View>
   )
 
 
-  const renderSoilStep = () => (
+  const renderBeginnerPlanStep = () => (
     <View style={styles.stepContainer}>
-      <Text style={styles.stepTitle}>{t.stepContent.soil.title}</Text>
-      <Text style={styles.stepSubtitle}>{t.stepContent.soil.subtitle}</Text>
-      <Text style={styles.description}>{t.stepContent.soil.description}</Text>
-
-
-      <View style={styles.tableContainer}>
-        <View style={styles.tableHeader}>
-          <Text style={[styles.tableCell, styles.tableHeaderCell]}>Technique</Text>
-          <Text style={[styles.tableCell, styles.tableHeaderCell]}>Purpose</Text>
-        </View>
-        {t.stepContent.soil.table.map((row, index) => (
-          <View key={index} style={styles.tableRow}>
-            <Text style={styles.tableCell}>{row.technique}</Text>
-            <Text style={styles.tableCell}>{row.purpose}</Text>
-          </View>
-        ))}
-      </View>
-
-
-      <View style={styles.tipCard}>
-        <Ionicons name="bulb-outline" size={24} color="#B45309" />
-        <View style={styles.tipContent}>
-          <Text style={styles.tipTitle}>{t.stepContent.soil.tipTitle}</Text>
-          <Text style={styles.tipText}>{t.stepContent.soil.tipText}</Text>
-        </View>
-      </View>
-
-
-      <CompleteButton onPress={() => handleStepComplete(3)} isLoading={isNavigating}>
-        {t.stepContent.soil.button}
-      </CompleteButton>
-    </View>
-  )
-
-
-  const renderPestsStep = () => (
-    <View style={styles.stepContainer}>
-      <Text style={styles.stepTitle}>{t.stepContent.pests.title}</Text>
-      <Text style={styles.stepSubtitle}>{t.stepContent.pests.subtitle}</Text>
-      <Text style={styles.description}>{t.stepContent.pests.description}</Text>
-
-
-      <View style={styles.tableContainer}>
-        <View style={styles.tableHeader}>
-          <Text style={[styles.tableCell, styles.tableHeaderCell]}>Method</Text>
-          <Text style={[styles.tableCell, styles.tableHeaderCell]}>Effectiveness</Text>
-        </View>
-        {t.stepContent.pests.controls.map((control, index) => (
-          <View key={index} style={styles.tableRow}>
-            <Text style={styles.tableCell}>{control.method}</Text>
-            <Text style={styles.tableCell}>{control.effectiveness}</Text>
-          </View>
-        ))}
-      </View>
-
-
-      <View style={styles.tipCard}>
-        <Ionicons name="bulb-outline" size={24} color="#B45309" />
-        <View style={styles.tipContent}>
-          <Text style={styles.tipTitle}>{t.stepContent.pests.tipTitle}</Text>
-          <Text style={styles.tipText}>{t.stepContent.pests.tipText}</Text>
-        </View>
-      </View>
-
-
-      <CompleteButton onPress={() => handleStepComplete(4)} isLoading={isNavigating}>
-        {t.stepContent.pests.button}
-      </CompleteButton>
-    </View>
-  )
-
-
-  const renderCalendarStep = () => (
-    <View style={styles.stepContainer}>
-      <Text style={styles.stepTitle}>{t.stepContent.calendar.title}</Text>
-      <Text style={styles.stepSubtitle}>{t.stepContent.calendar.subtitle}</Text>
-      <Text style={styles.description}>{t.stepContent.calendar.description}</Text>
-
-
-      <View style={styles.tableContainer}>
-        <View style={styles.tableHeader}>
-          <Text style={[styles.tableCell, styles.tableHeaderCell]}>Month</Text>
-          <Text style={[styles.tableCell, styles.tableHeaderCell]}>Activity</Text>
-        </View>
-        {t.stepContent.calendar.table.map((row, index) => (
-          <View key={index} style={styles.tableRow}>
-            <Text style={styles.tableCell}>{row.month}</Text>
-            <Text style={styles.tableCell}>{row.activity}</Text>
-          </View>
-        ))}
-      </View>
-
-
-      <View style={styles.tipCard}>
-        <Ionicons name="bulb-outline" size={24} color="#B45309" />
-        <View style={styles.tipContent}>
-          <Text style={styles.tipTitle}>{t.stepContent.calendar.tipTitle}</Text>
-          <Text style={styles.tipText}>{t.stepContent.calendar.tipText}</Text>
-        </View>
-      </View>
-
-
-      <CompleteButton onPress={() => handleStepComplete(5)} isLoading={isNavigating}>
-        {t.stepContent.calendar.button}
-      </CompleteButton>
-    </View>
-  )
-
-
-  const renderActionPlanStep = () => (
-    <View style={styles.stepContainer}>
-      <Text style={styles.stepTitle}>{t.stepContent.actionPlan.title}</Text>
-      <Text style={styles.stepSubtitle}>{t.stepContent.actionPlan.subtitle}</Text>
+      <Text style={styles.stepTitle}>{t.stepContent.beginnerPlan.title}</Text>
+      <Text style={styles.stepSubtitle}>{t.stepContent.beginnerPlan.subtitle}</Text>
 
 
       <View style={styles.actionStepsContainer}>
-        {t.stepContent.actionPlan.steps.map((step, index) => (
+        {t.stepContent.beginnerPlan.steps.map((step, index) => (
           <View key={index} style={styles.actionStepCard}>
             <View style={styles.stepNumberBadge}>
               <Text style={styles.stepNumber}>{index + 1}</Text>
@@ -752,32 +666,20 @@ export default function DrySeasonCroppingGuide() {
       </View>
 
 
-      <View style={styles.tipCard}>
-        <Ionicons name="bulb-outline" size={24} color="#B45309" />
-        <View style={styles.tipContent}>
-          <Text style={styles.tipTitle}>{t.stepContent.actionPlan.tipTitle}</Text>
-          <Text style={styles.tipText}>{t.stepContent.actionPlan.tipText}</Text>
-        </View>
+      <View style={styles.principleCard}>
+        <Text style={styles.principleText}>{t.stepContent.beginnerPlan.principle}</Text>
       </View>
 
 
-      <CompleteButton onPress={() => handleStepComplete(6)} isLoading={isNavigating}>
-        {t.stepContent.actionPlan.button}
+      <CompleteButton onPress={() => handleStepComplete(3)} isLoading={isNavigating}>
+        {t.stepContent.beginnerPlan.button}
       </CompleteButton>
     </View>
   )
 
 
   const renderStepContent = () => {
-    const steps = [
-      renderChallengesStep,
-      renderCropsStep,
-      renderWaterStep,
-      renderSoilStep,
-      renderPestsStep,
-      renderCalendarStep,
-      renderActionPlanStep,
-    ]
+    const steps = [renderUnderstandingStep, renderStrategiesStep, renderImplementationStep, renderBeginnerPlanStep]
     return steps[currentStep]?.() || null
   }
 
@@ -787,7 +689,7 @@ export default function DrySeasonCroppingGuide() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#FFF7ED" />
+      <StatusBar barStyle="dark-content" backgroundColor="#F0FDF4" />
 
 
       <View style={styles.header}>
@@ -811,40 +713,36 @@ export default function DrySeasonCroppingGuide() {
       </ScrollView>
 
 
-      {/* Crop Group Modal */}
+      {/* Strategy Modal */}
       <Modal
-        visible={showGroupModal}
+        visible={showStrategyModal}
         animationType="slide"
         transparent={true}
-        onRequestClose={() => setShowGroupModal(false)}
+        onRequestClose={() => setShowStrategyModal(false)}
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
-            {selectedGroup && (
+            {selectedStrategy && (
               <>
                 <View style={styles.modalHeader}>
                   <View style={styles.modalTitleContainer}>
-                    {selectedGroup.iconLibrary === "MaterialCommunityIcons" ? (
-                      <MaterialCommunityIcons name={selectedGroup.icon} size={28} color="#276749" style={{ marginRight: 12 }} />
-                    ) : (
-                      <Ionicons name={selectedGroup.icon} size={28} color="#276749" style={{ marginRight: 12 }} />
-                    )}
-                    <Text style={styles.modalTitle}>{selectedGroup.name}</Text>
+                    <MaterialCommunityIcons name={selectedStrategy.icon} size={28} color="#16A34A" style={{ marginRight: 12 }} />
+                    <Text style={styles.modalTitle}>{selectedStrategy.name}</Text>
                   </View>
-                  <TouchableOpacity onPress={() => setShowGroupModal(false)} style={styles.modalCloseButton}>
+                  <TouchableOpacity onPress={() => setShowStrategyModal(false)} style={styles.modalCloseButton}>
                     <Ionicons name="close" size={24} color="#6B7280" />
                   </TouchableOpacity>
                 </View>
-                <View style={[styles.modalBadge, { backgroundColor: selectedGroup.color }]}>
-                  <Text style={styles.modalBadgeText}>{selectedGroup.role}</Text>
+                <View style={[styles.modalBadge, { backgroundColor: selectedStrategy.color }]}>
+                  <Text style={styles.modalBadgeText}>{selectedStrategy.effect}</Text>
                 </View>
-                <Text style={styles.modalDescription}>{selectedGroup.description}</Text>
+                <Text style={styles.modalDescription}>{selectedStrategy.description}</Text>
                 <Text style={styles.modalSectionTitle}>{t.modal.examples}</Text>
-                <Text style={styles.modalExamples}>{selectedGroup.examples.join(", ")}</Text>
+                <Text style={styles.modalExamples}>{selectedStrategy.examples.join(", ")}</Text>
                 <Text style={styles.modalSectionTitle}>{t.modal.benefits}</Text>
-                {selectedGroup.benefits.map((benefit, index) => (
+                {selectedStrategy.benefits.map((benefit, index) => (
                   <View key={index} style={styles.modalBenefitItem}>
-                    <Ionicons name="checkmark-circle" size={16} color="#276749" />
+                    <Ionicons name="checkmark-circle" size={16} color="#16A34A" />
                     <Text style={styles.modalBenefitText}>{benefit}</Text>
                   </View>
                 ))}
@@ -865,7 +763,7 @@ export default function DrySeasonCroppingGuide() {
         <View style={styles.modalOverlay}>
           <View style={styles.completionModal}>
             <View style={styles.completionIconContainer}>
-              <Ionicons name="partly-sunny-outline" size={48} color="#276749" />
+              <Ionicons name="shield-checkmark-outline" size={48} color="#16A34A" />
             </View>
             <Text style={styles.completionTitle}>{t.modal.completionTitle}</Text>
             <Text style={styles.completionText}>{t.modal.completionText}</Text>
@@ -885,73 +783,71 @@ export default function DrySeasonCroppingGuide() {
 }
 
 
+// Styles (unchanged)
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#E3FFCE" },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16, backgroundColor: "#E3FFCE" },
-  headerTitle: { fontSize: 18, fontWeight: "700", color: "#4A6B3E", flex: 1, textAlign: "center", marginHorizontal: 16 },
+  headerTitle: { fontSize: 16, fontWeight: "700", color: "#4A6B3E", flex: 1, textAlign: "center", marginHorizontal: 16 },
   backButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#4A6B3E", justifyContent: "center", alignItems: "center" },
   languageToggle: { flexDirection: "row", backgroundColor: "#fff", borderRadius: 20, paddingVertical: 4, paddingHorizontal: 6, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 4, alignItems: "center", borderWidth: 1, borderColor: "#E5E7EB" },
   languageButton: { flexDirection: "row", alignItems: "center", paddingHorizontal: 8, paddingVertical: 4, borderRadius: 16, minWidth: 45, justifyContent: "center" },
   activeLanguageButton: { backgroundColor: "#4A6B3E" },
-  languageButtonText: { fontSize: 12, fontWeight: "600", color: "#6B7280" },
+  languageButtonText: { fontSize: 12, fontWeight: "600", color: "#6B7280", marginLeft: 2 },
   activeLanguageButtonText: { color: "#fff" },
   scrollView: { flex: 1 },
   progressContainer: { margin: 16, backgroundColor: "#fff", borderRadius: 12, padding: 16, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 2 },
   progressHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 },
-  progressTitle: { fontSize: 18, fontWeight: "700", color: "#276749" },
-  progressBadge: { backgroundColor: "#F3F4F6", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 172 },
+  progressTitle: { fontSize: 18, fontWeight: "700", color: "#16A34A" },
+  progressBadge: { backgroundColor: "#F3F4F6", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
   progressBadgeText: { fontSize: 12, color: "#6B7280", fontWeight: "600" },
   progressBar: { height: 10, backgroundColor: "#E5E7EB", borderRadius: 5, overflow: "hidden" },
-  progressFill: { height: "100%", backgroundColor: "#276749", borderRadius: 5 },
+  progressFill: { height: "100%", backgroundColor: "#16A34A", borderRadius: 5 },
   stepNavigation: { paddingHorizontal: 16, marginBottom: 16 },
-  stepTab: { flexDirection: "row", alignItems: "center", paddingHorizontal: 16, paddingVertical: 12, marginRight: 12, borderRadius: 24, backgroundColor: "#fff", borderWidth: 2, borderColor: "#E5E7EB", minWidth: 140 },
-  activeStepTab: { backgroundColor: "#276749", borderColor: "#276749" },
-  completedStepTab: { backgroundColor: "#E6FFFA", borderColor: "#276749" },
+  stepTab: { flexDirection: "row", alignItems: "center", paddingHorizontal: 16, paddingVertical: 12, marginRight: 12, borderRadius: 24, backgroundColor: "#fff", borderWidth: 2, borderColor: "#E5E7EB", minWidth: 160 },
+  activeStepTab: { backgroundColor: "#16A34A", borderColor: "#16A34A" },
+  completedStepTab: { backgroundColor: "#DCFCE7", borderColor: "#16A34A" },
   stepTabText: { fontSize: 11, fontWeight: "600", color: "#6B7280", textAlign: "center" },
   activeStepTabText: { color: "#fff" },
-  completedStepTabText: { color: "#276749" },
+  completedStepTabText: { color: "#16A34A" },
   stepContainer: { margin: 16, backgroundColor: "#fff", borderRadius: 12, padding: 16, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 2 },
-  stepTitle: { fontSize: 24, fontWeight: "800", color: "#276749", marginBottom: 8 },
+  stepTitle: { fontSize: 24, fontWeight: "800", color: "#16A34A", marginBottom: 8 },
   stepSubtitle: { fontSize: 18, fontWeight: "600", color: "#374151", marginBottom: 16 },
   description: { fontSize: 16, color: "#6B7280", lineHeight: 24, marginBottom: 20 },
-  sectionTitle: { fontSize: 18, fontWeight: "700", color: "#374151", marginBottom: 12, marginTop: 8 },
   benefitsCard: { backgroundColor: "#F0FDF4", padding: 20, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#DCFCE7" },
   benefitItem: { flexDirection: "row", alignItems: "center", marginBottom: 12 },
-  benefitText: { fontSize: 15, color: "#276749", marginLeft: 12, fontWeight: "500", flex: 1 },
-  evidenceCard: { backgroundColor: "#EBF8FF", padding: 20, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#BEE3F8" },
-  evidenceTitle: { fontSize: 18, fontWeight: "700", color: "#2B6CB0", marginBottom: 12 },
-  evidenceText: { fontSize: 15, color: "#2B6CB0", marginBottom: 12, lineHeight: 22 },
-  sources: { fontSize: 13, color: "#6B7280", fontStyle: "italic", marginBottom: 12 },
-  cropGroupsContainer: { marginBottom: 24 },
-  cropGroupCard: { flexDirection: "row", alignItems: "center", padding: 20, borderRadius: 12, marginBottom: 16, borderWidth: 1, borderColor: "#E5E7EB" },
-  cropGroupInfo: { flex: 1 },
-  cropGroupName: { fontSize: 18, fontWeight: "700", color: "#374151", marginBottom: 8 },
-  cropGroupBadge: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, alignSelf: "flex-start", marginBottom: 8 },
-  cropGroupBadgeText: { fontSize: 12, color: "#fff", fontWeight: "600" },
-  cropGroupExamples: { fontSize: 14, color: "#6B7280", lineHeight: 20 },
-  tipCard: { flexDirection: "row", alignItems: "flex-start", backgroundColor: "#FFFBEB", padding: 20, borderRadius: 12, borderWidth: 1, borderColor: "#FDE68A", marginBottom: 24 },
-  tipContent: { flex: 1, marginLeft: 12 },
-  tipTitle: { fontSize: 16, fontWeight: "700", color: "#B45309", marginBottom: 8 },
-  tipText: { fontSize: 15, color: "#B45309", lineHeight: 22, fontStyle: "italic", marginBottom: 8 },
-  tableContainer: { backgroundColor: "#F0FDF4", padding: 16, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#DCFCE7" },
-  tableHeader: { flexDirection: "row", backgroundColor: "#276749", padding: 12, borderRadius: 8, marginBottom: 8 },
-  tableHeaderCell: { fontWeight: "700", color: "#fff" },
-  tableRow: { flexDirection: "row", paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: "#E5E7EB" },
-  tableCell: { flex: 1, fontSize: 14, color: "#374151", textAlign: "center" },
+  benefitText: { fontSize: 15, color: "#16A34A", marginLeft: 12, fontWeight: "500", flex: 1 },
+  sourcesCard: { backgroundColor: "#EFF6FF", padding: 16, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: "#DBEAFE" },
+  sourceLine: { fontSize: 13, color: "#1E40AF", lineHeight: 20, fontStyle: "italic" },
+  strategiesContainer: { marginBottom: 24 },
+  strategyCard: { flexDirection: "row", alignItems: "center", padding: 20, borderRadius: 12, marginBottom: 16, borderWidth: 1, borderColor: "#E5E7EB" },
+  strategyInfo: { flex: 1 },
+  strategyName: { fontSize: 18, fontWeight: "700", color: "#374151", marginBottom: 8 },
+  strategyBadge: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, alignSelf: "flex-start", marginBottom: 8 },
+  strategyBadgeText: { fontSize: 12, color: "#fff", fontWeight: "600" },
+  strategyExamples: { fontSize: 14, color: "#6B7280", lineHeight: 20 },
+  implementationSteps: { marginBottom: 24 },
+  implementationItem: { flexDirection: "row", alignItems: "flex-start", marginBottom: 20, backgroundColor: "#F9FAFB", padding: 16, borderRadius: 12, borderWidth: 1, borderColor: "#E5E7EB" },
+  implementationIconContainer: { width: 48, height: 48, borderRadius: 24, backgroundColor: "#DCFCE7", justifyContent: "center", alignItems: "center", marginRight: 16 },
+  implementationContent: { flex: 1 },
+  implementationTitle: { fontSize: 16, fontWeight: "700", color: "#374151", marginBottom: 8 },
+  implementationDescription: { fontSize: 14, color: "#6B7280", lineHeight: 20 },
+  innovationText: { fontSize: 15, color: "#374151", lineHeight: 22, marginBottom: 16, fontStyle: "italic" },
   actionStepsContainer: { marginBottom: 24 },
   actionStepCard: { flexDirection: "row", alignItems: "flex-start", borderWidth: 1, borderColor: "#E5E7EB", borderRadius: 12, padding: 20, marginBottom: 16, backgroundColor: "#fff" },
-  stepNumberBadge: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#276749", justifyContent: "center", alignItems: "center", marginRight: 16 },
+  stepNumberBadge: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#16A34A", justifyContent: "center", alignItems: "center", marginRight: 16 },
   stepNumber: { fontSize: 16, fontWeight: "700", color: "#fff" },
   actionStepContent: { flex: 1 },
   actionStepTitle: { fontSize: 17, fontWeight: "700", color: "#374151", marginBottom: 8 },
   actionStepDescription: { fontSize: 15, color: "#6B7280", lineHeight: 22 },
-  completeButton: { backgroundColor: "#276749", flexDirection: "row", alignItems: "center", justifyContent: "center", paddingVertical: 16, paddingHorizontal: 24, borderRadius: 12, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
+  principleCard: { backgroundColor: "#F0FDF4", padding: 20, borderRadius: 12, marginBottom: 24, borderWidth: 1, borderColor: "#DCFCE7", alignItems: "center" },
+  principleText: { fontSize: 15, fontStyle: "italic", color: "#16A34A", textAlign: "center", lineHeight: 22, fontWeight: "500" },
+  completeButton: { backgroundColor: "#16A34A", flexDirection: "row", alignItems: "center", justifyContent: "center", paddingVertical: 16, paddingHorizontal: 24, borderRadius: 12, shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
   completeButtonText: { fontSize: 17, fontWeight: "700", color: "#fff", marginRight: 8 },
   modalOverlay: { flex: 1, backgroundColor: "rgba(0, 0, 0, 0.6)", justifyContent: "center", alignItems: "center", padding: 20 },
   modalContent: { backgroundColor: "#fff", borderRadius: 16, padding: 24, width: "100%", maxHeight: "80%", shadowColor: "#000", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 12, elevation: 8 },
   modalHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 20 },
   modalTitleContainer: { flexDirection: "row", alignItems: "center", flex: 1 },
-  modalTitle: { fontSize: 20, fontWeight: "700", color: "#276749" },
+  modalTitle: { fontSize: 20, fontWeight: "700", color: "#16A34A" },
   modalCloseButton: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#F3F4F6", justifyContent: "center", alignItems: "center" },
   modalBadge: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: 12, alignSelf: "flex-start", marginBottom: 20 },
   modalBadgeText: { fontSize: 14, color: "#fff", fontWeight: "700" },
@@ -961,12 +857,10 @@ const styles = StyleSheet.create({
   modalBenefitItem: { flexDirection: "row", alignItems: "center", marginBottom: 12 },
   modalBenefitText: { fontSize: 15, color: "#374151", marginLeft: 12, flex: 1, lineHeight: 22 },
   completionModal: { backgroundColor: "#fff", borderRadius: 16, padding: 32, alignItems: "center", width: "90%", shadowColor: "#000", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 12, elevation: 8 },
-  completionIconContainer: { width: 80, height: 80, borderRadius: 40, backgroundColor: "#E6FFFA", justifyContent: "center", alignItems: "center", marginBottom: 20 },
-  completionTitle: { fontSize: 26, fontWeight: "800", color: "#276749", marginBottom: 16, textAlign: "center" },
-  completionText: { fontSize: 16, color: "#276749", textAlign: "center", lineHeight: 24, marginBottom: 24 },
-  completionButton: { backgroundColor: "#276749", paddingHorizontal: 32, paddingVertical: 16, borderRadius: 12, flexDirection: "row", alignItems: "center", shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
-  completionButtonText: { fontSize: 17, fontWeight: "700", color: "#fff" }
-});
-
-
+  completionIconContainer: { width: 80, height: 80, borderRadius: 40, backgroundColor: "#DCFCE7", justifyContent: "center", alignItems: "center", marginBottom: 20 },
+  completionTitle: { fontSize: 26, fontWeight: "800", color: "#16A34A", marginBottom: 16, textAlign: "center" },
+  completionText: { fontSize: 16, color: "#16A34A", textAlign: "center", lineHeight: 24, marginBottom: 24 },
+  completionButton: { backgroundColor: "#16A34A", paddingHorizontal: 32, paddingVertical: 16, borderRadius: 12, flexDirection: "row", alignItems: "center", shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 },
+  completionButtonText: { fontSize: 17, fontWeight: "700", color: "#fff" },
+})
 
