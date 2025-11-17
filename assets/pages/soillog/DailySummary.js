@@ -140,19 +140,20 @@ export default function DailySummary() {
           {/* Soil Health Score */}
           <View style={{ alignItems: "center", marginBottom: 20 }}>
             <Text style={styles.soilHealthLabel}>🌿 Soil Health Score</Text>
+
             <Text style={[styles.soilHealthValue, { color: overallColor }]}>
-              {overallScore}% Healthy
+              {overallScore}% - {overallScore >= 80 ? "Healthy" : overallScore >= 50 ? "Warning" : "Not Healthy"}
             </Text>
             <Progress.Bar
-              progress={overallScore / 100}
-              width={200}
-              height={12}
-              borderRadius={10}
-              color={overallColor}
-              unfilledColor="#E0E0E0"
-              style={{ marginTop: 8 }}
-            />
-          </View>
+                progress={overallScore / 100}
+                width={200}
+                height={12}
+                borderRadius={10}
+                color={overallColor}
+                unfilledColor="#E0E0E0"
+                style={{ marginTop: 8 }}
+              />
+            </View>
 
           {/* Metric bars */}
           {[

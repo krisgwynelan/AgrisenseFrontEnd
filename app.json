@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "agrisense1",
+    "name": "Agrisense",
     "slug": "agrisense1",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -28,6 +28,12 @@
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "55f4fc88-e0d2-4b18-ab47-979a8c57fd4e"
+      }
+    },
+    "owner": "kgelan"
   }
 }

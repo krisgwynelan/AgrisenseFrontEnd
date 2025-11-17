@@ -17,8 +17,11 @@ import {
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "@expo/vector-icons";
 import { LineChart } from "react-native-chart-kit";
+import * as NavigationBar from "expo-navigation-bar";  // ✅ ADD THIS
 
 const screenWidth = Dimensions.get("window").width;
+
+
 
 // ✅ Thresholds based on Department of Agriculture chart
 const thresholds = {
@@ -63,6 +66,11 @@ export default function Home({ navigation }) {
     return () => backHandler.remove();
   }, []);
 
+  useEffect(() => {
+    NavigationBar.setVisibilityAsync("hidden");
+    NavigationBar.setBehaviorAsync("overlay-swipe");
+  }, []);
+
   // Load notification count
   useEffect(() => {
     const loadNotif = async () => {
@@ -83,7 +91,7 @@ export default function Home({ navigation }) {
     if (ws.current && ws.current.readyState === WebSocket.OPEN) return;
 
     clearTimeout(reconnectTimer.current);
-    const socket = new WebSocket(`ws://192.168.229.51:8000/ws/soil/?token=${token}`);
+    const socket = new WebSocket(`ws://10.62.214.51:8000/ws/soil/?token=${token}`);
     ws.current = socket;
 
     socket.onopen = () => console.log("✅ Connected to Soil WebSocket");

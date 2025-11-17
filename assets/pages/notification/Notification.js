@@ -160,7 +160,7 @@ export default function NotificationScreen() {
       const token = await AsyncStorage.getItem("userToken");
       if (!token) return;
 
-      ws.current = new WebSocket(`ws://192.168.229.51:8000/ws/notifications/?token=${token}`);
+      ws.current = new WebSocket(`wss://wss://10.62.214.51/ws/notifications/?token=${token}`);
 
       ws.current.onopen = () => {
         console.log("✅ WebSocket connected!");

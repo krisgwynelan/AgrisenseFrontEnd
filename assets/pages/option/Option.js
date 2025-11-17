@@ -22,8 +22,16 @@ export default function IntroScreen({ navigation }) {
         <SwiperFlatList
           autoplay
           autoplayTimeout={3}
-          dot={<View style={styles.dot} />}
-          activeDot={<View style={styles.activeDot} />}
+          showPagination
+          paginationActiveColor="#2db14f"
+          paginationDefaultColor="#bbb"
+          paginationStyle={styles.pagination}
+          paginationStyleItem={{
+            width: 6,       // gamay ang dot
+            height: 6,      // gamay ang dot
+            borderRadius: 3, // rounded
+            marginHorizontal: 3,
+          }}
         >
           {/* ------------ Slide 1 ------------ */}
           <View style={styles.slide}>
@@ -45,11 +53,9 @@ export default function IntroScreen({ navigation }) {
               style={styles.headerImage}
             />
 
-            
-
             <View style={styles.welcomeMessage}>
               <Text style={styles.welcomeText}>
-                Monitor soil nutrients, ph Level,
+                Monitor soil nutrients, pH level,
               </Text>
               <Text style={styles.welcomeText}>
                 and temperature anywhere, anytime.
@@ -93,75 +99,22 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 
-  // Slide fills screen width
   slide: {
     width: screenWidth,
     alignItems: 'center',
   },
 
   headerImage: {
-    width: screenWidth,
-    height: 600,
-    resizeMode: 'cover',
-    borderRadius: 20,
-  },
+  width: screenWidth,
+  height: 540,
+  resizeMod: 'cover',
 
-  absoluteLayer: {
-    position: 'absolute',
-    width: screenWidth,
-    height: 600,
-  },
+  borderBottomLeftRadius: 20,
+  borderBottomRightRadius: 20,
 
-  // SMALL IMAGES — KEEP YOUR ORIGINAL PIXELS
-  smallImage1: {
-    width: 100,
-    height: 120,
-    top: 160,
-    left: 70,
-    borderRadius: 10,
-    position: 'absolute',
-  },
-  smallImage2: {
-    width: 150,
-    height: 100,
-    top: 120,
-    left: 230,
-    borderRadius: 10,
-    position: 'absolute',
-  },
-  smallImage3: {
-    width: 150,
-    height: 100,
-    top: 290,
-    right: 40,
-    borderRadius: 10,
-    position: 'absolute',
-  },
-  smallImage4: {
-    width: 130,
-    height: 100,
-    top: 290,
-    right: 45,
-    borderRadius: 20,
-    position: 'absolute',
-  },
-  smallImage5: {
-    width: 150,
-    height: 100,
-    top: 300,
-    left: 45,
-    borderRadius: 10,
-    position: 'absolute',
-  },
-  smallImage6: {
-    width: 150,
-    height: 100,
-    top: 190,
-    left: 130,
-    borderRadius: 10,
-    position: 'absolute',
-  },
-
+  // IMPORTANT for Android:
+  overflow: 'hidden',
+},
   welcomeMessage: {
     marginTop: 40,
     alignItems: 'center',
@@ -172,31 +125,23 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 
-  dot: {
-    backgroundColor: '#bbb',
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    margin: 3,
-  },
-  activeDot: {
-    backgroundColor: '#2db14f',
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    margin: 3,
+  // FIXED: Place pagination dots properly at bottom
+  pagination: {
+    position: 'absolute',
+    bottom: 130,
+    alignSelf: 'center',
   },
 
   buttonContainer: {
     alignItems: 'center',
-    marginBottom: 50,
+    marginBottom: 40,
   },
   navigateButton: {
     backgroundColor: 'green',
     paddingVertical: 15,
     paddingHorizontal: 60,
     borderRadius: 30,
-    bottom: 60,
+    bottom: 30,
   },
   buttonText: {
     color: '#fff',
