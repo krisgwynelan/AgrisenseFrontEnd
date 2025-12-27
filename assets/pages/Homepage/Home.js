@@ -91,7 +91,7 @@ export default function Home({ navigation }) {
     if (ws.current && ws.current.readyState === WebSocket.OPEN) return;
 
     clearTimeout(reconnectTimer.current);
-    const socket = new WebSocket(`ws://10.62.214.51:8000/ws/soil/?token=${token}`);
+    const socket = new WebSocket(`ws://192.168.254.200:8000/ws/soil/?token=${token}`);
     ws.current = socket;
 
     socket.onopen = () => console.log("✅ Connected to Soil WebSocket");
@@ -310,6 +310,7 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     backgroundColor: "#D0E8B5",
     elevation: 4,
+    top: 10,
   },
   logo: { width: 40, height: 40 },
   headerTitle: { fontSize: 20, fontWeight: "bold", color: "#2E4723", textAlign: "center" },

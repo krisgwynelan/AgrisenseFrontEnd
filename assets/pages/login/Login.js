@@ -19,7 +19,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as NavigationBar from "expo-navigation-bar";
 
-const API_BASE = "http://10.62.214.51:8000/api";
+const API_BASE = "http://192.168.254.200:8000/api";
 
 export default function Login({ navigation }) {
   const [username, setUsername] = useState("");
@@ -60,7 +60,10 @@ export default function Login({ navigation }) {
         Alert.alert("Login Failed", data.detail || "Invalid credentials.");
       }
     } catch (err) {
-      Alert.alert("Error", "Failed to connect to the server.");
+      Alert.alert(
+      "Connection Error",
+      `Failed to reach server.\n\nPossible Causes:\n• Incorrect IP (${API_BASE})\n• Server is OFF\n• No WiFi connection\n• Django not running\n\nTechnical error:\n${err.message}`
+    );
     } finally {
       setLoading(false);
     }
@@ -117,12 +120,6 @@ export default function Login({ navigation }) {
         <Animated.View style={[styles.contentWrapper, { transform: [{ translateY }] }]}>
           {/* Header */}
           <Animated.View style={[styles.header, { opacity: headerAnim }]}>
-            <TouchableOpacity
-              style={styles.backButton}
-              onPress={() => navigation.navigate("Option")}
-            >
-              <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
-            </TouchableOpacity>
 
             <Text style={styles.headerText}>
               Grow stronger roots, harvest brighter futures
@@ -207,7 +204,7 @@ export default function Login({ navigation }) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#E3FFCE" },
   contentWrapper: { flex: 1 },
-  header: { paddingHorizontal: 20, paddingTop: 50 },
+  header: { paddingHorizontal: 20 },
   backButton: {
     width: 40,
     height: 40,
@@ -222,12 +219,12 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: "#4A6B4A",
     lineHeight: 32,
-    top: 30,
+    top: 140,
   },
   headerSubText: {
-    fontSize: 14,
+    fontSize: 18,
     color: "#4A6B4A",
-    top: 40,
+    top: 150,
     opacity: 0.8,
   },
   formContainer: {
@@ -236,15 +233,14 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 30,
     paddingHorizontal: 20,
     paddingTop: 20,
-    paddingBottom: 30,
-    marginTop: 155,
+    paddingBottom: 80,
+    marginTop: 285,
   },
   title: {
     fontSize: 24,
     fontWeight: "700",
     color: "#FFFFFF",
     textAlign: "center",
-    marginBottom: 5,
   },
   subtitle: {
     fontSize: 14,

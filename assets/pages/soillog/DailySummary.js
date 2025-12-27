@@ -195,8 +195,8 @@ export default function DailySummary() {
               height={230}
               yAxisLabel=""
               chartConfig={{
-                backgroundGradientFrom: "#E8F5E9",
-                backgroundGradientTo: "#C8E6C9",
+                backgroundGradientFrom: "#c6d9c8ff",
+                backgroundGradientTo: "#c7ed55ff",
                 decimalPlaces: 1,
                 color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
                 labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
